@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { alternatesFor } from "@/lib/seo";
+import { alternatesFor, socialFor } from "@/lib/seo";
 import { getSection, type TimetableParams } from "./data";
 import { levelLabel, localized, sectionPath } from "./paths";
 
@@ -36,7 +36,11 @@ export async function timetableMetadata(
       ? { canonical: localized(locale, sectionPath(params)) }
       : alternatesFor(locale, sectionPath(params)),
     robots: { index: Boolean(section?.sessions.length) },
-    openGraph: { title, description },
-    twitter: { title, description },
+    ...socialFor(locale, {
+      title,
+      description,
+      url: localized(locale, sectionPath(params)),
+      imageAlt: t("ogImageAlt"),
+    }),
   };
 }

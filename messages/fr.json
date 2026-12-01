@@ -1,13 +1,14 @@
 {
   "Metadata": {
     "title": "Edtly",
-    "tagline": "Emploi du temps USTHB Informatique",
-    "faculty": "Faculté d'Informatique, USTHB",
-    "description": "L'emploi du temps des étudiants de la Faculté d'Informatique de l'USTHB, LMD et Ingénieur. Choisis ton groupe, consulte tes cours, TD et TP. Projet indépendant, non officiel.",
+    "tagline": "Emploi du temps d'Informatique de l'USTHB",
+    "homeTitle": "Edtly : emploi du temps d'Informatique de l'USTHB",
+    "faculty": "Informatique, USTHB",
+    "description": "Ton emploi du temps d'Informatique à l'USTHB, LMD et Ingénieur : cours, TD et TP de ton groupe. Gratuit, sans compte, hors ligne.",
     "ogImageAlt": "Logo Edtly",
     "timetableTitle": "Emploi du temps {programme}",
     "timetableSectionTitle": "Emploi du temps {programme} · Section {section}",
-    "timetableDescription": "Emploi du temps {programme} à la Faculté d'Informatique de l'USTHB : cours, TD et TP du semestre {semester}, année {year}. Consultation rapide et non officielle, d'après le PDF de la faculté."
+    "timetableDescription": "Emploi du temps {programme} en Informatique à l'USTHB : cours, TD et TP du semestre {semester}, année {year}, d'après le PDF officiel de la faculté. Gratuit, sans compte, hors ligne."
   },
   "Onboarding": {
     "title": "Tu étudies quoi ?",

@@ -1,13 +1,14 @@
 {
   "Metadata": {
     "title": "Edtly",
-    "tagline": "USTHB Informatique timetable",
-    "faculty": "USTHB Faculty of Informatics",
-    "description": "The timetable for students of the USTHB Faculty of Informatics, LMD and Engineering. Pick your group and see your lectures, TD and TP. Independent, unofficial project.",
+    "tagline": "USTHB Computer Science timetable",
+    "homeTitle": "Edtly: USTHB Computer Science timetable",
+    "faculty": "USTHB Computer Science",
+    "description": "Your USTHB Computer Science timetable, LMD and Engineering: lectures, TD and TP for your group. Free, no account, works offline.",
     "ogImageAlt": "Edtly logo",
     "timetableTitle": "{programme} timetable",
     "timetableSectionTitle": "{programme} timetable · Section {section}",
-    "timetableDescription": "{programme} timetable at the USTHB Faculty of Informatics: lectures, TD and TP for semester {semester}, {year}. A fast, unofficial viewer based on the faculty PDF."
+    "timetableDescription": "{programme} timetable for USTHB Computer Science: lectures, TD and TP for semester {semester}, {year}, from the official faculty PDF. Free, no account, works offline."
   },
   "Onboarding": {
     "title": "What do you study?",

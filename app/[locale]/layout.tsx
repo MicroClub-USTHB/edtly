@@ -9,7 +9,8 @@ import { routing } from "@/i18n/routing";
 import { bootScript } from "@/lib/boot-script";
 import { fontVariables } from "@/lib/fonts";
 import { startupImages } from "@/lib/pwa/splash";
-import { ogLocales, site } from "@/lib/site";
+import { socialFor } from "@/lib/seo";
+import { site } from "@/lib/site";
 import { MotionProvider } from "@/providers/motion-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
 import "@/styles/globals.css";
@@ -29,11 +30,14 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await rootLocale();
   const t = await getTranslations("Metadata");
-  const ogImage = site.ogImage.url[locale === "fr" ? "fr" : "en"];
 
   return {
     metadataBase: new URL(site.url),
     applicationName: site.name,
+    authors: [site.author],
+    creator: site.author.name,
+    category: "education",
+    formatDetection: { telephone: false, email: false, address: false },
     title: { default: t("title"), template: `%s · ${site.name}` },
     description: t("description"),
     icons: {
@@ -48,30 +52,12 @@ export async function generateMetadata(): Promise<Metadata> {
       statusBarStyle: "default",
       startupImage: startupImages,
     },
-    openGraph: {
-      type: "website",
-      siteName: site.name,
+    ...socialFor(locale, {
       title: t("title"),
       description: t("description"),
-      locale: ogLocales[locale as keyof typeof ogLocales],
-      alternateLocale: routing.locales
-        .filter((l) => l !== locale)
-        .map((l) => ogLocales[l]),
-      images: [
-        {
-          url: ogImage,
-          width: site.ogImage.width,
-          height: site.ogImage.height,
-          alt: t("ogImageAlt"),
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t("title"),
-      description: t("description"),
-      images: [ogImage],
-    },
+      url: `/${locale}`,
+      imageAlt: t("ogImageAlt"),
+    }),
   };
 }
 

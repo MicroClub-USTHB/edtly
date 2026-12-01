@@ -7,7 +7,7 @@ import { Logo } from "@/components/brand/logo";
 import { Disclaimer } from "@/components/shared/disclaimer";
 import { JsonLd } from "@/components/shared/json-ld";
 import { resumeScript } from "@/lib/boot-script";
-import { alternatesFor } from "@/lib/seo";
+import { alternatesFor, socialFor } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { getCatalogue } from "@/lib/timetable/data";
 import { localized } from "@/lib/timetable/paths";
@@ -17,8 +17,14 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
 
   return {
-    title: { absolute: `${t("title")} · ${t("tagline")}` },
+    title: { absolute: t("homeTitle") },
     alternates: alternatesFor(locale, "/"),
+    ...socialFor(locale, {
+      title: t("homeTitle"),
+      description: t("description"),
+      url: localized(locale, "/"),
+      imageAlt: t("ogImageAlt"),
+    }),
   };
 }
 
@@ -55,6 +61,12 @@ export default async function HomePage() {
               operatingSystem: "Any",
               isAccessibleForFree: true,
               offers: { "@type": "Offer", price: "0", priceCurrency: "DZD" },
+              author: { "@type": "Person", ...site.author },
+              about: {
+                "@type": "CollegeOrUniversity",
+                name: "USTHB",
+                url: "https://www.usthb.dz",
+              },
             },
           ],
         }}
@@ -64,7 +76,7 @@ export default async function HomePage() {
         <main className="flex flex-1 flex-col lg:max-w-140 lg:flex-none">
           <Logo className="mt-1.5 h-7.5 w-auto shrink-0 self-start [view-transition-name:edtly-logo] lg:mb-14 lg:h-8" />
 
-          <h1 className="sr-only">{`${metadata("title")} · ${metadata("tagline")}`}</h1>
+          <h1 className="sr-only">{metadata("homeTitle")}</h1>
 
           <div className="flex flex-col gap-2 pt-8 pb-7 lg:pt-0">
             <h2 className="text-screen lg:text-display">{t("title")}</h2>
