@@ -23,7 +23,7 @@ export function NowRow({
   const content = (
     <>
       <span className="flex items-center justify-between gap-3">
-        <span className="flex min-w-0 items-center gap-1.5 text-overline text-foreground-muted uppercase">
+        <span className="flex min-w-0 items-center gap-1.5 text-overline text-link uppercase">
           {live && (
             <span
               aria-hidden="true"
@@ -39,7 +39,7 @@ export function NowRow({
         )}
       </span>
 
-      <span className="text-label wrap-anywhere">{title}</span>
+      <span className="font-heading text-label font-medium tracking-[-0.01em] wrap-anywhere">{title}</span>
       {meta && (
         <span className="text-meta text-foreground-secondary">{meta}</span>
       )}
@@ -69,7 +69,7 @@ export function NowRow({
       onClick={(event) => onOpen(event.currentTarget.getBoundingClientRect())}
       className={cn(
         classes,
-        "transition-colors duration-120 ease-out hover:bg-muted-hover active:bg-muted-hover motion-reduce:transition-none",
+        "transition-colors duration-120 ease-out hover:bg-glass active:bg-glass motion-reduce:transition-none",
       )}
     >
       {content}

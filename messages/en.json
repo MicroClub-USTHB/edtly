@@ -1,13 +1,14 @@
 {
   "Metadata": {
     "title": "Edtly",
-    "tagline": "USTHB Informatique timetable",
-    "faculty": "USTHB Faculty of Informatics",
-    "description": "The timetable for students of the USTHB Faculty of Informatics, LMD and Engineering. Pick your group and see your lectures, TD and TP. Independent, unofficial project.",
+    "tagline": "USTHB Computer Science timetable",
+    "homeTitle": "Edtly: USTHB Computer Science timetable",
+    "faculty": "USTHB Computer Science",
+    "description": "Your USTHB Computer Science timetable, LMD and Engineering: lectures, TD and TP for your group. Free, no account, works offline.",
     "ogImageAlt": "Edtly logo",
     "timetableTitle": "{programme} timetable",
     "timetableSectionTitle": "{programme} timetable · Section {section}",
-    "timetableDescription": "{programme} timetable at the USTHB Faculty of Informatics: lectures, TD and TP for semester {semester}, {year}. A fast, unofficial viewer based on the faculty PDF."
+    "timetableDescription": "{programme} timetable for USTHB Computer Science: lectures, TD and TP for semester {semester}, {year}, from the official faculty PDF. Free, no account, works offline."
   },
   "Onboarding": {
     "title": "What do you study?",
@@ -79,10 +80,6 @@
     "seeAllGroups": "See all groups",
     "others": "others",
     "otherSessions": "{count, plural, one {# session for another group} other {# sessions for other groups}}",
-    "legendMine": "{group} sessions",
-    "legendCours": "Section lectures",
-    "legendOthers": "Other groups",
-    "legendOthersCount": "Other groups (+n)",
     "updatedOn": "Updated {date}",
     "officialPdf": "Official PDF",
     "conflictWith": "Overlaps {module} ({start} – {end})",
@@ -91,7 +88,9 @@
     "freeGap": "Free time · {duration}",
     "freeShort": "Free",
     "weeksAhead": "{count, plural, one {Next week} other {In # weeks}}",
-    "weeksBehind": "{count, plural, one {Last week} other {# weeks ago}}"
+    "weeksBehind": "{count, plural, one {Last week} other {# weeks ago}}",
+    "moreGroups": "{count, plural, one {+# other group} other {+# other groups}}",
+    "change": "Change"
   },
   "Session": {
     "title": "Session details",
@@ -204,7 +203,8 @@
     "extrasCount": "{count, plural, one {# retake} other {# retakes}}",
     "emptyTitle": "No modules in your timetable",
     "emptyBody": "You have hidden every module. Customise your timetable to show them again.",
-    "legend": "My sessions"
+    "mineShort": "Mine",
+    "fullShort": "Full"
   },
   "Now": {
     "region": "Right now",
@@ -340,6 +340,7 @@
       "cancelledSeries": "Class cancelled every week",
       "restored": "Official time restored",
       "restoredAll": "Official timetable restored"
-    }
+    },
+    "move": "Move"
   }
 }

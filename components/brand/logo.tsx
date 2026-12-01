@@ -4,12 +4,12 @@ export function Logo({ tone = "brand", title = "Edtly", ...props }: MarkProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 2493.62 949"
+      viewBox="0 0 2427 940"
       fill="currentColor"
       {...markA11y(title)}
       {...props}
     >
-      <g transform="scale(6.04)">
+      <g transform="scale(6)">
         <path d={SYMBOL_FRAME} />
         <rect
           x="45"
@@ -21,7 +21,7 @@ export function Logo({ tone = "brand", title = "Edtly", ...props }: MarkProps) {
         />
       </g>
 
-      <g transform="translate(769.62 0)">
+      <g transform="translate(770 720)">
         {LETTERS.map((d) => (
           <path key={d.slice(0, 12)} d={d} />
         ))}

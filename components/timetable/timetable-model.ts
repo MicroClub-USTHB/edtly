@@ -23,6 +23,7 @@ export type TimetableModel = {
   tpGroup: string | null;
   labelGroup: string | null;
   mineLabel: string | null;
+  groupsText: string;
   sessions: Session[];
   mine: Matcher;
   conflicts: Conflicts;

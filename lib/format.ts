@@ -29,3 +29,6 @@ export const parseIsoDate = (iso: string) => {
 
 export const formatLongDate = (date: Date, locale: string) =>
   formatter(locale, { day: "numeric", month: "long" }).format(date);
+
+export const sentenceDay = (name: string, locale: string) =>
+  locale === "fr" ? name.toLowerCase() : name;

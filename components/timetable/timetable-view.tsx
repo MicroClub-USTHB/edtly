@@ -553,6 +553,7 @@ export function TimetableView({
     tpGroup,
     labelGroup,
     mineLabel,
+    groupsText: groupsText ?? "",
     sessions: visible,
     mine,
     conflicts,

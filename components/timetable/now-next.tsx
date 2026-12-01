@@ -1,11 +1,13 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { SheetAnchor } from "@/components/ui/sheet";
+import { sentenceDay } from "@/lib/format";
 import { useDuration } from "@/lib/hooks/use-duration";
 import { useSessionLabels } from "@/lib/hooks/use-session-labels";
 import { sessionKey, type DayStatus } from "@/lib/timetable/schedule";
 import { DAYS, type Session } from "@/lib/timetable/types";
+import { Glow } from "@/components/brand/glow";
 import { cn } from "@/lib/utils";
 import { NowRow } from "./now-row";
 
@@ -35,6 +37,7 @@ export function NowNext({
   const days = useTranslations("Days.long");
   const duration = useDuration();
   const labels = useSessionLabels();
+  const locale = useLocale();
 
   const open =
     (session: Session, dayIndex = todayIndex) =>
@@ -95,7 +98,7 @@ export function NowNext({
         title={
           next
             ? t("doneNext", {
-                day: days(DAYS[next.dayIndex]).toLowerCase(),
+                day: sentenceDay(days(DAYS[next.dayIndex]), locale),
                 time: next.session.start,
                 module: next.session.module,
               })
@@ -110,12 +113,15 @@ export function NowNext({
     <section
       aria-label={t("region")}
       className={cn(
-        "flex flex-col divide-y divide-background overflow-hidden rounded-session bg-muted",
-        layout === "row" && "lg:flex-row lg:divide-x lg:divide-y-0",
+        "glass relative flex flex-col divide-y divide-hairline overflow-hidden rounded-banner bg-[linear-gradient(100deg,var(--now-wash),transparent_60%)]",
+        layout === "row" && "lg:flex-row lg:divide-x lg:divide-y-0 lg:pr-24",
         className,
       )}
     >
       {rows}
+      {layout === "row" && (
+        <Glow className="pointer-events-none absolute top-1/2 right-5 hidden w-16 -translate-y-1/2 lg:block" />
+      )}
     </section>
   );
 }

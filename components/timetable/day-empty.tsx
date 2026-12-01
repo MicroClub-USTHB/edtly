@@ -1,7 +1,8 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { sentenceDay } from "@/lib/format";
 import { useSessionLabels } from "@/lib/hooks/use-session-labels";
 import { setDay } from "@/lib/stores/view-store";
 import type { NextSession } from "@/lib/timetable/schedule";
@@ -28,8 +29,9 @@ export function DayEmpty({
   const filters = useTranslations("Filters");
   const days = useTranslations("Days.long");
   const labels = useSessionLabels();
-  const when = isToday ? t("today") : days(day).toLowerCase();
-  const nextDay = next ? days(DAYS[next.dayIndex]).toLowerCase() : "";
+  const locale = useLocale();
+  const when = isToday ? t("today") : sentenceDay(days(day), locale);
+  const nextDay = next ? sentenceDay(days(DAYS[next.dayIndex]), locale) : "";
 
   if (filtered) {
     return (

@@ -1,6 +1,6 @@
 # Edtly
 
-Unofficial timetable PWA for USTHB Faculty of Informatics students. French is the default locale, English the second.
+Unofficial timetable PWA for USTHB Faculty of Informatics students. English is the default locale, French the second. The theme is dark by default, with light one tap away in Settings.
 
 ## Workflow
 
@@ -40,7 +40,7 @@ Unofficial timetable PWA for USTHB Faculty of Informatics students. French is th
   - Values with no scale equivalent stay arbitrary: `text-[28px]`, `tracking-[-0.01em]`.
 - Use the brand tokens from `styles/globals.css` (`bg-primary`, `text-foreground-secondary`, `bg-tint`, `rounded-sheet`…) instead of raw hex values.
 - Text sizes use the custom scale: `text-display`, `text-title`, `text-screen`, `text-heading`, `text-label`, `text-note`, `text-meta`, `text-overline`, `text-tab`. A new size also goes into the `font-size` group in `lib/utils.ts`, or `cn()` drops it when merging classes.
-- The desktop layout starts at `lg`, redefined to 1280px in `styles/globals.css`; below it the mobile layout fills the width. `DESKTOP_QUERY` in `lib/hooks/use-media-query.ts` stays equal to that breakpoint.
+- The desktop layout starts at `lg`, redefined to 1280px in `styles/globals.css`; below it the mobile layout fills the width. `DESKTOP_QUERY` in `lib/breakpoints.ts` (re-exported by `lib/hooks/use-media-query.ts`) stays equal to that breakpoint.
 - Horizontal page padding is `px-gutter` (12, 20 or 32px depending on width).
 
 ## Timetable data

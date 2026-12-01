@@ -125,11 +125,11 @@ export function Sheet({
           <m.div
             style={popover ? popoverStyle(anchor, widths[size].px) : undefined}
             className={cn(
-              "absolute flex flex-col overflow-hidden bg-background",
+              "absolute flex flex-col overflow-hidden bg-[color-mix(in_srgb,var(--surface)_92%,transparent)] shadow-[inset_0_1px_0_var(--hairline),0_-20px_40px_-20px_rgb(0_0_0/0.6)] backdrop-blur-lg",
               popover
                 ? cn(
                     widths[size].className,
-                    "rounded-sheet border border-border shadow-[0_12px_40px_rgb(30_22_21/0.14)]",
+                    "rounded-sheet border border-hairline shadow-[0_12px_40px_rgb(0_0_0/0.3)]",
                   )
                 : "inset-x-0 bottom-0 mx-auto max-h-[92dvh] max-w-140 rounded-t-sheet lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2 lg:rounded-sheet",
             )}
@@ -160,7 +160,7 @@ export function Sheet({
             >
               <span
                 aria-hidden="true"
-                className="h-1 w-9 self-center rounded-full bg-border lg:hidden"
+                className="h-1 w-9 self-center rounded-full bg-hairline lg:hidden"
               />
 
               <div className="flex items-center justify-between gap-3">
@@ -170,7 +170,7 @@ export function Sheet({
                   type="button"
                   aria-label={closeLabel}
                   onClick={onClose}
-                  className="-my-2 -mr-3 flex size-11 shrink-0 items-center justify-center rounded-full text-foreground-secondary transition-colors duration-120 ease-out hover:bg-muted active:bg-muted-hover"
+                  className="-my-2 -mr-3 flex size-11 shrink-0 items-center justify-center rounded-full text-foreground-secondary transition-colors duration-120 ease-out hover:bg-glass active:bg-muted"
                 >
                   <X size={18} strokeWidth={1.75} aria-hidden="true" />
                 </button>

@@ -23,7 +23,7 @@ export function FilterChips({
           selected={values.includes(option.value)}
           aria-label={option.ariaLabel}
           onClick={() => onToggle(option.value)}
-          className="lg:min-h-9 lg:min-w-11 lg:px-3 lg:text-sm"
+          className="lg:min-h-11 lg:min-w-11 lg:px-3 lg:text-sm"
         >
           {option.label}
         </Chip>

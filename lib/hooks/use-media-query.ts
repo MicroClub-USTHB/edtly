@@ -16,4 +16,4 @@ export function useMediaQuery(query: string) {
   );
 }
 
-export const DESKTOP_QUERY = "(min-width: 1280px)";
+export { DESKTOP_QUERY } from "@/lib/breakpoints";

@@ -26,7 +26,7 @@ export function DesktopToolbar({
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h2 className="min-h-8 text-screen">
+      <h2 className="min-h-8 text-title">
         {week.dates &&
           t("weekOf", formatWeekRange(week.dates[0], week.dates[5], locale))}
       </h2>

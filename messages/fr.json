@@ -1,17 +1,18 @@
 {
   "Metadata": {
     "title": "Edtly",
-    "tagline": "Emploi du temps USTHB Informatique",
-    "faculty": "Faculté d'Informatique, USTHB",
-    "description": "L'emploi du temps des étudiants de la Faculté d'Informatique de l'USTHB, LMD et Ingénieur. Choisissez votre groupe, consultez vos cours, TD et TP. Projet indépendant, non officiel.",
+    "tagline": "Emploi du temps d'Informatique de l'USTHB",
+    "homeTitle": "Edtly : emploi du temps d'Informatique de l'USTHB",
+    "faculty": "Informatique, USTHB",
+    "description": "Ton emploi du temps d'Informatique à l'USTHB, LMD et Ingénieur : cours, TD et TP de ton groupe. Gratuit, sans compte, hors ligne.",
     "ogImageAlt": "Logo Edtly",
     "timetableTitle": "Emploi du temps {programme}",
     "timetableSectionTitle": "Emploi du temps {programme} · Section {section}",
-    "timetableDescription": "Emploi du temps {programme} à la Faculté d'Informatique de l'USTHB : cours, TD et TP du semestre {semester}, année {year}. Consultation rapide et non officielle, d'après le PDF de la faculté."
+    "timetableDescription": "Emploi du temps {programme} en Informatique à l'USTHB : cours, TD et TP du semestre {semester}, année {year}, d'après le PDF officiel de la faculté. Gratuit, sans compte, hors ligne."
   },
   "Onboarding": {
-    "title": "Quel est votre parcours ?",
-    "description": "Edtly le garde en mémoire. Vous pouvez le changer à tout moment.",
+    "title": "Tu étudies quoi ?",
+    "description": "Edtly s'en souvient. Tu peux le changer à tout moment.",
     "footnote": "Sans compte · Source : finfo.usthb.dz"
   },
   "Picker": {
@@ -79,10 +80,6 @@
     "seeAllGroups": "Voir tous les groupes",
     "others": "autres",
     "otherSessions": "{count, plural, one {# séance d'un autre groupe} other {# séances des autres groupes}}",
-    "legendMine": "Les séances de {group}",
-    "legendCours": "Cours de la section",
-    "legendOthers": "Autres groupes",
-    "legendOthersCount": "Autres groupes (+n)",
     "updatedOn": "Mis à jour le {date}",
     "officialPdf": "PDF officiel",
     "conflictWith": "Chevauche {module} ({start} – {end})",
@@ -91,7 +88,9 @@
     "freeGap": "Temps libre · {duration}",
     "freeShort": "Libre",
     "weeksAhead": "{count, plural, one {Semaine prochaine} other {Dans # semaines}}",
-    "weeksBehind": "{count, plural, one {Semaine dernière} other {Il y a # semaines}}"
+    "weeksBehind": "{count, plural, one {Semaine dernière} other {Il y a # semaines}}",
+    "moreGroups": "{count, plural, one {+# autre groupe} other {+# autres groupes}}",
+    "change": "Changer"
   },
   "Session": {
     "title": "Détails de la séance",
@@ -146,7 +145,7 @@
   },
   "Error": {
     "title": "Une erreur est survenue",
-    "description": "Une erreur inattendue s'est produite. Veuillez réessayer.",
+    "description": "Une erreur inattendue s'est produite. Réessaie.",
     "retry": "Réessayer"
   },
   "Toggles": {
@@ -163,7 +162,7 @@
     "check": "Vérifier",
     "updated": "Emploi du temps mis à jour",
     "see": "Voir",
-    "checkFailed": "Mise à jour impossible. Réessayez plus tard.",
+    "checkFailed": "Mise à jour impossible. Réessaie plus tard.",
     "upToDate": "Emploi du temps à jour"
   },
   "Legal": {
@@ -186,7 +185,7 @@
     "moduleTdGroup": "Groupe de TD pour {module}",
     "moduleTpGroup": "Groupe de TP pour {module}",
     "extras": "Modules en dette",
-    "extrasHint": "Ajoutez un module d'une autre année ou d'une autre spécialité.",
+    "extrasHint": "Ajoute un module d'une autre année ou d'une autre spécialité.",
     "add": "Ajouter un module",
     "addTitle": "Ajouter un module",
     "addSubmit": "Ajouter ce module",
@@ -202,9 +201,10 @@
     "allModules": "Tous les modules",
     "hiddenCount": "{count, plural, one {# masqué} other {# masqués}}",
     "extrasCount": "{count, plural, one {# en dette} other {# en dette}}",
-    "emptyTitle": "Aucun module dans votre emploi du temps",
-    "emptyBody": "Vous avez masqué tous les modules. Personnalisez votre emploi du temps pour en réafficher.",
-    "legend": "Mes séances"
+    "emptyTitle": "Aucun module dans ton emploi du temps",
+    "emptyBody": "Tu as masqué tous les modules. Personnalise ton emploi du temps pour en réafficher.",
+    "mineShort": "Le mien",
+    "fullShort": "Complet"
   },
   "Now": {
     "region": "Maintenant",
@@ -238,7 +238,7 @@
     "show": "{count, plural, =0 {Aucune séance} one {Voir # séance} other {Voir # séances}}",
     "active": "Filtres : {list}",
     "noMatch": "Aucune séance ne correspond aux filtres",
-    "noMatchBody": "Modifiez ou effacez les filtres pour revoir votre emploi du temps."
+    "noMatchBody": "Modifie ou efface les filtres pour revoir ton emploi du temps."
   },
   "Calendar": {
     "open": "Ajouter à mon agenda",
@@ -249,19 +249,19 @@
     "copy": "Copier",
     "copied": "Copié",
     "copiedAnnounce": "Lien copié",
-    "copyFailed": "Copie impossible. Le lien est sélectionné, copiez-le manuellement.",
+    "copyFailed": "Copie impossible. Le lien est sélectionné, copie-le manuellement.",
     "autoUpdate": "Se met à jour tout seul quand l'emploi du temps change.",
-    "snapshot": "Changement de groupe, de modules ou de cours ? Ajoutez-le à nouveau.",
+    "snapshot": "Changement de groupe, de modules ou de cours ? Ajoute-le à nouveau.",
     "settingsHint": "Google Agenda, mise à jour automatique",
     "addClass": "Google Agenda",
     "addClassLabel": "Ajouter {module} à Google Agenda",
     "changesCount": "{count, plural, one {# cours modifié} other {# cours modifiés}}",
     "updateTitle": "Mettre à jour Google Agenda",
-    "staleNotice": "Votre emploi du temps a changé depuis son ajout.",
-    "updateNotice": "Google Agenda garde la version ajoutée, et Edtly ne peut pas la modifier. Ajoutez le calendrier mis à jour, puis supprimez l'ancien.",
+    "staleNotice": "Ton emploi du temps a changé depuis son ajout.",
+    "updateNotice": "Google Agenda garde la version ajoutée, et Edtly ne peut pas la modifier. Ajoute le calendrier mis à jour, puis supprime l'ancien.",
     "googleUpdated": "Ajouter le calendrier mis à jour",
     "opened": "Ouvert dans Google Agenda le {date}. Edtly ne peut pas vérifier l'ajout.",
-    "removeOld": "Ensuite, dans les paramètres de Google Agenda, sélectionnez l'ancien calendrier Edtly et désabonnez-vous.",
+    "removeOld": "Ensuite, dans les paramètres de Google Agenda, sélectionne l'ancien calendrier Edtly et désabonne-toi.",
     "openSettings": "Ouvrir les paramètres de Google Agenda",
     "event": {
       "teacher": "Enseignant : {name}",
@@ -272,19 +272,19 @@
     },
     "feed": {
       "description": "Emploi du temps {programme}, semestre {semester}, {year}. Généré par Edtly d'après le PDF officiel de la Faculté d'Informatique de l'USTHB. Edtly n'est pas un service officiel.",
-      "missing": "Cet emploi du temps n'est plus publié. Ouvrez Edtly, choisissez votre parcours et ajoutez le nouveau lien."
+      "missing": "Cet emploi du temps n'est plus publié. Ouvre Edtly, choisis ton parcours et ajoute le nouveau lien."
     }
   },
   "Overrides": {
     "dragRole": "cours déplaçable",
-    "instructions": "Appuyez sur Espace pour saisir ce cours. Choisissez un nouvel horaire avec les flèches, puis appuyez sur Espace pour le déposer, ou sur Échap pour annuler. Appuyez sur Entrée pour voir les détails.",
+    "instructions": "Appuie sur Espace pour saisir ce cours. Choisis un nouvel horaire avec les flèches, puis appuie sur Espace pour le déposer, ou sur Échap pour annuler. Appuie sur Entrée pour voir les détails.",
     "announce": {
       "start": "Cours saisi : {session}.",
       "over": "Sur {target}.",
       "overConflict": "Sur {target}. Chevauche {module}.",
       "outside": "Hors d'un créneau.",
       "home": "Revenu à son horaire actuel.",
-      "drop": "Déposé sur {target}. Choisissez cette semaine seulement ou chaque semaine.",
+      "drop": "Déposé sur {target}. Choisis cette semaine seulement ou chaque semaine.",
       "cancel": "Déplacement annulé. {session} n'a pas changé."
     },
     "pillConflict": "{target} · chevauche {module}",
@@ -315,13 +315,13 @@
     "duration": "Durée",
     "room": "Salle",
     "preview": "Nouvel horaire",
-    "invalidTime": "Choisissez une heure de début valide",
+    "invalidTime": "Choisis une heure de début valide",
     "cancelClass": "Annuler le cours",
     "restoreClass": "Rétablir le cours",
     "restoreOfficial": "Rétablir l'horaire officiel",
     "cancelled": "Annulé",
     "changesTitle": "Cours modifiés",
-    "changesEmpty": "Aucun changement. Faites glisser un cours pour le déplacer, ou ouvrez-le pour le modifier ou l'annuler.",
+    "changesEmpty": "Aucun changement. Fais glisser un cours pour le déplacer, ou ouvre-le pour le modifier ou l'annuler.",
     "changesCount": "{count, plural, one {# changement} other {# changements}}",
     "changesHint": "Déplacer, modifier ou annuler un cours",
     "scopeWeek": "Semaine du {date} seulement",
@@ -340,6 +340,7 @@
       "cancelledSeries": "Cours annulé chaque semaine",
       "restored": "Horaire officiel rétabli",
       "restoredAll": "Emploi du temps officiel rétabli"
-    }
+    },
+    "move": "Déplacer"
   }
 }

@@ -23,9 +23,9 @@ type SegmentedControlProps<T extends string> = {
 
 const sizes = {
   md: "h-11 min-w-0 flex-1 text-label",
-  sm: "h-9 w-12 text-sm",
-  compact: "h-9 px-4 text-sm",
-  icon: "size-9",
+  sm: "h-11 min-w-11 flex-1 text-sm",
+  compact: "h-11 px-4 text-sm",
+  icon: "size-11",
 } as const;
 
 export function SegmentedControl<T extends string>({
@@ -41,7 +41,10 @@ export function SegmentedControl<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className={cn("flex gap-1 rounded-full bg-muted p-1", className)}
+      className={cn(
+        "flex gap-1 rounded-full bg-glass p-1 ring-1 ring-hairline ring-inset",
+        className,
+      )}
     >
       {options.map((option) => {
         const selected = option.value === value;
@@ -56,15 +59,15 @@ export function SegmentedControl<T extends string>({
               "relative flex items-center justify-center rounded-full select-none transition-colors duration-120 ease-out motion-reduce:transition-none",
               sizes[size],
               selected
-                ? "text-tint-foreground"
-                : "text-foreground-secondary hover:bg-muted-hover hover:text-foreground active:bg-border",
+                ? "font-semibold text-td-foreground"
+                : "text-foreground-secondary hover:bg-muted hover:text-foreground active:bg-muted-hover",
             )}
           >
             {selected && (
               <m.span
                 layoutId={id}
                 aria-hidden="true"
-                className="absolute inset-0 rounded-full bg-tint"
+                className="absolute inset-0 rounded-full bg-td"
                 transition={{ duration: 0.2, ease: EASE_OUT }}
               />
             )}

@@ -9,7 +9,6 @@ import {
 
 export type Slot = { start: string; end: string };
 export type SlotSessions = Slot & { mains: Session[]; others: Session[] };
-export type Tone = "mine" | "cours" | "other";
 export type Matcher = (session: Session) => boolean;
 
 const TYPE_ORDER: Record<SessionType, number> = { cours: 0, td: 1, tp: 2 };
@@ -67,8 +66,11 @@ export function resolveTpGroup(
   return tpGroups.length === 1 ? tpGroups[0] : null;
 }
 
-export const mainTone = (session: Session): Exclude<Tone, "other"> =>
-  session.type === "cours" ? "cours" : "mine";
+export const otherGroupCount = (others: Session[]) =>
+  new Set(others.flatMap((session) => session.groups)).size || others.length;
+
+export const busyDays = (sessions: Session[]) =>
+  new Set(sessions.map((session) => DAYS.indexOf(session.day)));
 
 export const occupies = (session: Session) =>
   !session.change?.cancelled && session.change?.preview !== "source";

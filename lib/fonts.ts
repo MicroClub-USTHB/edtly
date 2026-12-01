@@ -1,18 +1,28 @@
-import { Varela_Round } from "next/font/google";
-import localFont from "next/font/local";
+import { DM_Mono, DM_Sans, Host_Grotesk } from "next/font/google";
 
-export const bpmfHuninn = localFont({
-  src: "../public/fonts/bpmf-huninn-latin.woff2",
-  weight: "400",
-  style: "normal",
-  variable: "--font-bpmf-huninn",
+// "latin" covers English and French. Only the two faces above the fold are preloaded;
+// DM Mono loads on demand. Same setup as USTHB Library (src/app/fonts.ts).
+
+export const hostGrotesk = Host_Grotesk({
+  variable: "--font-host-grotesk",
+  subsets: ["latin"],
   display: "swap",
 });
 
-export const varelaRound = Varela_Round({
-  variable: "--font-varela-round",
-  weight: "400",
-  subsets: ["latin", "latin-ext"],
+export const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const dmMono = DM_Mono({
+  variable: "--font-dm-mono",
+  weight: ["400", "500"],
+  subsets: ["latin"],
   display: "swap",
   preload: false,
 });
+
+export const fontVariables = [hostGrotesk, dmSans, dmMono]
+  .map((font) => font.variable)
+  .join(" ");

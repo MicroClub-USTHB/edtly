@@ -8,8 +8,7 @@ import type { SheetAnchor } from "@/components/ui/sheet";
 import { useSessionLabels } from "@/lib/hooks/use-session-labels";
 import { isCancelled } from "@/lib/timetable/overrides";
 import {
-  abbreviate,
-  mainTone,
+  otherGroupCount,
   sessionKey,
   type Conflicts,
   type Matcher,
@@ -18,6 +17,7 @@ import {
 import type { Day } from "@/lib/timetable/types";
 import { cn } from "@/lib/utils";
 import { ConflictNote } from "./conflict-note";
+import { SESSION_TONES } from "./session-tones";
 
 type DesktopCellProps = {
   day: Day;
@@ -25,6 +25,7 @@ type DesktopCellProps = {
   cell: SlotSessions;
   group: string | null;
   current: boolean;
+  today: boolean;
   free: boolean;
   conflicts: Conflicts;
   changed: ReadonlySet<string>;
@@ -38,6 +39,7 @@ export function DesktopCell({
   cell,
   group,
   current,
+  today,
   free,
   conflicts,
   changed,
@@ -57,11 +59,11 @@ export function DesktopCell({
         label: `${dayName} ${cell.start}`,
       }}
       shape="cell"
-      className="flex min-w-0 flex-col gap-1"
+      className="flex min-w-0 flex-1 flex-col gap-1"
     >
       {free && (
-        <span className="flex h-8 items-center rounded-full border border-dashed border-border px-3 text-xs text-foreground-muted">
-          {t("freeShort")}
+        <span className="flex flex-1 items-start rounded-cell border border-dashed border-hairline px-3 py-2 text-meta text-foreground-muted">
+          {group ? t("freeFor", { group }) : t("freeShort")}
         </span>
       )}
 
@@ -84,12 +86,11 @@ export function DesktopCell({
               onOpen(event.currentTarget.getBoundingClientRect(), key)
             }
             className={cn(
-              "flex flex-col gap-0.5 rounded-banner px-3 py-2 text-left transition-[color,background-color,opacity] duration-200 ease-out motion-reduce:transition-none",
+              "flex min-h-0 flex-1 flex-col gap-0.5 overflow-hidden rounded-cell px-3 py-2 text-left transition-[color,background-color,opacity,filter] duration-200 ease-out motion-reduce:transition-none",
+              today && !cancelled && "ring-[1.5px] ring-glow/55 ring-inset",
               cancelled
                 ? "bg-muted text-foreground-muted hover:bg-muted-hover"
-                : mainTone(session) === "cours"
-                  ? "bg-cours-tint text-cours-foreground hover:bg-cours-tint-strong"
-                  : "bg-tint text-tint-foreground hover:bg-tint-strong",
+                : cn(SESSION_TONES[session.type], "hover:brightness-110"),
               conflict && "outline-1 outline-warning/60",
               changed.has(key) && "outline-2 outline-primary",
               preview === "target" && "outline-2 outline-offset-1 outline-primary",
@@ -99,13 +100,13 @@ export function DesktopCell({
           >
             <span
               className={cn(
-                "text-sm leading-4.75 wrap-anywhere",
+                "font-mono text-sm leading-4.75 font-medium tracking-[-0.02em] wrap-anywhere",
                 cancelled && "line-through decoration-1",
               )}
             >
               {session.module}
             </span>
-            <span className="text-meta">
+            <span className="truncate text-meta opacity-85">
               {labels.meta(session, group)}
               {current && !cancelled && ` · ${t("now")}`}
             </span>
@@ -115,28 +116,22 @@ export function DesktopCell({
         );
       })}
 
-      {cell.others.map((session) => {
-        const key = sessionKey(session);
-        return (
-          <button
-            key={key}
-            type="button"
-            aria-haspopup="dialog"
-            onClick={(event) =>
-              onOpen(event.currentTarget.getBoundingClientRect(), key)
-            }
-            className="truncate rounded-full px-3 text-left text-xs leading-4.25 text-foreground-muted transition-colors duration-120 ease-out hover:text-foreground motion-reduce:transition-none"
-          >
-            {[
-              labels.groups(session),
-              `${labels.type(session)} ${abbreviate(session.module)}`,
-              session.room,
-            ]
-              .filter(Boolean)
-              .join(" · ")}
-          </button>
-        );
-      })}
+      {cell.others.length > 0 && (
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          aria-label={`${dayName} ${cell.start}, ${t("otherSessions", { count: cell.others.length })}. ${t("seeAllGroups")}`}
+          onClick={(event) =>
+            onOpen(
+              event.currentTarget.getBoundingClientRect(),
+              sessionKey(cell.others[0]),
+            )
+          }
+          className="relative flex min-h-6 items-center self-start rounded-full after:absolute after:-inset-x-1 after:-inset-y-2.5 border border-border px-2.5 font-mono text-meta text-foreground-muted transition-colors duration-120 ease-out hover:text-foreground motion-reduce:transition-none"
+        >
+          {t("moreGroups", { count: otherGroupCount(cell.others) })}
+        </button>
+      )}
     </DropZone>
   );
 }

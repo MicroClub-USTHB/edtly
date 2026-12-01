@@ -7,13 +7,12 @@ import { ServiceWorker } from "@/components/pwa/service-worker";
 import { LazyToaster } from "@/components/ui/lazy-toaster";
 import { routing } from "@/i18n/routing";
 import { bootScript } from "@/lib/boot-script";
-import { bpmfHuninn, varelaRound } from "@/lib/fonts";
+import { fontVariables } from "@/lib/fonts";
 import { startupImages } from "@/lib/pwa/splash";
-import { ogLocales, site } from "@/lib/site";
+import { socialFor } from "@/lib/seo";
+import { site } from "@/lib/site";
 import { MotionProvider } from "@/providers/motion-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import "@/styles/globals.css";
 
 export function generateStaticParams() {
@@ -23,17 +22,8 @@ export function generateStaticParams() {
 export const unstable_paramMatching = { locale: "not-found" } as const;
 
 export const viewport: Viewport = {
-  themeColor: [
-    {
-      media: "(prefers-color-scheme: light)",
-      color: site.colors.background.light,
-    },
-    {
-      media: "(prefers-color-scheme: dark)",
-      color: site.colors.background.dark,
-    },
-  ],
-  colorScheme: "light dark",
+  themeColor: site.colors.background.dark,
+  colorScheme: "dark light",
   viewportFit: "cover",
 };
 
@@ -44,6 +34,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(site.url),
     applicationName: site.name,
+    authors: [site.author],
+    creator: site.author.name,
+    category: "education",
+    formatDetection: { telephone: false, email: false, address: false },
     title: { default: t("title"), template: `%s · ${site.name}` },
     description: t("description"),
     icons: {
@@ -58,23 +52,12 @@ export async function generateMetadata(): Promise<Metadata> {
       statusBarStyle: "default",
       startupImage: startupImages,
     },
-    openGraph: {
-      type: "website",
-      siteName: site.name,
+    ...socialFor(locale, {
       title: t("title"),
       description: t("description"),
-      locale: ogLocales[locale as keyof typeof ogLocales],
-      alternateLocale: routing.locales
-        .filter((l) => l !== locale)
-        .map((l) => ogLocales[l]),
-      images: [{ ...site.ogImage, alt: t("ogImageAlt") }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t("title"),
-      description: t("description"),
-      images: [site.ogImage.url],
-    },
+      url: `/${locale}`,
+      imageAlt: t("ogImageAlt"),
+    }),
   };
 }
 
@@ -87,7 +70,7 @@ export default async function LocaleLayout({
     <ViewTransitions>
       <html
         lang={locale}
-        className={`${bpmfHuninn.variable} ${varelaRound.variable} antialiased`}
+        className={`${fontVariables} antialiased`}
         suppressHydrationWarning
       >
         <body className="min-h-dvh">
@@ -96,7 +79,7 @@ export default async function LocaleLayout({
           <NextIntlClientProvider>
             <ThemeProvider
               attribute="class"
-              defaultTheme="system"
+              defaultTheme="dark"
               enableSystem
               disableTransitionOnChange
             >
@@ -104,9 +87,6 @@ export default async function LocaleLayout({
 
               <LazyToaster />
               <ServiceWorker />
-
-              <Analytics />
-              <SpeedInsights />
             </ThemeProvider>
           </NextIntlClientProvider>
         </body>

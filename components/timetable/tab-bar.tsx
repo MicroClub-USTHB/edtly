@@ -1,15 +1,9 @@
 "use client";
 
-import { Columns3, Rows3, Settings2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { setView, useView, type View } from "@/lib/stores/view-store";
+import { setView, useView } from "@/lib/stores/view-store";
 import { cn } from "@/lib/utils";
-
-const tabs = [
-  { view: "day", Icon: Rows3 },
-  { view: "week", Icon: Columns3 },
-  { view: "settings", Icon: Settings2 },
-] as const satisfies readonly { view: View; Icon: typeof Rows3 }[];
+import { VIEW_TABS } from "./view-tabs";
 
 export function TabBar() {
   const t = useTranslations("Tabs");
@@ -18,9 +12,10 @@ export function TabBar() {
   return (
     <nav
       aria-label={t("label")}
-      className="sticky bottom-0 mt-auto flex justify-center border-t border-divider bg-background px-3 pt-1.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]"
+      className="sticky bottom-0 z-10 mt-auto px-3 pt-2 pb-[max(0.625rem,env(safe-area-inset-bottom))]"
     >
-      {tabs.map(({ view, Icon }) => {
+      <div className="glass mx-auto flex max-w-md justify-center rounded-[20px] px-1 py-1">
+      {VIEW_TABS.map(({ view, Icon }) => {
         const active = view === current;
         return (
           <button
@@ -32,9 +27,9 @@ export function TabBar() {
               window.scrollTo({ top: 0 });
             }}
             className={cn(
-              "flex h-14 flex-1 flex-col items-center justify-center gap-0.75 rounded-chip sm:max-w-44 transition-colors duration-120 ease-out motion-reduce:transition-none",
+              "flex h-13 flex-1 flex-col items-center justify-center gap-0.75 rounded-chip sm:max-w-44 transition-colors duration-120 ease-out motion-reduce:transition-none",
               active
-                ? "text-primary"
+                ? "text-link"
                 : "text-foreground-muted hover:text-foreground active:text-foreground",
             )}
           >
@@ -47,6 +42,7 @@ export function TabBar() {
           </button>
         );
       })}
+      </div>
     </nav>
   );
 }

@@ -1,15 +1,13 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { SESSION_TYPES } from "@/lib/timetable/types";
 import { cn } from "@/lib/utils";
+import { SESSION_SWATCHES } from "./session-tones";
 
-type WeekLegendProps = {
-  mine: string | null;
-  cours: string;
-  others: string | null;
-  className?: string;
-};
+export function WeekLegend({ className }: { className?: string }) {
+  const types = useTranslations("SessionTypes");
 
-const DOT = "size-2.5 shrink-0 rounded-full";
-
-export function WeekLegend({ mine, cours, others, className }: WeekLegendProps) {
   return (
     <ul
       className={cn(
@@ -17,27 +15,18 @@ export function WeekLegend({ mine, cours, others, className }: WeekLegendProps) 
         className,
       )}
     >
-      {mine && (
-        <li className="flex items-center gap-1.5">
-          <span aria-hidden="true" className={cn(DOT, "bg-primary")} />
-          {mine}
-        </li>
-      )}
-
-      <li className="flex items-center gap-1.5">
-        <span aria-hidden="true" className={cn(DOT, "bg-cours")} />
-        {cours}
-      </li>
-
-      {others && (
-        <li className="flex items-center gap-1.5">
+      {SESSION_TYPES.map((type) => (
+        <li key={type} className="flex items-center gap-1.5">
           <span
             aria-hidden="true"
-            className={cn(DOT, "border border-border-strong bg-muted")}
+            className={cn(
+              "size-3 shrink-0 rounded-[4px] ring-1 ring-border ring-inset",
+              SESSION_SWATCHES[type],
+            )}
           />
-          {others}
+          {types(type)}
         </li>
-      )}
+      ))}
     </ul>
   );
 }

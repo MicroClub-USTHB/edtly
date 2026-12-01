@@ -36,7 +36,7 @@ export function DayChip({
         today
           ? "bg-primary text-primary-foreground"
           : selected
-            ? "text-tint-foreground"
+            ? "text-td-foreground"
             : "text-foreground-secondary hover:bg-muted active:bg-muted-hover",
       )}
     >
@@ -44,7 +44,7 @@ export function DayChip({
         <m.span
           layoutId="day-chip"
           aria-hidden="true"
-          className="absolute inset-0 rounded-chip bg-tint"
+          className="absolute inset-0 rounded-chip bg-td"
           transition={{ duration: DURATION.base, ease: EASE_OUT }}
         />
       )}
@@ -57,7 +57,7 @@ export function DayChip({
       >
         {label}
       </span>
-      <span className="relative text-[17px] leading-5.5 tabular-nums">
+      <span className="relative text-[17px] leading-5.5 font-medium tabular-nums">
         {date ?? " "}
       </span>
     </button>
