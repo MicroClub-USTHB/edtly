@@ -77,7 +77,6 @@ export function DesktopWeek({
               key={DAYS[index]}
               data-today-mark={index}
               style={{ gridRow: 1, gridColumn: column + 2 }}
-              aria-label={date ? `${names(DAYS[index])} ${date}` : undefined}
               className={cn(
                 "flex h-9 items-center justify-center gap-1.5 rounded-cell px-2 text-note font-medium",
                 today
@@ -85,6 +84,9 @@ export function DesktopWeek({
                   : "text-foreground-secondary",
               )}
             >
+              {date && (
+                <span className="sr-only">{`${names(DAYS[index])} ${date}`}</span>
+              )}
               <span aria-hidden={date ? true : undefined}>
                 {wide(index) ? names(DAYS[index]) : short(DAYS[index])}
               </span>
