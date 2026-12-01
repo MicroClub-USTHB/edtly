@@ -10,8 +10,8 @@
     "timetableDescription": "Emploi du temps {programme} à la Faculté d'Informatique de l'USTHB : cours, TD et TP du semestre {semester}, année {year}. Consultation rapide et non officielle, d'après le PDF de la faculté."
   },
   "Onboarding": {
-    "title": "Quel est votre parcours ?",
-    "description": "Edtly le garde en mémoire. Vous pouvez le changer à tout moment.",
+    "title": "Tu étudies quoi ?",
+    "description": "Edtly s'en souvient. Tu peux le changer à tout moment.",
     "footnote": "Sans compte · Source : finfo.usthb.dz"
   },
   "Picker": {

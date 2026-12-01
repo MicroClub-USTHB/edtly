@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { locale as rootLocale } from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { Onboarding } from "@/components/academic/onboarding";
+import { Glow } from "@/components/brand/glow";
 import { Logo } from "@/components/brand/logo";
 import { Disclaimer } from "@/components/shared/disclaimer";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -59,27 +60,29 @@ export default async function HomePage() {
         }}
       />
 
-      <div className="mx-auto flex min-h-dvh w-full max-w-140 flex-col px-gutter pt-4 pb-5 lg:max-w-none lg:px-8 lg:pt-5 lg:pb-8">
-        <Logo className="mt-1.5 h-7.5 w-auto shrink-0 self-start [view-transition-name:edtly-logo] lg:h-8" />
+      <div className="mx-auto flex min-h-dvh w-full max-w-140 flex-col px-gutter pt-4 pb-5 lg:grid lg:max-w-none lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-[6vw] lg:py-12">
+        <main className="flex flex-1 flex-col lg:max-w-140 lg:flex-none">
+          <Logo className="mt-1.5 h-7.5 w-auto shrink-0 self-start [view-transition-name:edtly-logo] lg:mb-14 lg:h-8" />
 
-        <main className="flex flex-1 flex-col lg:mx-auto lg:w-full lg:max-w-110 lg:flex-none lg:pt-18 lg:pb-10">
           <h1 className="sr-only">{`${metadata("title")} · ${metadata("tagline")}`}</h1>
 
           <div className="flex flex-col gap-2 pt-8 pb-7 lg:pt-0">
-            <h2 className="text-screen lg:text-title">{t("title")}</h2>
-            <p className="text-label leading-5.5 text-foreground-secondary lg:text-base">
+            <h2 className="text-screen lg:text-display">{t("title")}</h2>
+            <p className="max-w-[34ch] text-label text-foreground-secondary lg:text-lg">
               {t("description")}
             </p>
           </div>
 
           <Onboarding catalogue={catalogue} />
 
-          <p className="mt-auto pt-8 text-center text-meta text-foreground-muted lg:mt-0 lg:pt-7 lg:text-left">
+          <p className="mt-auto pt-8 text-center font-mono text-meta text-foreground-muted lg:mt-0 lg:pt-7 lg:text-left">
             {t("footnote")}
           </p>
 
           <Disclaimer className="hidden pt-2 lg:flex" />
         </main>
+
+        <Glow className="hidden w-full max-w-[min(40vw,36rem)] justify-self-center lg:block" />
       </div>
     </>
   );
