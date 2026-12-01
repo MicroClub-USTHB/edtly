@@ -129,7 +129,7 @@ export function SessionSheet({
           <div className="flex flex-col gap-0.5">
             <h2
               className={cn(
-                "text-heading wrap-anywhere",
+                "font-mono text-[22px] leading-7 font-medium tracking-[-0.04em] wrap-anywhere",
                 cancelled && "line-through decoration-1",
               )}
             >

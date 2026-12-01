@@ -68,7 +68,7 @@ export function WeekGrid({
             >
               <span
                 className={cn(
-                  "text-tab tracking-[0.08em] uppercase",
+                  "font-mono text-tab tracking-[0.08em] uppercase",
                   !today && "text-foreground-muted",
                 )}
               >
@@ -88,7 +88,7 @@ export function WeekGrid({
           className="grid h-18 gap-1"
           style={columns}
         >
-          <span className="pt-2 text-tab text-foreground-muted tabular-nums">
+          <span className="pt-2 font-mono text-tab text-foreground-muted tabular-nums">
             {row.start}
           </span>
           {days.map((index) => {

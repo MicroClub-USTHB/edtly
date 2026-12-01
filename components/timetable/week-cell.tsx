@@ -75,7 +75,7 @@ export function WeekCell({
     <>
       <span
         className={cn(
-          "line-clamp-2 text-tab wrap-anywhere min-[600px]:hidden",
+          "line-clamp-2 font-mono text-tab font-medium wrap-anywhere min-[600px]:hidden",
           cancelled && "line-through",
         )}
       >
@@ -83,7 +83,7 @@ export function WeekCell({
       </span>
       <span
         className={cn(
-          "line-clamp-2 hidden text-xs wrap-anywhere min-[600px]:block",
+          "line-clamp-2 hidden font-mono text-xs font-medium wrap-anywhere min-[600px]:block",
           cancelled && "line-through",
         )}
       >

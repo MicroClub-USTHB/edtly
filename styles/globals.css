@@ -157,21 +157,27 @@
   --color-error: var(--error);
   --color-error-tint: var(--error-tint);
 
-  --font-sans:
-    var(--font-bpmf-huninn), var(--font-varela-round), ui-rounded, system-ui,
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading:
+    var(--font-host-grotesk), var(--font-dm-sans), ui-sans-serif, system-ui,
     sans-serif;
+  --font-mono:
+    var(--font-dm-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --text-display: 40px;
+  --text-display: 48px;
   --text-display--line-height: 48px;
-  --text-display--letter-spacing: -0.01em;
+  --text-display--letter-spacing: -0.05em;
   --text-title: 28px;
-  --text-title--line-height: 34px;
+  --text-title--line-height: 32px;
+  --text-title--letter-spacing: -0.035em;
   --text-screen: 26px;
   --text-screen--line-height: 32px;
+  --text-screen--letter-spacing: -0.035em;
   --text-heading: 20px;
   --text-heading--line-height: 26px;
+  --text-heading--letter-spacing: -0.02em;
   --text-label: 15px;
-  --text-label--line-height: 20px;
+  --text-label--line-height: 22px;
   --text-note: 13px;
   --text-note--line-height: 18px;
   --text-meta: 12px;
@@ -212,6 +218,17 @@
     @apply halo-glow bg-background text-foreground font-sans;
     background-attachment: fixed;
     font-variant-numeric: tabular-nums;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+  }
+
+  .text-overline {
+    font-family: var(--font-mono);
   }
 
   button,

@@ -47,7 +47,7 @@ export function SessionCard({
       <span className="flex items-start justify-between gap-2.5">
         <span
           className={cn(
-            "text-label wrap-anywhere",
+            "font-mono text-label font-medium tracking-[-0.02em] wrap-anywhere",
             cancelled && "line-through decoration-1",
           )}
         >
@@ -67,7 +67,7 @@ export function SessionCard({
         )}
       </span>
 
-      <span className="text-meta">{meta}</span>
+      <span className="text-meta opacity-85">{meta}</span>
 
       {note}
       {conflict && <ConflictNote text={conflict} className="pt-0.5" />}

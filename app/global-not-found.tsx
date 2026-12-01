@@ -4,7 +4,7 @@ import "@/styles/globals.css";
 import { LogoSymbol } from "@/components/brand/logo-symbol";
 import { buttonVariants } from "@/components/ui/button";
 import { staleParcoursScript } from "@/lib/boot-script";
-import { bpmfHuninn, varelaRound } from "@/lib/fonts";
+import { fontVariables } from "@/lib/fonts";
 
 export const metadata: Metadata = {
   title: "404 · Edtly",
@@ -15,7 +15,7 @@ export default function GlobalNotFound() {
   return (
     <html
       lang="fr"
-      className={`${bpmfHuninn.variable} ${varelaRound.variable} antialiased`}
+      className={`${fontVariables} antialiased`}
     >
       <body className="flex min-h-dvh flex-col items-center justify-center gap-4 px-5 text-center">
         <script dangerouslySetInnerHTML={{ __html: staleParcoursScript }} />

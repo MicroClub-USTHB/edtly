@@ -51,8 +51,8 @@ export function SlotRow({
 
   return (
     <li className="flex gap-3">
-      <span className="flex w-10.5 shrink-0 flex-col gap-0.5 pt-3 tabular-nums">
-        <span className="text-[13px] leading-5">{slot.start}</span>
+      <span className="flex w-11 shrink-0 flex-col gap-0.5 pt-3 font-mono tabular-nums">
+        <span className="text-[13px] leading-5 font-medium">{slot.start}</span>
         <span className="text-xs text-foreground-muted">{slot.end}</span>
       </span>
 

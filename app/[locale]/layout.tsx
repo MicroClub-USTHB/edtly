@@ -7,7 +7,7 @@ import { ServiceWorker } from "@/components/pwa/service-worker";
 import { LazyToaster } from "@/components/ui/lazy-toaster";
 import { routing } from "@/i18n/routing";
 import { bootScript } from "@/lib/boot-script";
-import { bpmfHuninn, varelaRound } from "@/lib/fonts";
+import { fontVariables } from "@/lib/fonts";
 import { startupImages } from "@/lib/pwa/splash";
 import { ogLocales, site } from "@/lib/site";
 import { MotionProvider } from "@/providers/motion-provider";
@@ -78,7 +78,7 @@ export default async function LocaleLayout({
     <ViewTransitions>
       <html
         lang={locale}
-        className={`${bpmfHuninn.variable} ${varelaRound.variable} antialiased`}
+        className={`${fontVariables} antialiased`}
         suppressHydrationWarning
       >
         <body className="min-h-dvh">
