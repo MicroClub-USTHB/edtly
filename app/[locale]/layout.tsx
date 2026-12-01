@@ -31,6 +31,7 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await rootLocale();
   const t = await getTranslations("Metadata");
+  const ogImage = site.ogImage.url[locale === "fr" ? "fr" : "en"];
 
   return {
     metadataBase: new URL(site.url),
@@ -58,13 +59,20 @@ export async function generateMetadata(): Promise<Metadata> {
       alternateLocale: routing.locales
         .filter((l) => l !== locale)
         .map((l) => ogLocales[l]),
-      images: [{ ...site.ogImage, alt: t("ogImageAlt") }],
+      images: [
+        {
+          url: ogImage,
+          width: site.ogImage.width,
+          height: site.ogImage.height,
+          alt: t("ogImageAlt"),
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: t("title"),
       description: t("description"),
-      images: [site.ogImage.url],
+      images: [ogImage],
     },
   };
 }
