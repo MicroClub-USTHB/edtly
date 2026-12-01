@@ -1,15 +1,9 @@
 "use client";
 
-import { Columns3, Rows3, Settings2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { setView, useView, type View } from "@/lib/stores/view-store";
+import { setView, useView } from "@/lib/stores/view-store";
 import { cn } from "@/lib/utils";
-
-const tabs = [
-  { view: "day", Icon: Rows3 },
-  { view: "week", Icon: Columns3 },
-  { view: "settings", Icon: Settings2 },
-] as const satisfies readonly { view: View; Icon: typeof Rows3 }[];
+import { VIEW_TABS } from "./view-tabs";
 
 export function TabBar() {
   const t = useTranslations("Tabs");
@@ -20,7 +14,7 @@ export function TabBar() {
       aria-label={t("label")}
       className="sticky bottom-0 mt-auto flex justify-center border-t border-divider bg-background px-3 pt-1.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]"
     >
-      {tabs.map(({ view, Icon }) => {
+      {VIEW_TABS.map(({ view, Icon }) => {
         const active = view === current;
         return (
           <button

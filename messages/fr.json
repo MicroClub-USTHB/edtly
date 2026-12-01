@@ -91,7 +91,9 @@
     "freeGap": "Temps libre · {duration}",
     "freeShort": "Libre",
     "weeksAhead": "{count, plural, one {Semaine prochaine} other {Dans # semaines}}",
-    "weeksBehind": "{count, plural, one {Semaine dernière} other {Il y a # semaines}}"
+    "weeksBehind": "{count, plural, one {Semaine dernière} other {Il y a # semaines}}",
+    "moreGroups": "{count, plural, one {+# autre groupe} other {+# autres groupes}}",
+    "change": "Changer"
   },
   "Session": {
     "title": "Détails de la séance",

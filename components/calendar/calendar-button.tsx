@@ -7,7 +7,7 @@ import type { SheetAnchor } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 type CalendarButtonProps = {
-  variant: "icon" | "label";
+  variant: "icon" | "label" | "primary";
   onOpen: (anchor: SheetAnchor) => void;
   className?: string;
 };
@@ -27,14 +27,14 @@ export function CalendarButton({
       onClick={(event) => onOpen(event.currentTarget.getBoundingClientRect())}
       className={cn(
         buttonVariants({
-          variant: "soft",
+          variant: variant === "primary" ? "primary" : "soft",
           size: variant === "icon" ? "icon" : "sm",
         }),
         className,
       )}
     >
       <CalendarPlus size={16} strokeWidth={1.75} aria-hidden="true" />
-      {variant === "label" && t("open")}
+      {variant !== "icon" && t("open")}
     </button>
   );
 }

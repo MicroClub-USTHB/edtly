@@ -1,7 +1,8 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { SheetAnchor } from "@/components/ui/sheet";
+import { sentenceDay } from "@/lib/format";
 import { useDuration } from "@/lib/hooks/use-duration";
 import { useSessionLabels } from "@/lib/hooks/use-session-labels";
 import { sessionKey, type DayStatus } from "@/lib/timetable/schedule";
@@ -35,6 +36,7 @@ export function NowNext({
   const days = useTranslations("Days.long");
   const duration = useDuration();
   const labels = useSessionLabels();
+  const locale = useLocale();
 
   const open =
     (session: Session, dayIndex = todayIndex) =>
@@ -95,7 +97,7 @@ export function NowNext({
         title={
           next
             ? t("doneNext", {
-                day: days(DAYS[next.dayIndex]).toLowerCase(),
+                day: sentenceDay(days(DAYS[next.dayIndex]), locale),
                 time: next.session.start,
                 module: next.session.module,
               })

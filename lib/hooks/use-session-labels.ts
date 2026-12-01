@@ -1,5 +1,4 @@
 import { useTranslations } from "next-intl";
-import { abbreviate } from "@/lib/timetable/schedule";
 import type { Session } from "@/lib/timetable/types";
 
 export function useSessionLabels() {
@@ -50,9 +49,5 @@ export function useSessionLabels() {
       ]
         .filter(Boolean)
         .join(" · "),
-    short: (session: Session) =>
-      [groups(session), types(session.type), abbreviate(session.module)]
-        .filter(Boolean)
-        .join(" "),
   };
 }

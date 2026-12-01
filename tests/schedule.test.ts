@@ -9,10 +9,10 @@ import {
   resolveTpGroup,
   slotStatuses,
   sortSessions,
-  mainTone,
+  busyDays,
   weekRows,
 } from "@/lib/timetable/schedule";
-import type { Session } from "@/lib/timetable/types";
+import { DAYS, type Session } from "@/lib/timetable/types";
 
 const session = (patch: Partial<Session>): Session => ({
   day: "mon",
@@ -34,10 +34,22 @@ const sessions = sortSessions([
   session({ day: "wed", start: "13:00", end: "14:30", groups: ["G2"] }),
 ]);
 
+describe("collapsed days", () => {
+  test("only days holding a session count as busy", () => {
+    const busy = busyDays(sessions);
+    expect(busy.has(DAYS.indexOf("wed"))).toBe(true);
+    expect(busy.has(DAYS.indexOf("sat"))).toBe(false);
+    expect(busy.has(DAYS.indexOf("thu"))).toBe(false);
+  });
+
+  test("an empty week has no busy day", () => {
+    expect(busyDays([]).size).toBe(0);
+  });
+});
+
 describe("highlight rules", () => {
   test("a section lecture is always highlighted as cours", () => {
     const lecture = sessions.find(({ type }) => type === "cours")!;
-    expect(mainTone(lecture)).toBe("cours");
     expect(forGroup("G1")(lecture)).toBe(true);
     expect(forGroup("G4")(lecture)).toBe(true);
     expect(forGroup(null)(lecture)).toBe(true);
@@ -45,7 +57,6 @@ describe("highlight rules", () => {
 
   test("TD and TP are highlighted only for the selected group", () => {
     const td = sessions.find(({ groups }) => groups[0] === "G1")!;
-    expect(mainTone(td)).toBe("mine");
     expect(forGroup("G1")(td)).toBe(true);
     expect(forGroup("G2")(td)).toBe(false);
     expect(forGroup(null)(td)).toBe(false);

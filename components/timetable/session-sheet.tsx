@@ -15,7 +15,6 @@ import { Sheet, type SheetAnchor } from "@/components/ui/sheet";
 import { useSessionLabels } from "@/lib/hooks/use-session-labels";
 import { isCancelled } from "@/lib/timetable/overrides";
 import {
-  mainTone,
   sessionKey,
   type Conflicts,
   type SlotSessions,
@@ -24,6 +23,7 @@ import {
 import type { Day, Session } from "@/lib/timetable/types";
 import { cn } from "@/lib/utils";
 import { ConflictNote } from "./conflict-note";
+import { SESSION_TONES } from "./session-tones";
 
 export type SessionDetail = {
   day: Day;
@@ -48,11 +48,6 @@ type SessionSheetProps = {
   onClose: () => void;
 };
 
-const tones = {
-  cours: "bg-cours-tint text-cours-foreground",
-  mine: "bg-tint text-tint-foreground",
-  other: "bg-muted text-foreground",
-} as const;
 
 export function SessionSheet({
   detail,
@@ -83,7 +78,7 @@ export function SessionSheet({
   const cancelled = focused ? isCancelled(focused) : false;
   const tone =
     focused && detail?.slot.mains.includes(focused) && !cancelled
-      ? mainTone(focused)
+      ? focused.type
       : "other";
   const canEdit = focused ? editable(focused) : false;
   const audience = !focused
@@ -128,7 +123,7 @@ export function SessionSheet({
         <div
           className={cn(
             "flex flex-col gap-3 rounded-session px-4.5 py-4",
-            tones[tone],
+            tone === "other" ? "bg-muted text-foreground" : SESSION_TONES[tone],
           )}
         >
           <div className="flex flex-col gap-0.5">

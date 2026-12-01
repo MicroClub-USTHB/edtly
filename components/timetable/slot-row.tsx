@@ -10,7 +10,7 @@ import { useChangeLabels } from "@/lib/hooks/use-change-labels";
 import { useSessionLabels } from "@/lib/hooks/use-session-labels";
 import { isCancelled } from "@/lib/timetable/overrides";
 import {
-  mainTone,
+  otherGroupCount,
   sessionKey,
   type Conflicts,
   type Matcher,
@@ -98,7 +98,7 @@ export function SlotRow({
               <SessionCard
                 title={session.module}
                 meta={labels.meta(session, group)}
-                tone={mainTone(session)}
+                tone={session.type}
                 status={status}
                 statusLabel={status && t(status)}
                 conflict={conflict}
@@ -133,17 +133,10 @@ export function SlotRow({
             onClick={(event) =>
               onOpen(event.currentTarget.getBoundingClientRect())
             }
-            className="flex items-center gap-1.5 self-stretch rounded-full pr-1 pl-4 text-left text-xs text-foreground-muted"
+            className="flex min-h-8 items-center gap-1 self-start rounded-full border border-border px-3 font-mono text-meta text-foreground-muted transition-colors duration-120 ease-out hover:text-foreground motion-reduce:transition-none"
           >
-            <span className="min-w-0 flex-1 truncate">
-              {slot.others.map(labels.short).join(" · ")}
-            </span>
-            <ChevronRight
-              size={12}
-              strokeWidth={1.5}
-              aria-hidden="true"
-              className="shrink-0"
-            />
+            {t("moreGroups", { count: otherGroupCount(slot.others) })}
+            <ChevronRight size={12} strokeWidth={1.5} aria-hidden="true" />
           </button>
         )}
       </DropZone>

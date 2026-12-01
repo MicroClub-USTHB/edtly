@@ -6,6 +6,7 @@ import type { SheetAnchor } from "@/components/ui/sheet";
 import { minutesNow, minutesOf } from "@/lib/dates";
 import type { Week } from "@/lib/hooks/use-week";
 import {
+  busyDays,
   daySpan,
   gridSlots,
   weekRows,
@@ -45,75 +46,102 @@ export function DesktopWeek({
   editable,
   onOpen,
 }: DesktopWeekProps) {
+  const t = useTranslations("Timetable");
   const names = useTranslations("Days.long");
+  const short = useTranslations("Days.short");
   const dragging = useDragState().source !== null;
   const rows = weekRows(sessions, mine, gridSlots(sessions, dragging));
   const spans = DAYS.map((day) => daySpan(sessions, day, mine));
   const minutes = week.now && week.today !== null ? minutesNow(week.now) : null;
-  const columns = {
-    gridTemplateColumns: `56px repeat(${days.length}, minmax(0, 1fr))`,
+  const busy = busyDays(sessions);
+  const wide = (index: number) => dragging || busy.has(index);
+  const grid = {
+    gridTemplateColumns: [
+      "3.5rem",
+      ...days.map((index) =>
+        wide(index) ? "minmax(9rem, 1fr)" : "2.75rem",
+      ),
+    ].join(" "),
+    gridTemplateRows: `auto repeat(${rows.length}, minmax(4.5rem, 1fr))`,
   };
 
   return (
-    <div className="-mx-1 overflow-x-auto px-1">
-      <div
-        className="flex flex-col"
-        style={{ minWidth: `${Math.max(480, 56 + days.length * 150)}px` }}
-      >
-        <div className="grid gap-2 pb-2.5" style={columns}>
-          <span />
-          {days.map((index) => {
-            const today = week.today === index;
-            return (
-              <div
-                key={DAYS[index]}
-                data-today-mark={index}
-                className={cn(
-                  "flex h-9 items-center gap-2 rounded-full px-3 text-sm",
-                  today && "bg-primary text-primary-foreground",
-                )}
-              >
-                <span>{names(DAYS[index])}</span>
-                <span
-                  className={cn(
-                    "tabular-nums",
-                    !today && "text-foreground-muted",
-                  )}
-                >
-                  {week.dates?.[index].getDate()}
+    <div className="-mx-1 flex min-h-0 flex-1 flex-col overflow-auto px-1 scrollbar-subtle">
+      <div className="grid min-h-full flex-1 gap-2" style={grid}>
+        <span style={{ gridRow: 1, gridColumn: 1 }} />
+        {days.map((index, column) => {
+          const today = week.today === index;
+          const date = week.dates?.[index].getDate();
+          return (
+            <div
+              key={DAYS[index]}
+              data-today-mark={index}
+              style={{ gridRow: 1, gridColumn: column + 2 }}
+              aria-label={date ? `${names(DAYS[index])} ${date}` : undefined}
+              className={cn(
+                "flex h-9 items-center justify-center gap-1.5 rounded-cell px-2 text-note font-medium",
+                today
+                  ? "bg-primary font-semibold text-primary-foreground"
+                  : "text-foreground-secondary",
+              )}
+            >
+              <span aria-hidden={date ? true : undefined}>
+                {wide(index) ? names(DAYS[index]) : short(DAYS[index])}
+              </span>
+              {wide(index) && (
+                <span aria-hidden="true" className="tabular-nums">
+                  {date}
                 </span>
-              </div>
-            );
-          })}
-        </div>
+              )}
+            </div>
+          );
+        })}
 
-        {rows.map((row) => {
+        {days.map((index, column) =>
+          wide(index) ? null : (
+            <div
+              key={`free-${DAYS[index]}`}
+              style={{ gridRow: `2 / span ${rows.length}`, gridColumn: column + 2 }}
+              className="grid place-items-center rounded-cell bg-[repeating-linear-gradient(135deg,transparent_0_0.5rem,var(--glass)_0.5rem_1rem)] ring-1 ring-hairline ring-inset"
+            >
+              <span className="rotate-180 font-mono text-overline text-foreground-muted uppercase [writing-mode:vertical-rl]">
+                {t("freeShort")}
+              </span>
+            </div>
+          ),
+        )}
+
+        {rows.map((row, line) => {
           const running =
             minutes !== null &&
             minutesOf(row.start) <= minutes &&
             minutes < minutesOf(row.end);
-          return (
-            <div
-              key={`${row.start}-${row.end}`}
-              className="grid min-h-27 gap-2 border-t border-divider py-2"
-              style={columns}
+          return [
+            <span
+              key={`time-${row.start}-${row.end}`}
+              style={{ gridRow: line + 2, gridColumn: 1 }}
+              className="flex flex-col gap-0.5 pt-1.5 font-mono tabular-nums"
             >
-              <span className="flex flex-col gap-0.5 pt-2 tabular-nums">
-                <span className="text-note">{row.start}</span>
-                <span className="text-xs text-foreground-muted">{row.end}</span>
-              </span>
-
-              {days.map((index) => {
-                const cell = row.cells[index];
-                const span = spans[index];
-                return (
+              <span className="text-note font-medium">{row.start}</span>
+              <span className="text-meta text-foreground-muted">{row.end}</span>
+            </span>,
+            ...days.map((index, column) => {
+              if (!wide(index)) return null;
+              const cell = row.cells[index];
+              const span = spans[index];
+              return (
+                <div
+                  key={`${DAYS[index]}-${row.start}-${row.end}`}
+                  style={{ gridRow: line + 2, gridColumn: column + 2 }}
+                  className="flex min-w-0"
+                >
                   <DesktopCell
-                    key={DAYS[index]}
                     day={DAYS[index]}
                     dayName={names(DAYS[index])}
                     cell={cell}
                     group={group}
                     current={running && week.today === index}
+                    today={week.today === index}
                     free={
                       cell.mains.length === 0 &&
                       span !== null &&
@@ -127,10 +155,10 @@ export function DesktopWeek({
                       onOpen(index, row, anchor, focus)
                     }
                   />
-                );
-              })}
-            </div>
-          );
+                </div>
+              );
+            }),
+          ];
         })}
       </div>
     </div>

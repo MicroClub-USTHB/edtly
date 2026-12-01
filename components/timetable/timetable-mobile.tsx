@@ -1,6 +1,5 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import { ActiveFilters } from "@/components/filters/active-filters";
 import { CalendarButton } from "@/components/calendar/calendar-button";
 import { FilterButton } from "@/components/filters/filter-button";
@@ -24,11 +23,7 @@ import { WeekLegend } from "./week-legend";
 import { WeekTitle } from "./week-title";
 
 export function TimetableMobile({ model }: { model: TimetableModel }) {
-  const t = useTranslations("Timetable");
-  const types = useTranslations("SessionTypes");
-  const personal = useTranslations("Personal");
   const desktop = useMediaQuery(DESKTOP_QUERY);
-  const mineMode = model.mode === "mine";
 
   return (
     <TimetableDnd
@@ -95,7 +90,7 @@ export function TimetableMobile({ model }: { model: TimetableModel }) {
             group={model.group}
             tpGroups={model.tpGroups}
             tpGroup={model.tpGroup}
-            summary={model.summary}
+            groupLabel={model.groupsText}
             onGroupChange={model.onGroupChange}
             onTpGroupChange={model.onTpGroupChange}
             onCustomize={() => model.onCustomize()}
@@ -117,8 +112,8 @@ export function TimetableMobile({ model }: { model: TimetableModel }) {
               </div>
             ) : (
               <>
-                <DayStrip week={model.week} days={model.days} />
-                <DayPanels
+                {!desktop && <DayStrip week={model.week} days={model.days} />}
+                {!desktop && <DayPanels
                   sessions={model.sessions}
                   group={model.labelGroup}
                   mine={model.mine}
@@ -133,7 +128,7 @@ export function TimetableMobile({ model }: { model: TimetableModel }) {
                   onOpen={model.onOpen}
                   onStep={model.onStepDay}
                   onClearFilters={model.onClearFilters}
-                />
+                />}
 
                 <WeekGrid
                   sessions={model.sessions}
@@ -145,16 +140,7 @@ export function TimetableMobile({ model }: { model: TimetableModel }) {
                   onOpen={model.onOpen}
                 />
                 <div data-view-panel="week" className="px-gutter pb-3">
-                  <WeekLegend
-                    className="gap-x-3.5 gap-y-1 text-xs"
-                    mine={mineMode ? personal("legend") : model.mineLabel}
-                    cours={types("cours")}
-                    others={
-                      !mineMode && model.groups.length > 1
-                        ? t("legendOthersCount")
-                        : null
-                    }
-                  />
+                  <WeekLegend className="gap-x-3.5 gap-y-1 text-xs" />
                 </div>
               </>
             )}
@@ -162,7 +148,7 @@ export function TimetableMobile({ model }: { model: TimetableModel }) {
         </>
       )}
 
-      <SettingsPanel
+      {!desktop && <SettingsPanel
         parcours={model.parcoursLabel}
         version={model.version}
         personalSummary={model.summary}
@@ -173,7 +159,7 @@ export function TimetableMobile({ model }: { model: TimetableModel }) {
         onCalendar={model.empty ? undefined : model.onCalendar}
         changeCount={model.changeCount}
         onChanges={model.empty ? undefined : model.onChanges}
-      />
+      />}
 
       <TabBar />
     </div>

@@ -1,33 +1,29 @@
 "use client";
 
-import { SlidersHorizontal } from "lucide-react";
-import { useTranslations } from "next-intl";
 import { ActiveFilters } from "@/components/filters/active-filters";
-import { CalendarButton } from "@/components/calendar/calendar-button";
 import { FilterButton } from "@/components/filters/filter-button";
 import { ChangesButton } from "@/components/overrides/changes-button";
 import { TimetableDnd } from "@/components/overrides/timetable-dnd";
 import { MineEmpty } from "@/components/personal/mine-empty";
-import { ModeSwitch } from "@/components/personal/mode-switch";
 import { StatusBanner } from "@/components/pwa/status-banner";
+import { SettingsPanel } from "@/components/settings/settings-panel";
 import { Disclaimer } from "@/components/shared/disclaimer";
-import { Button } from "@/components/ui/button";
 import { DESKTOP_QUERY, useMediaQuery } from "@/lib/hooks/use-media-query";
-import { DesktopHeader } from "./desktop-header";
+import { DayPanels } from "./day-panels";
+import { DayStrip } from "./day-strip";
+import { DayTitle } from "./day-title";
+import { DesktopSidebar } from "./desktop-sidebar";
 import { DesktopToolbar } from "./desktop-toolbar";
 import { DesktopWeek } from "./desktop-week";
-import { GroupSwitches } from "./group-switches";
 import { NowNext } from "./now-next";
-import { ParcoursButton } from "./parcours-button";
 import { SectionEmpty } from "./section-empty";
 import type { TimetableModel } from "./timetable-model";
 import { WeekLegend } from "./week-legend";
 
 export function TimetableDesktop({ model }: { model: TimetableModel }) {
-  const t = useTranslations("Timetable");
-  const personal = useTranslations("Personal");
   const desktop = useMediaQuery(DESKTOP_QUERY);
-  const mineMode = model.mode === "mine";
+  const showNow =
+    model.status && model.weekOffset === 0 && model.todayIndex !== null;
 
   return (
     <TimetableDnd
@@ -35,131 +31,151 @@ export function TimetableDesktop({ model }: { model: TimetableModel }) {
       conflictAt={model.conflictAt}
       onMove={model.onMove}
     >
-    <div className="hidden min-h-dvh flex-col gap-5 px-8 pt-5 pb-8 lg:flex">
-      <DesktopHeader updated={model.updatedShort} pdfUrl={model.pdfUrl}>
-        <ParcoursButton
-          label={[model.programmeLabel, model.sectionLabel]
-            .filter(Boolean)
-            .join(" · ")}
-          onOpen={model.onParcours}
-        />
+      <div className="hidden min-h-dvh lg:flex">
+        <DesktopSidebar model={model} />
 
-        {!model.empty && <ModeSwitch id="mode-desktop" size="compact" />}
+        <main className="flex min-w-0 flex-1 flex-col">
+          <StatusBanner />
 
-        {mineMode && !model.empty ? (
-          <Button
-            variant="soft"
-            size="sm"
-            aria-haspopup="dialog"
-            onClick={(event) =>
-              model.onCustomize(event.currentTarget.getBoundingClientRect())
-            }
-          >
-            <SlidersHorizontal
-              size={15}
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-            {personal("customize")}
-          </Button>
-        ) : (
-          <GroupSwitches
-            id="group-desktop"
-            size="sm"
-            groups={model.groups}
-            group={model.group}
-            tpGroups={model.tpGroups}
-            tpGroup={model.tpGroup}
-            onGroupChange={model.onGroupChange}
-            onTpGroupChange={model.onTpGroupChange}
-          />
-        )}
-      </DesktopHeader>
-
-      <StatusBanner />
-
-      {model.empty ? (
-        <div className="pt-12">
-          <SectionEmpty
-            programme={[model.programmeLabel, model.sectionLabel]
-              .filter(Boolean)
-              .join(", ")}
-            onChangeSection={model.onParcours}
-          />
-        </div>
-      ) : (
-        <div data-mode-body={model.mode} className="flex flex-col gap-5">
-          <DesktopToolbar
-            week={model.week}
-            onShift={model.onShiftWeek}
-            onToday={model.onToday}
-          >
-            <ActiveFilters
-              labels={model.filterLabels}
-              onClear={model.onClearFilters}
-              className="mr-2"
-            />
-            <ChangesButton count={model.changeCount} onOpen={model.onChanges} />
-            <CalendarButton variant="label" onOpen={model.onCalendar} />
-            <FilterButton
-              variant="label"
-              count={model.filterCount}
-              onOpen={model.onFilters}
-            />
-          </DesktopToolbar>
-
-          {model.mineEmpty ? (
-            <div className="pt-12">
-              <MineEmpty onCustomize={() => model.onCustomize()} />
+          {model.empty ? (
+            <div data-view-panel="day week" className="px-gutter pt-16">
+              <SectionEmpty
+                programme={[model.programmeLabel, model.sectionLabel]
+                  .filter(Boolean)
+                  .join(", ")}
+                onChangeSection={model.onParcours}
+              />
             </div>
           ) : (
             <>
-              {model.status &&
-                model.weekOffset === 0 &&
-                model.todayIndex !== null && (
-                  <NowNext
-                    layout="row"
-                    status={model.status}
-                    todayIndex={model.todayIndex}
-                    group={model.labelGroup}
-                    onOpen={model.onOpen}
+              <div
+                data-view-panel="week"
+                className="h-dvh min-h-160 flex-col gap-4 px-8 pt-7 pb-5"
+              >
+                <DesktopToolbar
+                  week={model.week}
+                  onShift={model.onShiftWeek}
+                  onToday={model.onToday}
+                >
+                  <ActiveFilters
+                    labels={model.filterLabels}
+                    onClear={model.onClearFilters}
+                    className="mr-2"
                   />
-                )}
+                  <ChangesButton
+                    count={model.changeCount}
+                    onOpen={model.onChanges}
+                  />
+                  <FilterButton
+                    variant="label"
+                    count={model.filterCount}
+                    onOpen={model.onFilters}
+                  />
+                </DesktopToolbar>
 
-              <DesktopWeek
-                sessions={model.sessions}
-                group={model.labelGroup}
-                mine={model.mine}
-                week={model.week}
-                days={model.days}
-                conflicts={model.conflicts}
-                changed={model.changed}
-                editable={model.editable}
-                onOpen={model.onOpen}
-              />
+                <div
+                  data-mode-body={model.mode}
+                  className="flex min-h-0 flex-1 flex-col gap-4"
+                >
+                  {model.mineEmpty ? (
+                    <div className="pt-12">
+                      <MineEmpty onCustomize={() => model.onCustomize()} />
+                    </div>
+                  ) : (
+                    <>
+                      {showNow && model.status && model.todayIndex !== null && (
+                        <NowNext
+                          layout="row"
+                          status={model.status}
+                          todayIndex={model.todayIndex}
+                          group={model.labelGroup}
+                          onOpen={model.onOpen}
+                        />
+                      )}
 
-              <WeekLegend
-                className="gap-5 text-note"
-                mine={
-                  mineMode
-                    ? personal("legend")
-                    : model.mineLabel &&
-                      t("legendMine", { group: model.mineLabel })
-                }
-                cours={t("legendCours")}
-                others={
-                  !mineMode && model.groups.length > 1
-                    ? t("legendOthers")
-                    : null
-                }
-              />
+                      <DesktopWeek
+                        sessions={model.sessions}
+                        group={model.labelGroup}
+                        mine={model.mine}
+                        week={model.week}
+                        days={model.days}
+                        conflicts={model.conflicts}
+                        changed={model.changed}
+                        editable={model.editable}
+                        onOpen={model.onOpen}
+                      />
+
+                      <WeekLegend className="gap-5 text-note" />
+                    </>
+                  )}
+                </div>
+              </div>
+
+              {desktop && (
+                <div
+                  data-view-panel="day"
+                  className="mx-auto w-full max-w-180 flex-col pt-3"
+                >
+                  <DayTitle
+                    week={model.week}
+                    weekOffset={model.weekOffset}
+                    todayIndex={model.todayIndex}
+                    onToday={model.onToday}
+                  />
+                  <div data-mode-body={model.mode} className="contents">
+                    {model.mineEmpty ? (
+                      <div className="px-gutter pt-8">
+                        <MineEmpty onCustomize={() => model.onCustomize()} />
+                      </div>
+                    ) : (
+                      <>
+                        <DayStrip week={model.week} days={model.days} />
+                        <DayPanels
+                          sessions={model.sessions}
+                          group={model.labelGroup}
+                          mine={model.mine}
+                          week={model.week}
+                          weekOffset={model.weekOffset}
+                          status={model.status}
+                          conflicts={model.conflicts}
+                          showGaps={!model.filtered}
+                          filtered={model.filtered}
+                          changed={model.changed}
+                          editable={model.editable}
+                          onOpen={model.onOpen}
+                          onStep={model.onStepDay}
+                          onClearFilters={model.onClearFilters}
+                        />
+                      </>
+                    )}
+                  </div>
+                </div>
+              )}
             </>
           )}
-        </div>
-      )}
 
-      <Disclaimer className="mt-auto border-t border-divider pt-5" />
-    </div>
+          {desktop && (
+            <div className="mx-auto flex w-full max-w-180 flex-col">
+              <SettingsPanel
+                parcours={model.parcoursLabel}
+                version={model.version}
+                personalSummary={model.summary}
+                customized={model.customized}
+                onEditParcours={model.onParcours}
+                onCustomize={() => model.onCustomize()}
+                onReset={model.onReset}
+                onCalendar={model.empty ? undefined : model.onCalendar}
+                changeCount={model.changeCount}
+                onChanges={model.empty ? undefined : model.onChanges}
+              />
+            </div>
+          )}
+
+          <div data-view-panel="day week" className="mt-auto flex-col px-8">
+            <Disclaimer className="border-t border-hairline py-5" />
+          </div>
+        </main>
+      </div>
     </TimetableDnd>
   );
 }
