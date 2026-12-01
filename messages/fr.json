@@ -342,6 +342,7 @@
       "cancelledSeries": "Cours annulé chaque semaine",
       "restored": "Horaire officiel rétabli",
       "restoredAll": "Emploi du temps officiel rétabli"
-    }
+    },
+    "move": "Déplacer"
   }
 }

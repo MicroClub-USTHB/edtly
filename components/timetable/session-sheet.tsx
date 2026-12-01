@@ -161,10 +161,28 @@ export function SessionSheet({
         </p>
       )}
 
+      {addUrl && focused && (
+        <a
+          href={addUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={calendar("addClassLabel", { module: focused.module })}
+          className={cn(buttonVariants({ variant: "primary" }), "px-4")}
+        >
+          <CalendarPlus size={16} strokeWidth={1.75} aria-hidden="true" />
+          {calendar("google")}
+        </a>
+      )}
+
       {focused && canEdit && (
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {cancelled ? (
-            <Button variant="soft" size="sm" onClick={() => onRestore(focused)}>
+            <Button
+              variant="soft"
+              size="sm"
+              className="col-span-2"
+              onClick={() => onRestore(focused)}
+            >
               <RotateCcw size={15} strokeWidth={1.75} aria-hidden="true" />
               {overrides("restoreClass")}
             </Button>
@@ -172,7 +190,7 @@ export function SessionSheet({
             <>
               <Button variant="soft" size="sm" onClick={() => onEdit(focused)}>
                 <PencilLine size={15} strokeWidth={1.75} aria-hidden="true" />
-                {overrides("edit")}
+                {overrides("move")}
               </Button>
               <Button
                 variant="soft"
@@ -186,6 +204,7 @@ export function SessionSheet({
                 <Button
                   variant="soft"
                   size="sm"
+                  className="col-span-2"
                   onClick={() => onRestore(focused)}
                 >
                   <RotateCcw size={15} strokeWidth={1.75} aria-hidden="true" />
@@ -245,36 +264,15 @@ export function SessionSheet({
         </div>
       )}
 
-      <div className={cn("grid gap-2", addUrl && "min-[400px]:grid-cols-2")}>
-        {addUrl && focused && (
-          <a
-            href={addUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={calendar("addClassLabel", { module: focused.module })}
-            className={cn(
-              buttonVariants({ variant: "outline" }),
-              "px-4 whitespace-nowrap",
-            )}
-          >
-            <CalendarPlus size={16} strokeWidth={1.6} aria-hidden="true" />
-            {calendar("addClass")}
-          </a>
-        )}
-
-        <a
-          href={focused?.originUrl ?? pdfUrl}
-          target="_blank"
-          rel="noreferrer"
-          className={cn(
-            buttonVariants({ variant: "outline" }),
-            "px-4 whitespace-nowrap",
-          )}
-        >
-          {addUrl ? timetable("officialPdf") : t("openPdf")}
-          <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
-        </a>
-      </div>
+      <a
+        href={focused?.originUrl ?? pdfUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex min-h-11 items-center gap-1 self-start font-mono text-meta text-link hover:underline"
+      >
+        {addUrl ? timetable("officialPdf") : t("openPdf")}
+        <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
+      </a>
     </Sheet>
   );
 }

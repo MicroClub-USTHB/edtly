@@ -342,6 +342,7 @@
       "cancelledSeries": "Class cancelled every week",
       "restored": "Official time restored",
       "restoredAll": "Official timetable restored"
-    }
+    },
+    "move": "Move"
   }
 }
