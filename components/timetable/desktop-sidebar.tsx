@@ -103,7 +103,7 @@ export function DesktopSidebar({ model }: { model: TimetableModel }) {
           href={model.pdfUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-6 items-center gap-1 self-start text-link hover:underline"
+          className="inline-flex min-h-11 items-center gap-1 self-start text-link hover:underline"
         >
           {t("officialPdf")}
           <ArrowUpRight size={13} strokeWidth={1.75} aria-hidden="true" />

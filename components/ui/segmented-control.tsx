@@ -23,9 +23,9 @@ type SegmentedControlProps<T extends string> = {
 
 const sizes = {
   md: "h-11 min-w-0 flex-1 text-label",
-  sm: "h-9 w-12 text-sm",
-  compact: "h-9 px-4 text-sm",
-  icon: "size-9",
+  sm: "h-11 min-w-11 flex-1 text-sm",
+  compact: "h-11 px-4 text-sm",
+  icon: "size-11",
 } as const;
 
 export function SegmentedControl<T extends string>({

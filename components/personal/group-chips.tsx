@@ -23,7 +23,7 @@ export function GroupChips({
           selected={group === value}
           onClick={() => onChange(group)}
           className={
-            dense ? "lg:min-h-9 lg:min-w-11 lg:px-3 lg:text-sm" : undefined
+            dense ? "lg:min-h-11 lg:min-w-11 lg:px-3 lg:text-sm" : undefined
           }
         >
           {group}

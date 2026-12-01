@@ -119,7 +119,7 @@ export function SlotRow({
             onClick={(event) =>
               onOpen(event.currentTarget.getBoundingClientRect())
             }
-            className="group flex h-9 items-center self-stretch rounded-full border border-dashed border-border px-4 text-left text-note text-foreground-muted active:bg-muted"
+            className="group flex min-h-11 items-center self-stretch rounded-full border border-dashed border-border px-4 text-left text-note text-foreground-muted active:bg-muted"
           >
             {group ? t("freeFor", { group }) : t("free")}
           </button>
@@ -133,7 +133,7 @@ export function SlotRow({
             onClick={(event) =>
               onOpen(event.currentTarget.getBoundingClientRect())
             }
-            className="flex min-h-8 items-center gap-1 self-start rounded-full border border-border px-3 font-mono text-meta text-foreground-muted transition-colors duration-120 ease-out hover:text-foreground motion-reduce:transition-none"
+            className="relative flex min-h-8 items-center gap-1 self-start rounded-full after:absolute after:-inset-x-1 after:-inset-y-1.5 border border-border px-3 font-mono text-meta text-foreground-muted transition-colors duration-120 ease-out hover:text-foreground motion-reduce:transition-none"
           >
             {t("moreGroups", { count: otherGroupCount(slot.others) })}
             <ChevronRight size={12} strokeWidth={1.5} aria-hidden="true" />
