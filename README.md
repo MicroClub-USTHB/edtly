@@ -12,6 +12,8 @@ Live at **[edtly.microclub.info](https://edtly.microclub.info)**.
 
 Unofficial timetable viewer for students of the USTHB Faculty of Informatics (LMD and Ingénieur). Data comes from the PDFs published on [finfo.usthb.dz](https://finfo.usthb.dz/etudes/emploi-du-temps).
 
+English and the dark theme are the defaults. French and the light theme are one tap away in Settings; a saved choice and the locale in the URL always win.
+
 ## Scripts
 
 ```bash

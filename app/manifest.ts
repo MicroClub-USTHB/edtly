@@ -8,14 +8,14 @@ export default function manifest(): MetadataRoute.Manifest {
     name: site.name,
     short_name: site.name,
     description:
-      "L'emploi du temps des étudiants d'Informatique de l'USTHB. Choisissez votre groupe, consultez vos séances. Projet indépendant, non officiel.",
+      "The timetable for USTHB Faculty of Informatics students. Pick your group and see your classes. Independent, unofficial project.",
     lang: routing.defaultLocale,
     dir: "ltr",
     start_url: "/",
     scope: "/",
     display: "standalone",
     background_color: site.colors.primary,
-    theme_color: site.colors.background.light,
+    theme_color: site.colors.background.dark,
     categories: ["education", "productivity"],
     launch_handler: { client_mode: ["navigate-existing", "auto"] },
     icons: [

@@ -23,17 +23,8 @@ export function generateStaticParams() {
 export const unstable_paramMatching = { locale: "not-found" } as const;
 
 export const viewport: Viewport = {
-  themeColor: [
-    {
-      media: "(prefers-color-scheme: light)",
-      color: site.colors.background.light,
-    },
-    {
-      media: "(prefers-color-scheme: dark)",
-      color: site.colors.background.dark,
-    },
-  ],
-  colorScheme: "light dark",
+  themeColor: site.colors.background.dark,
+  colorScheme: "dark light",
   viewportFit: "cover",
 };
 
@@ -96,7 +87,7 @@ export default async function LocaleLayout({
           <NextIntlClientProvider>
             <ThemeProvider
               attribute="class"
-              defaultTheme="system"
+              defaultTheme="dark"
               enableSystem
               disableTransitionOnChange
             >

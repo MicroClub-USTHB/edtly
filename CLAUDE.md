@@ -1,6 +1,6 @@
 # Edtly
 
-Unofficial timetable PWA for USTHB Faculty of Informatics students. French is the default locale, English the second.
+Unofficial timetable PWA for USTHB Faculty of Informatics students. English is the default locale, French the second. The theme is dark by default, with light one tap away in Settings.
 
 ## Workflow
 
