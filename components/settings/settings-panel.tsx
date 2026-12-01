@@ -84,7 +84,7 @@ export function SettingsPanel({
             className={`${ROW} min-h-14`}
           >
             <span className="min-w-0 wrap-anywhere">{parcours}</span>
-            <span className="shrink-0 text-primary">{t("edit")}</span>
+            <span className="shrink-0 text-link">{t("edit")}</span>
           </button>
         </SettingsSection>
 
@@ -103,7 +103,7 @@ export function SettingsPanel({
                 {personalSummary}
               </span>
             </span>
-            <span className="shrink-0 text-primary">{t("customize")}</span>
+            <span className="shrink-0 text-link">{t("customize")}</span>
           </button>
 
           {onCalendar && (
@@ -125,7 +125,7 @@ export function SettingsPanel({
                 size={18}
                 strokeWidth={1.6}
                 aria-hidden="true"
-                className="shrink-0 text-primary"
+                className="shrink-0 text-link"
               />
             </button>
           )}
@@ -151,7 +151,7 @@ export function SettingsPanel({
                 size={18}
                 strokeWidth={1.6}
                 aria-hidden="true"
-                className="shrink-0 text-primary"
+                className="shrink-0 text-link"
               />
             </button>
           )}

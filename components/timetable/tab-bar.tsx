@@ -28,7 +28,7 @@ export function TabBar() {
             className={cn(
               "flex h-14 flex-1 flex-col items-center justify-center gap-0.75 rounded-chip sm:max-w-44 transition-colors duration-120 ease-out motion-reduce:transition-none",
               active
-                ? "text-primary"
+                ? "text-link"
                 : "text-foreground-muted hover:text-foreground active:text-foreground",
             )}
           >

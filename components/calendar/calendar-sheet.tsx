@@ -123,7 +123,7 @@ export function CalendarSheet({
             href={GOOGLE_SETTINGS}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 self-start text-note text-primary hover:text-primary-hover"
+            className="inline-flex items-center gap-1 self-start text-note text-link hover:underline"
           >
             {t("openSettings")}
             <ArrowUpRight size={13} strokeWidth={1.6} aria-hidden="true" />

@@ -8,7 +8,7 @@ export const site = {
   author: { name: "3imad", url: "https://github.com/imadeddineF" },
   colors: {
     primary: "#D03232",
-    background: { light: "#FFFFFF", dark: "#110D0D" },
+    background: { light: "#FBF6F6", dark: "#0F0709" },
   },
 } as const;
 
