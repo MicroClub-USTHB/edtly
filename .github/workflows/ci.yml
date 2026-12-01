@@ -93,3 +93,44 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # Deploy only after the new image is in GHCR. dokploy's own "Auto Deploy" must stay off,
+  # or it redeploys on push before this image exists (see DEPLOY.md).
+  deploy:
+    name: Deploy to dokploy
+    needs: docker
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: https://edtly.microclub.info
+    env:
+      DOKPLOY_URL: ${{ secrets.DOKPLOY_URL }}
+      DOKPLOY_API_KEY: ${{ secrets.DOKPLOY_API_KEY }}
+      DOKPLOY_COMPOSE_ID: ${{ secrets.DOKPLOY_COMPOSE_ID }}
+    steps:
+      - name: Trigger the dokploy deployment
+        run: |
+          if [ -z "$DOKPLOY_URL" ] || [ -z "$DOKPLOY_API_KEY" ] || [ -z "$DOKPLOY_COMPOSE_ID" ]; then
+            echo "::error::Set DOKPLOY_URL, DOKPLOY_API_KEY and DOKPLOY_COMPOSE_ID in the production environment secrets (see DEPLOY.md)."
+            exit 1
+          fi
+          curl --fail-with-body -sS -X POST "${DOKPLOY_URL%/}/api/compose.deploy" \
+            -H "x-api-key: $DOKPLOY_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d "{\"composeId\":\"$DOKPLOY_COMPOSE_ID\"}"
+
+      - name: Wait until the new build is live
+        run: |
+          for i in $(seq 1 40); do
+            if curl -fsS https://edtly.microclub.info/sw.js | grep -q "$GITHUB_SHA"; then
+              echo "Live: $GITHUB_SHA"; exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::edtly.microclub.info does not serve $GITHUB_SHA after 400 s. Check the dokploy deployment logs."
+          exit 1

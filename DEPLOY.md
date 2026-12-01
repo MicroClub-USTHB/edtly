@@ -13,7 +13,9 @@ update is a new image: merge to `main`, CI builds, dokploy redeploys.
 1. Pull request to `main`: `ci` runs lint, type check, tests and a build, then the `docker` job builds the image without pushing it.
 2. Push to `main`: the same, and the `docker` job also pushes (`linux/amd64`)
    `ghcr.io/microclub-usthb/edtly` with the tags `latest` and `sha-<short commit>`.
-3. dokploy (auto deploy on push to `main`) recreates the stack. `pull_policy: always` makes it pull the image.
+3. Once the image is pushed, the `deploy` job calls the dokploy API (`POST /api/compose.deploy`) and dokploy recreates the stack. `pull_policy: always` makes it pull the new image. The job then waits until `/sw.js` reports the new commit.
+
+dokploy's own Auto Deploy stays **off**: it fires on the GitHub push, before CI has built the image, and would redeploy the previous build.
 
 The image is built from the repository root: `docker build -t edtly .` (see [`Dockerfile`](Dockerfile): Bun installs,
 Node builds the Next.js standalone output, a non-root Node alpine image runs `server.js`).
@@ -24,9 +26,11 @@ Node builds the Next.js standalone output, a non-root Node alpine image runs `se
    (GitHub → org Packages → `edtly` → Package settings → Change visibility), or let dokploy pull with the `ghcr`
    registry entry.
 2. **dokploy Compose app.** Create → Compose, source = GitHub repository `MicroClub-USTHB/edtly`, branch `main`,
-   compose path `./docker-compose.prod.yml`, auto deploy on.
+   compose path `./docker-compose.prod.yml`, **Auto Deploy off** (CI triggers deploys).
 3. **Domain.** Add `edtly.microclub.info` to the `web` service, container port `3000`, HTTPS with Let's Encrypt.
 4. **DNS.** A record `edtly` → the dokploy server, proxied through Cloudflare.
+
+5. **CI deploy access.** In dokploy, Settings → Profile → API/CLI → generate an API key. In GitHub, Settings → Environments → `production` → add the secrets `DOKPLOY_URL` (the dokploy panel URL, for example `https://dokploy.example.com`), `DOKPLOY_API_KEY` and `DOKPLOY_COMPOSE_ID` (the ID at the end of the Compose app's URL in dokploy).
 
 No environment variables are required. `IMAGE_TAG` is optional (see below).
 
