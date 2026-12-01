@@ -31,10 +31,6 @@ Your USTHB timetable, finally simple: open it and you already know where your ne
 
 Timetables come from the official PDFs on [finfo.usthb.dz](https://finfo.usthb.dz/etudes/emploi-du-temps). If a class, room or group looks wrong, [open an issue](https://github.com/MicroClub-USTHB/edtly/issues/new/choose) with your programme and section, or fix it yourself: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## A family of apps
-
-Edtly is the sibling of [USTHB Library](https://library.microclub.info), where students share their courses and past exams. Same design, same promise: free, no account, works offline.
-
 ---
 
-<p align="center"><sub>Independent student project, not affiliated with USTHB. Made by <a href="https://github.com/imadeddineF">3imad</a> and <a href="https://github.com/MicroClub-USTHB/edtly/graphs/contributors">contributors</a>.</sub></p>
+<p align="center"><sub>Independent student project, not affiliated with USTHB. Made by <a href="https://github.com/imadeddineF">3imad</a>.</sub></p>
