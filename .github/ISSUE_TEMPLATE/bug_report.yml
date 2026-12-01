@@ -1,0 +1,23 @@
+name: Bug report
+description: Something on the site doesn't work as expected
+labels: [bug]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page
+      description: Link to the page where it happens
+      placeholder: https://edtly.microclub.info/en/...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: Android, Chrome 131

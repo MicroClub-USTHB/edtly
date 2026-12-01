@@ -1,0 +1,23 @@
+name: Timetable mistake
+description: A class, room, teacher or group doesn't match the official PDF
+labels: [data]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page
+      description: Link to your timetable on Edtly
+      placeholder: https://edtly.microclub.info/en/lmd/l2/isil/a/g1
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what does the PDF say?
+    validations:
+      required: true
+  - type: input
+    id: pdf
+    attributes:
+      label: Official PDF
+      placeholder: https://finfo.usthb.dz/storage/disk/...pdf
