@@ -1,6 +1,6 @@
 export const site = {
   name: "Edtly",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://edtly.vercel.app").replace(
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://edtly.microclub.info").replace(
     /\/$/,
     "",
   ),

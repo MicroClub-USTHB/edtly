@@ -197,7 +197,7 @@ describe("ics", () => {
       location: "",
       description: `Ligne 1\n${"é".repeat(80)}`,
       category: "Cours",
-      url: "https://edtly.vercel.app/fr/lmd/l2/isil/a/g1",
+      url: "https://edtly.microclub.info/fr/lmd/l2/isil/a/g1",
     };
     const body = buildCalendar(
       {
@@ -248,7 +248,7 @@ describe("ics", () => {
           location: "",
           description: "",
           category: "TD",
-          url: "https://edtly.vercel.app",
+          url: "https://edtly.microclub.info",
         },
       ],
     );
@@ -269,7 +269,7 @@ describe("calendar feed", () => {
     expect(text).toContain("SUMMARY:ALGO2 · Cours");
     expect(text).toContain("LOCATION:Salle 336D\\, USTHB");
     expect(text).toContain("Enseignant : HEDJAZI-DELLAL");
-    expect(text).toContain("URL:https://edtly.vercel.app/fr/lmd/l2/isil/a/g1");
+    expect(text).toContain("URL:https://edtly.microclub.info/fr/lmd/l2/isil/a/g1");
 
     const uids = text.match(/^UID:.+$/gm) ?? [];
     expect(new Set(uids).size).toBe(uids.length);
@@ -311,7 +311,7 @@ describe("calendar feed", () => {
   test("speaks the subscriber's language", async () => {
     const text = unfold((await feed(spec({ locale: "en" }))).body);
     expect(text).toContain("SUMMARY:ALGO2 · Lecture");
-    expect(text).toContain("URL:https://edtly.vercel.app/en/lmd/l2/isil/a/g1");
+    expect(text).toContain("URL:https://edtly.microclub.info/en/lmd/l2/isil/a/g1");
   });
 
   test("empties the calendar when the section is gone", async () => {
@@ -384,18 +384,18 @@ describe("calendar links", () => {
   };
   const context = {
     sectionName: "A",
-    pageUrl: "https://edtly.vercel.app/fr/lmd/l2/isil/a/g1",
+    pageUrl: "https://edtly.microclub.info/fr/lmd/l2/isil/a/g1",
     pdfUrl: "https://finfo.usthb.dz/l2.pdf",
   };
 
   test("subscribes through webcal", () => {
     const url = feedUrl("abc");
-    expect(url).toBe("https://edtly.vercel.app/api/calendar/abc.ics");
+    expect(url).toBe("https://edtly.microclub.info/api/calendar/abc.ics");
     expect(webcalUrl(url)).toBe(
-      "webcal://edtly.vercel.app/api/calendar/abc.ics",
+      "webcal://edtly.microclub.info/api/calendar/abc.ics",
     );
     expect(googleSubscribeUrl(url)).toBe(
-      "https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fedtly.vercel.app%2Fapi%2Fcalendar%2Fabc.ics",
+      "https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fedtly.microclub.info%2Fapi%2Fcalendar%2Fabc.ics",
     );
   });
 
@@ -426,7 +426,7 @@ describe("calendar links", () => {
         "TD · Groupe 1",
         "Enseignant : HEDJAZI-DELLAL",
         "",
-        "Emploi du temps : https://edtly.vercel.app/fr/lmd/l2/isil/a/g1",
+        "Emploi du temps : https://edtly.microclub.info/fr/lmd/l2/isil/a/g1",
         "PDF officiel : https://finfo.usthb.dz/l2.pdf",
       ].join("\n"),
     );
@@ -464,7 +464,7 @@ describe("calendar links", () => {
         "Cours · Toute la section",
         "Module en dette · L1 Informatique · Section 3",
         "",
-        "Emploi du temps : https://edtly.vercel.app/fr/lmd/l2/isil/a/g1",
+        "Emploi du temps : https://edtly.microclub.info/fr/lmd/l2/isil/a/g1",
         "PDF officiel : https://finfo.usthb.dz/l1.pdf",
       ].join("\n"),
     );
