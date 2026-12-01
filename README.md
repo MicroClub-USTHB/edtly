@@ -1,9 +1,14 @@
 <p align="center">
-  <img src="docs/assets/edtly-banner.png" alt="Edtly" width="640">
+  <img src="docs/assets/edtly-banner.png" alt="Edtly: new timetable out? It's already here." width="640">
 </p>
 
 <p align="center">
-  <img src="docs/assets/edtly-demo.gif" alt="Edtly demo: the week view, the My timetable filter, next week and the light theme" width="800">
+  <img src="docs/assets/screens/desktop-dark-en.png" alt="Edtly desktop week view in the dark theme" width="800">
+</p>
+
+<p align="center">
+  <img src="docs/assets/screens/phone-dark-en.png" alt="Edtly phone day view in the dark theme" width="260">
+  <img src="docs/assets/screens/phone-light-fr.png" alt="Edtly phone day view in the light theme, in French" width="260">
 </p>
 
 # Edtly
@@ -12,7 +17,7 @@ Live at **[edtly.microclub.info](https://edtly.microclub.info)**.
 
 Unofficial timetable viewer for students of the USTHB Faculty of Informatics (LMD and Ingénieur). Data comes from the PDFs published on [finfo.usthb.dz](https://finfo.usthb.dz/etudes/emploi-du-temps).
 
-English and the dark theme are the defaults. French and the light theme are one tap away in Settings; a saved choice and the locale in the URL always win.
+The design follows the approved Halo proposal ([`docs/design/halo-redesign.html`](docs/design/halo-redesign.html)): Host Grotesk, DM Sans and DM Mono, Edtly red `#D03232`, and one tint per session type (lecture, TD, TP). English and the dark theme are the defaults. French and the light theme are one tap away in Settings; a saved choice and the locale in the URL always win.
 
 ## Scripts
 

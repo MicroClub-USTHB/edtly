@@ -79,10 +79,6 @@
     "seeAllGroups": "See all groups",
     "others": "others",
     "otherSessions": "{count, plural, one {# session for another group} other {# sessions for other groups}}",
-    "legendMine": "{group} sessions",
-    "legendCours": "Section lectures",
-    "legendOthers": "Other groups",
-    "legendOthersCount": "Other groups (+n)",
     "updatedOn": "Updated {date}",
     "officialPdf": "Official PDF",
     "conflictWith": "Overlaps {module} ({start} – {end})",
@@ -206,7 +202,8 @@
     "extrasCount": "{count, plural, one {# retake} other {# retakes}}",
     "emptyTitle": "No modules in your timetable",
     "emptyBody": "You have hidden every module. Customise your timetable to show them again.",
-    "legend": "My sessions"
+    "mineShort": "Mine",
+    "fullShort": "Full"
   },
   "Now": {
     "region": "Right now",

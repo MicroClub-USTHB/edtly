@@ -54,7 +54,7 @@ export function DesktopSidebar({ model }: { model: TimetableModel }) {
       {!model.empty && (
         <>
           <SidebarLabel>{personal("view")}</SidebarLabel>
-          <ModeSwitch id="mode-desktop" size="compact" />
+          <ModeSwitch id="mode-desktop" short />
 
           {hasGroups && (
             <>
