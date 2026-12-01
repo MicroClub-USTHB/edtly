@@ -1,0 +1,979 @@
+<title>Edtly Redesign</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky contents rail on wide screens, one reading column. Same system as the USTHB Library proposal (Halo), re-tinted to Edtly's red. Desktop mockups scale with container units. */
+:root{
+  color-scheme:dark;
+  --bg:#0D090A; --bg-2:#130D0F; --panel:#1A1214; --panel-2:#21171A;
+  --line:rgba(250,215,215,.09); --line-2:rgba(250,215,215,.17);
+  --fg:#F5EEEE; --muted:#B4A7A9; --subtle:#9A8C8E;
+  --hi:#FF6369; --med:#F5B544; --low:#9A8C8E; --ok:#4CC38A;
+  --f-head:"Host Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --f-ui:"DM Sans",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  color-scheme:light;
+  --bg:#FBF6F6; --bg-2:#F4EDED; --panel:#FFFFFF; --panel-2:#F7F1F1;
+  --line:rgba(30,22,21,.09); --line-2:rgba(30,22,21,.17);
+  --fg:#1E1615; --muted:#5A4E4F; --subtle:#685C5D;
+  --hi:#C62A2F; --med:#9A5800; --low:#685C5D; --ok:#1C7A4E;
+}}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#FBF6F6; --bg-2:#F4EDED; --panel:#FFFFFF; --panel-2:#F7F1F1;
+  --line:rgba(30,22,21,.09); --line-2:rgba(30,22,21,.17);
+  --fg:#1E1615; --muted:#5A4E4F; --subtle:#685C5D;
+  --hi:#C62A2F; --med:#9A5800; --low:#685C5D; --ok:#1C7A4E;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0D090A; --bg-2:#130D0F; --panel:#1A1214; --panel-2:#21171A;
+  --line:rgba(250,215,215,.09); --line-2:rgba(250,215,215,.17);
+  --fg:#F5EEEE; --muted:#B4A7A9; --subtle:#9A8C8E;
+  --hi:#FF6369; --med:#F5B544; --low:#9A8C8E; --ok:#4CC38A;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:15.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3,h4{font-family:var(--f-head);text-wrap:balance;margin:0;font-weight:500;letter-spacing:-.025em;line-height:1.12}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0;padding:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:4px}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--subtle)}
+.muted{color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:48px}
+@media (min-width:1100px){.wrap{grid-template-columns:190px minmax(0,1fr)}}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px))}
+.bar-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.bar-title{font:600 14px var(--f-head);letter-spacing:-.01em;margin-inline-end:auto}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:3px;gap:2px}
+.seg button{font:500 12px/1 var(--f-mono);letter-spacing:.04em;color:var(--muted);background:none;border:0;border-radius:999px;padding:8px 12px;min-height:32px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.bar-label{font:12px var(--f-mono);color:var(--subtle)}
+
+.toc{display:none}
+@media (min-width:1100px){.toc{display:block;position:sticky;top:84px;align-self:start}
+  .toc ol{list-style:none;display:grid;gap:2px}
+  .toc a{display:flex;gap:10px;text-decoration:none;color:var(--muted);font-size:13px;padding:6px 8px;border-radius:6px}
+  .toc a:hover{color:var(--fg);background:var(--panel)}
+  .toc a span{font-family:var(--f-mono);color:var(--subtle);font-size:12px;min-width:18px}}
+
+main{min-width:0;display:grid;gap:96px}
+.intro{padding-top:56px;display:grid;gap:20px;max-width:800px}
+.intro h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.04em}
+.intro .lede{font-size:18px;color:var(--muted);max-width:62ch}
+.status{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--f-mono);padding:7px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--med)}
+.changes{border:1px solid var(--line-2);border-radius:14px;padding:16px 18px;display:grid;gap:8px;background:var(--panel)}
+.changes b{font:600 14px var(--f-head)}
+.changes ul{list-style:none;display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.changes li::before{content:"→ ";font-family:var(--f-mono);color:var(--subtle)}
+
+section.sec{display:grid;gap:28px;min-width:0}
+.sec-head{display:grid;gap:10px;max-width:800px}
+.sec-head h2{font-size:clamp(28px,3.8vw,40px)}
+.sec-head p{color:var(--muted);font-size:16px;max-width:64ch}
+.sub{display:grid;gap:14px;min-width:0}
+.sub h3{font-size:20px}
+.prose{max-width:68ch;color:var(--muted)}
+.prose strong{color:var(--fg);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stat{padding:16px 18px;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:4px;margin:0 -1px -1px 0}
+.stat b{font:500 28px/1.1 var(--f-head);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--subtle);background:var(--bg-2)}
+tr:last-child td{border-bottom:0}
+td strong{font-weight:600}
+
+.trends{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.trend{background:var(--bg);padding:18px;display:grid;gap:6px;align-content:start}
+.trend h4{font-size:16px}
+.trend p{font-size:14px;color:var(--muted)}
+.trend .take{font-size:13px;color:var(--fg)}
+.trend .take::before{content:"Take: ";font-family:var(--f-mono);color:var(--subtle)}
+
+.audit{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.finding{display:grid;grid-template-columns:1fr;gap:10px;padding:18px;border-bottom:1px solid var(--line)}
+.finding:last-child{border-bottom:0}
+@media (min-width:820px){.finding{grid-template-columns:96px minmax(0,1.1fr) minmax(0,1fr);gap:20px}}
+.sev{font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:1px solid currentColor;width:max-content}
+.sev.m{color:var(--med)} .sev.l{color:var(--low)}
+.finding h4{font-size:16px;margin-bottom:4px}
+.finding .ev{font-size:14px;color:var(--muted)}
+.finding .fix{font-size:14px}
+.finding .fix::before{content:"Fix";display:block;font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--subtle);margin-bottom:2px}
+.keep{display:flex;flex-wrap:wrap;gap:8px}
+.keep li{list-style:none;font-size:13px;padding:6px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.keep li::before{content:"✓ ";color:var(--ok)}
+
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;list-style:none}
+.principles li{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:4px;background:var(--panel)}
+.principles b{font:600 15.5px var(--f-head)}
+.principles span{font-size:14px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:760px){.flow{grid-template-columns:1fr 1fr}}
+.flow-col{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+.flow-col h4{font-size:15px}
+.flow-col ol{list-style:none;display:grid;gap:6px;counter-reset:f}
+.flow-col li{counter-increment:f;display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:14px;padding:8px 10px;border-radius:8px;background:var(--bg-2)}
+.flow-col li::before{content:counter(f);font:500 12px/1.6 var(--f-mono);color:var(--subtle)}
+.flow-col li.bad{outline:1px dashed var(--hi);outline-offset:-1px}
+.flow-col li.good{outline:1px solid var(--ok);outline-offset:-1px}
+.flow-col small{display:block;color:var(--muted);font-size:12.5px}
+
+/* ===== Brand board ===== */
+.board{border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px);display:grid;gap:44px;background:var(--bg-2);min-width:0}
+.cols{display:grid;grid-template-columns:1fr;gap:24px}
+@media (min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.kv{display:grid;gap:12px;margin:0}
+.kv div{display:grid;gap:2px}
+.kv dt{font:500 11px var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--subtle)}
+.kv dd{margin:0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2)}
+.board-label{font:500 11px var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--subtle);margin-bottom:10px}
+.cap{font-size:13px;color:var(--muted);margin-top:8px}
+.note{font-size:13.5px;color:var(--muted);border-inline-start:2px solid var(--line-2);padding-inline-start:12px;max-width:76ch}
+
+/* Halo, Edtly tint: same structure and shade steps as USTHB Library, re-hued to red */
+.halo{--d-bg:#0F0709;--d-s1:#1A0F11;--d-s2:#251619;--d-glass:rgba(255,150,150,.06);--d-gline:rgba(255,215,215,.12);--d-fg:#FAF0F0;--d-muted:#BCA6A8;--d-brand:#D03232;--d-acc:#D03232;--d-on:#FFFFFF;--d-acct:#FF6B66;--d-pink:#FFB3AE;--d-chrome:#EAD3D5;--d-glow:rgba(208,50,50,.38);
+  --d-lec:#132B3A;--d-lecf:#C9E8F8;--d-td:#3A1A1C;--d-tdf:#FFD0C9;--d-tp:#2A2142;--d-tpf:#E2D8FF;
+  --d-head:"Host Grotesk",var(--f-ui);--d-ui:"DM Sans",var(--f-ui);--d-mono:"DM Mono",var(--f-mono)}
+[data-mode="light"] .halo{--d-bg:#FBF6F6;--d-s1:#FFFFFF;--d-s2:#F3EAEA;--d-glass:rgba(255,255,255,.75);--d-gline:rgba(30,22,21,.10);--d-fg:#1E1615;--d-muted:#5A4E4F;--d-brand:#D03232;--d-acc:#D03232;--d-on:#FFFFFF;--d-acct:#B72728;--d-pink:#B72728;--d-chrome:#C9A9AC;--d-glow:rgba(208,50,50,.14);
+  --d-lec:#E3F2FB;--d-lecf:#123C55;--d-td:#FFE9E6;--d-tdf:#6D1C1A;--d-tp:#EEE9FF;--d-tpf:#3A2A73}
+
+/* Logo */
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.lg{border-radius:16px;padding:20px;display:grid;place-items:center;gap:12px;min-height:160px;border:1px solid var(--line)}
+.lg.dark{background:radial-gradient(120% 90% at 50% 0%,#3A1013,#0F0709 70%);color:#FAF0F0}
+.lg.light{background:#FBF6F6;color:#1E1615}
+.lg.red{background:#D03232;color:#FFFFFF}
+.lg.lib{background:radial-gradient(120% 90% at 50% 0%,#0B2A44,#05080F 70%);color:#EEF3FA}
+.lg small{font:11px var(--f-mono);letter-spacing:.05em;opacity:.75}
+.lk{display:inline-flex;align-items:baseline;font:700 30px/1 "Host Grotesk",var(--f-ui);letter-spacing:-.035em;white-space:nowrap}
+.lk svg{height:.72em;width:.72em;margin-inline-end:.05em;overflow:visible}
+.lk .l{font-weight:500;margin-inline-start:.24em;opacity:.72}
+.lk .w{font-weight:600;letter-spacing:-.03em}
+.lk.sm{font-size:20px}
+.sizes{display:flex;align-items:end;gap:16px}
+.build{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.build figure{margin:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px;display:grid;gap:10px}
+.build svg.big{width:100%;max-width:200px;height:auto;margin:0 auto;display:block}
+.build figcaption{font-size:13.5px;color:var(--muted)}
+.build figcaption b{display:block;color:var(--fg);font:600 14px var(--f-head);margin-bottom:2px}
+.donts{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.donts li{font-size:13.5px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line-2);color:var(--muted)}
+.donts li::before{content:"✕ ";color:var(--hi);font-family:var(--f-mono)}
+
+.pal{display:grid;gap:14px}
+.pal-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.sw{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.sw .chip{height:64px;display:flex;align-items:end;justify-content:end;padding:6px 8px;font:500 11px var(--f-mono)}
+.sw .meta{padding:8px 10px;display:grid;gap:1px}
+.sw .meta b{font:600 13px var(--f-head)}
+.sw .meta code{font:12px var(--f-mono);color:var(--muted)}
+.sw .meta span{font-size:11.5px;color:var(--subtle)}
+
+.type{display:grid;gap:10px}
+.spec{border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:8px;background:var(--panel)}
+.spec .who{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:12px var(--f-mono);color:var(--subtle)}
+.scale{font:12.5px var(--f-mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px}
+
+.rules{display:grid;gap:10px;list-style:none}
+.rules li{display:grid;grid-template-columns:120px 1fr;gap:12px;font-size:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.rules li:last-child{border-bottom:0}
+.rules b{font:500 11.5px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--subtle);padding-top:2px}
+@media (max-width:480px){.rules li{grid-template-columns:1fr;gap:2px}}
+
+/* Screens */
+.frame{border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line-2),0 30px 60px -30px rgba(0,0,0,.6);background:#000}
+.frame-top{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#18151A}
+.frame-top i{width:9px;height:9px;border-radius:50%;background:#3C3940}
+.frame-top span{margin-inline:auto;font:11px var(--f-mono);color:#8F8B93;background:#0E0C10;padding:3px 14px;border-radius:6px}
+.desk{aspect-ratio:16/10;container-type:inline-size;position:relative;overflow:hidden;color:var(--d-fg);font-family:var(--d-ui);font-size:1.12cqi;line-height:1.4;transition:background .2s,color .2s;
+  display:grid;grid-template-columns:17cqi 1fr;background:radial-gradient(70% 55% at 62% -8%,var(--d-glow),transparent 70%),var(--d-bg)}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;justify-items:center}
+.phones figure{margin:0;display:grid;gap:4px;justify-items:center;width:100%}
+.phone{width:100%;max-width:260px;border-radius:34px;padding:7px;background:#000;box-shadow:0 0 0 1px var(--line-2)}
+.screen{border-radius:28px;overflow:hidden;color:var(--d-fg);font-family:var(--d-ui);font-size:11.5px;line-height:1.4;display:flex;flex-direction:column;aspect-ratio:9/19;position:relative;transition:background .2s,color .2s;
+  background:radial-gradient(90% 40% at 70% 0%,var(--d-glow),transparent 70%),var(--d-bg)}
+.sb{display:flex;justify-content:space-between;padding:10px 18px 4px;font:600 10.5px var(--d-ui)}
+.pbody{flex:1;padding:8px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.ic16{width:1em;height:1em}
+
+/* Desktop sidebar */
+.side{padding:2.4cqi 1.6cqi;display:flex;flex-direction:column;gap:.5cqi;border-inline-end:1px solid var(--d-gline);background:color-mix(in srgb,var(--d-bg) 70%,transparent)}
+.side .lk{font-size:1.7cqi;color:var(--d-fg);margin:0 0 2.2cqi 1cqi}
+.nav{display:flex;align-items:center;gap:.9cqi;padding:.75cqi 1cqi;border-radius:1cqi;color:var(--d-muted);font-size:1.12cqi}
+.nav svg{width:1.4cqi;height:1.4cqi}
+.nav.on{color:var(--d-fg);background:linear-gradient(90deg,var(--d-glass),transparent);box-shadow:inset 0 0 0 1px var(--d-gline)}
+.nav.on svg{color:var(--d-acct)}
+.div{height:1px;background:var(--d-gline);margin:1cqi 0}
+.lab{font:500 .82cqi var(--d-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--d-muted);padding:.3cqi 1cqi;margin-top:.4cqi}
+.prog{margin:0 .2cqi;padding:1cqi 1.1cqi;border-radius:1.2cqi;background:var(--d-glass);box-shadow:inset 0 0 0 1px var(--d-gline);display:flex;justify-content:space-between;align-items:center}
+.prog b{font:500 1.15cqi var(--d-head);display:block}
+.prog small{font:.85cqi var(--d-mono);color:var(--d-muted)}
+.prog span{font-size:.85cqi;color:var(--d-acct)}
+.sw2{display:grid;grid-template-columns:1fr 1fr;gap:.3cqi;padding:.3cqi;border-radius:99cqi;background:var(--d-glass);box-shadow:inset 0 0 0 1px var(--d-gline);margin:0 .2cqi}
+.sw2 span{text-align:center;padding:.55cqi 0;border-radius:99cqi;font-size:.92cqi;color:var(--d-muted)}
+.sw2 span.on{background:var(--d-td);color:var(--d-tdf);font-weight:600}
+.grps{display:grid;grid-template-columns:repeat(4,1fr);gap:.4cqi;margin:0 .2cqi}
+.grps span{text-align:center;padding:.5cqi 0;border-radius:.8cqi;font:500 .92cqi var(--d-mono);color:var(--d-muted);box-shadow:inset 0 0 0 1px var(--d-gline)}
+.grps span.on{background:var(--d-fg);color:var(--d-bg);box-shadow:none}
+.calbtn{margin:.8cqi .2cqi 0;display:flex;align-items:center;justify-content:center;gap:.6cqi;padding:.8cqi;border-radius:1cqi;background:var(--d-acc);color:var(--d-on);font-weight:600;font-size:.98cqi}
+.src{margin-top:auto;font:.82cqi/1.5 var(--d-mono);color:var(--d-muted);padding:0 1cqi}
+.src b{color:var(--d-acct);font-weight:500}
+/* Desktop main: week */
+.main{padding:2.2cqi 2.6cqi;display:flex;flex-direction:column;gap:1.5cqi;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:2cqi}
+.top h5{margin:0;font:500 2.3cqi/1 var(--d-head);letter-spacing:-.035em}
+.tools{display:flex;gap:.6cqi;align-items:center}
+.tb{display:inline-flex;align-items:center;gap:.5cqi;padding:.7cqi 1.1cqi;border-radius:.9cqi;background:var(--d-glass);box-shadow:inset 0 0 0 1px var(--d-gline);font-size:.95cqi;color:var(--d-fg)}
+.tb.ic{padding:.7cqi .8cqi}
+.tb svg{width:1.2cqi;height:1.2cqi}
+.nowbar{position:relative;display:flex;align-items:center;gap:1.4cqi;padding:1.2cqi 1.6cqi;border-radius:1.4cqi;background:linear-gradient(100deg,rgba(208,50,50,.20),rgba(208,50,50,.03) 60%),var(--d-s1);box-shadow:inset 0 0 0 1px var(--d-gline),inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden}
+[data-mode="light"] .nowbar{background:linear-gradient(100deg,#FFE9E6,#FFFFFF 60%)}
+.nowbar .k{font:500 .82cqi var(--d-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--d-acct)}
+.nowbar b{font:500 1.25cqi var(--d-head);letter-spacing:-.01em}
+.nowbar .obj{position:absolute;right:1.6cqi;top:50%;width:4.6cqi;transform:translateY(-50%);opacity:.95}
+.week{flex:1;display:grid;grid-template-columns:4.6cqi 3.4cqi 3.4cqi 1fr 3.4cqi 1fr 1fr;grid-template-rows:auto repeat(6,1fr);gap:.55cqi;min-height:0}
+.wh{font:500 .9cqi var(--d-ui);color:var(--d-muted);display:flex;align-items:center;justify-content:center;gap:.4cqi;padding:.5cqi 0;border-radius:.9cqi}
+.wh.today{background:var(--d-acc);color:var(--d-on);font-weight:600}
+.wh.n{writing-mode:horizontal-tb;font-size:.8cqi}
+.tm{font:.85cqi/1.3 var(--d-mono);color:var(--d-muted);padding-top:.4cqi}
+.tm b{display:block;color:var(--d-fg);font-weight:500}
+.offd{grid-row:2/8;border-radius:1cqi;background:repeating-linear-gradient(135deg,transparent 0 .6cqi,var(--d-glass) .6cqi 1.2cqi);box-shadow:inset 0 0 0 1px var(--d-gline);display:grid;place-items:center}
+.offd span{writing-mode:vertical-rl;transform:rotate(180deg);font:500 .8cqi var(--d-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--d-muted)}
+.s{border-radius:1cqi;padding:.7cqi .9cqi;display:grid;align-content:start;gap:.15cqi;min-width:0}
+.s b{font:500 1.05cqi var(--d-mono);letter-spacing:-.02em}
+.s small{font-size:.82cqi;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s.lec{background:var(--d-lec);color:var(--d-lecf)}
+.s.td{background:var(--d-td);color:var(--d-tdf)}
+.s.tp{background:var(--d-tp);color:var(--d-tpf)}
+.s.free{box-shadow:inset 0 0 0 1px var(--d-gline);border:1px dashed transparent;color:var(--d-muted);background:transparent}
+.s.today{box-shadow:inset 0 0 0 1.5px rgba(255,107,102,.55)}
+.legend{display:flex;gap:1.6cqi;font-size:.85cqi;color:var(--d-muted)}
+.legend i{display:inline-block;width:.9cqi;height:.9cqi;border-radius:.3cqi;margin-inline-end:.5cqi;vertical-align:-.1cqi}
+/* Desktop: onboarding */
+.onb{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:4cqi 6cqi;gap:4cqi}
+.onb .lk{font-size:2cqi;color:var(--d-fg);margin-bottom:4cqi}
+.onb h6{margin:0;font:500 4.8cqi/1 var(--d-head);letter-spacing:-.05em}
+.onb p{font-size:1.3cqi;color:var(--d-muted);margin:1.4cqi 0 3cqi;max-width:34ch}
+.pick{display:grid;gap:1.6cqi;max-width:40cqi}
+.pick .row{display:grid;gap:.7cqi}
+.pick .row span.l{font:500 .85cqi var(--d-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--d-muted)}
+.pick .opts{display:flex;flex-wrap:wrap;gap:.6cqi}
+.pick .opts i{font-style:normal;padding:.75cqi 1.4cqi;border-radius:99cqi;font-size:1.05cqi;background:var(--d-glass);box-shadow:inset 0 0 0 1px var(--d-gline)}
+.pick .opts i.on{background:var(--d-td);color:var(--d-tdf);box-shadow:inset 0 0 0 1px rgba(255,107,102,.4)}
+.pick .go{margin-top:.6cqi;text-align:center;padding:1.2cqi;border-radius:99cqi;background:var(--d-acc);color:var(--d-on);font-weight:600;font-size:1.15cqi}
+.pick .fn{font:.9cqi var(--d-mono);color:var(--d-muted)}
+.onb .obj{width:100%;max-width:40cqi;justify-self:center}
+
+/* Phone */
+.ptop{display:flex;align-items:center;gap:6px;padding:4px 12px 8px}
+.ptop .lk{font-size:17px;margin-inline-end:auto}
+.ptop .b{height:30px;min-width:30px;padding:0 8px;border-radius:10px;display:grid;place-items:center;background:var(--d-glass);box-shadow:inset 0 0 0 1px var(--d-gline);color:var(--d-muted);font:500 10px var(--d-mono)}
+.pday{display:grid;gap:1px}
+.pday small{font:500 9px var(--d-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--d-muted)}
+.pday b{font:500 20px/1.1 var(--d-head);letter-spacing:-.035em}
+.pctl{display:flex;gap:6px}
+.pctl span{flex:1;display:flex;justify-content:center;align-items:center;gap:4px;padding:6px 0;border-radius:999px;font-size:10.5px;background:var(--d-glass);box-shadow:inset 0 0 0 1px var(--d-gline);color:var(--d-muted)}
+.pctl span.on{background:var(--d-td);color:var(--d-tdf);font-weight:600;box-shadow:none}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.strip span{display:grid;justify-items:center;padding:4px 0;border-radius:10px;font:500 8.5px var(--d-mono);color:var(--d-muted);text-transform:uppercase}
+.strip span b{font:500 13px var(--d-ui);color:var(--d-fg)}
+.strip span.on{background:var(--d-acc);color:var(--d-on)}
+.strip span.on b{color:var(--d-on)}
+.strip span.off b{color:var(--d-muted);opacity:.6}
+.pnow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:linear-gradient(100deg,rgba(208,50,50,.22),rgba(208,50,50,.04)),var(--d-s1);box-shadow:inset 0 0 0 1px var(--d-gline);font-size:10.5px}
+[data-mode="light"] .pnow{background:linear-gradient(100deg,#FFE9E6,#FFFFFF)}
+.pnow small{display:block;font:500 8.5px var(--d-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--d-acct)}
+.slot{display:grid;grid-template-columns:34px 1fr;gap:8px}
+.slot .t{font:10px/1.3 var(--d-mono);color:var(--d-muted);padding-top:6px}
+.slot .t b{display:block;color:var(--d-fg);font-weight:500}
+.card{border-radius:16px;padding:9px 11px;display:grid;gap:1px}
+.card b{font:500 12.5px var(--d-mono);letter-spacing:-.02em}
+.card small{font-size:10px;opacity:.85}
+.card.lec{background:var(--d-lec);color:var(--d-lecf)}
+.card.td{background:var(--d-td);color:var(--d-tdf)}
+.card.tp{background:var(--d-tp);color:var(--d-tpf)}
+.card.free{background:transparent;border:1px dashed var(--d-gline);color:var(--d-muted)}
+.more{font:9px var(--d-mono);color:var(--d-muted);margin:2px 0 0 42px}
+.ptabs{display:grid;grid-template-columns:repeat(3,1fr);margin:0 12px 10px;border-radius:20px;background:color-mix(in srgb,var(--d-s1) 80%,transparent);box-shadow:inset 0 0 0 1px var(--d-gline);backdrop-filter:blur(12px);padding:8px 4px}
+.ptabs span{display:grid;justify-items:center;gap:2px;font-size:9px;color:var(--d-muted)}
+.ptabs svg{width:18px;height:18px}
+.ptabs .on{color:var(--d-acct)}
+/* Phone: session sheet */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:2}
+[data-mode="light"] .dim{background:rgba(30,22,21,.3)}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:3;border-radius:24px 24px 0 0;padding:10px 14px 16px;background:color-mix(in srgb,var(--d-s1) 92%,transparent);box-shadow:inset 0 1px 0 var(--d-gline),0 -20px 40px -20px rgba(0,0,0,.6);backdrop-filter:blur(16px);display:grid;gap:10px}
+.sheet .grab{width:36px;height:4px;border-radius:4px;background:var(--d-gline);justify-self:center}
+.sheet .hd{display:flex;align-items:center;gap:8px}
+.sheet .hd b{font:500 22px var(--d-mono);letter-spacing:-.04em}
+.sheet .hd span{font-size:10px;padding:3px 8px;border-radius:999px;background:var(--d-td);color:var(--d-tdf)}
+.sheet .when{font:500 13px var(--d-head)}
+.sheet dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:11px}
+.sheet dt{color:var(--d-muted)}
+.sheet dd{margin:0}
+.sheet .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sheet .acts span{text-align:center;padding:8px 0;border-radius:12px;font-size:11px;background:var(--d-glass);box-shadow:inset 0 0 0 1px var(--d-gline)}
+.sheet .acts span.p{grid-column:1/-1;background:var(--d-acc);color:var(--d-on);font-weight:600;box-shadow:none}
+
+/* Posters and banners */
+.promo{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media (min-width:880px){.promo{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}}
+.promo figure{margin:0;display:grid;gap:8px;min-width:0}
+.promo figcaption{font-size:13px;color:var(--muted)}
+.poster{aspect-ratio:1/1.414;max-width:100%;border-radius:10px;overflow:hidden;container-type:inline-size;position:relative;color:var(--d-fg);font-family:var(--d-ui);box-shadow:0 0 0 1px var(--line-2);background:radial-gradient(90% 55% at 50% 28%,var(--d-glow),transparent 70%),var(--d-bg);padding:8cqi;display:flex;flex-direction:column}
+.poster .lk{font-size:6cqi;color:var(--d-fg)}
+.poster .obj{width:66%;margin:6cqi auto 0}
+.poster h4{margin-top:auto;font:500 12cqi/.96 var(--d-head);letter-spacing:-.055em}
+.poster p{font-size:3.8cqi;color:var(--d-muted);margin-top:3cqi}
+.poster .ft{display:flex;justify-content:space-between;align-items:center;margin-top:6cqi;padding-top:3cqi;border-top:.3cqi solid var(--d-gline);font:3cqi var(--d-mono);color:var(--d-muted)}
+.banner{aspect-ratio:1200/630;max-width:100%;border-radius:10px;overflow:hidden;container-type:inline-size;position:relative;color:var(--d-fg);font-family:var(--d-ui);box-shadow:0 0 0 1px var(--line-2);background:radial-gradient(60% 90% at 78% 40%,var(--d-glow),transparent 70%),var(--d-bg);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;padding:6cqi;gap:3cqi}
+.banner .lk{font-size:3.2cqi;margin-bottom:3cqi;color:var(--d-fg)}
+.banner h4{font:500 5.8cqi/1 var(--d-head);letter-spacing:-.05em}
+.banner p{font:1.9cqi var(--d-mono);color:var(--d-muted);margin-top:2.4cqi}
+.banner .obj{width:100%}
+.bstack{display:grid;gap:12px}
+.refs{list-style:none;display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.refs li::before{content:"↗ ";color:var(--subtle);font-family:var(--f-mono)}
+
+.rec{border:1px solid var(--line-2);border-radius:20px;padding:clamp(18px,3vw,32px);display:grid;gap:24px;background:var(--panel)}
+.rec .verdict{font:500 clamp(24px,3.4vw,34px)/1.15 var(--f-head);letter-spacing:-.035em;max-width:28ch}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.grid3 > div{display:grid;gap:8px;align-content:start}
+.grid3 h4{font-size:16px}
+.grid3 ul{list-style:none;display:grid;gap:8px;font-size:14px;color:var(--muted)}
+.grid3 li{padding-inline-start:14px;position:relative}
+.grid3 li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;width:6px;height:1.5px;background:var(--subtle)}
+.steps{list-style:none;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:14px}
+.steps li::before{content:counter(s,decimal-leading-zero);font:500 13px/1.5 var(--f-mono);color:var(--subtle)}
+.steps b{font-weight:600}
+.steps span{color:var(--muted)}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.objnote{margin:20px 0 0;font-size:14.5px;color:var(--muted);max-width:72ch}
+.objnote b{color:var(--fg)}
+.objopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0 16px}
+.oc{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);display:grid;grid-template-rows:auto auto 1fr}
+.oc .dk{background:radial-gradient(120% 90% at 50% 0%,#3A1013,#0F0709 70%);padding:20px;display:grid;place-items:center}
+.oc .dk svg{width:100%;max-width:160px;height:auto}
+.oc .lt{background:#FBF6F6;--obj-tint:.5;padding:12px;display:flex;gap:16px;justify-content:center;align-items:center}
+.oc .lt svg{width:64px;height:64px}
+.oc .lt svg+svg{width:32px;height:32px}
+.oc .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.oc h4{margin:0;font:600 16px var(--f-head);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.oc .rec{font:500 10.5px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:5px 8px}
+.oc p{margin:0;font-size:13.5px;color:var(--muted)}
+.oc button{align-self:flex-start;margin-top:auto;font:500 12px/1 var(--f-mono);min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:none;color:var(--fg);cursor:pointer}
+.oc button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.oc button:focus-visible,.seg button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+[data-mode="light"] .halo{--obj-tint:.5}
+.objopts.one{grid-template-columns:1fr}
+@media (min-width:760px){.objopts.one .oc{grid-template-columns:1.1fr .8fr 1.5fr;grid-template-rows:auto}}
+.oc .tx ol{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted);display:grid;gap:4px}
+.oc .tx ol b{color:var(--fg);font-weight:600}
+</style>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Edtly's own mark, unchanged (components/brand/logo-paths.ts) -->
+    <symbol id="eShape" viewBox="0 0 120 120"><path d="M30 0H105A15 15 0 0 1 105 30H45A15 15 0 0 0 30 45V75A15 15 0 0 0 45 90H105A15 15 0 0 1 105 120H30A30 30 0 0 1 0 90V30A30 30 0 0 1 30 0Z"/></symbol>
+    <symbol id="ePill" viewBox="0 0 120 120"><rect x="45" y="45" width="50" height="30" rx="15"/></symbol>
+    <!-- USTHB Library sibling: the same glyph, a quarter turn -->
+    <symbol id="uShape" viewBox="0 0 120 120"><path transform="rotate(-90 60 60)" d="M30 0H105A15 15 0 0 1 105 30H45A15 15 0 0 0 30 45V75A15 15 0 0 0 45 90H105A15 15 0 0 1 105 120H30A30 30 0 0 1 0 90V30A30 30 0 0 1 30 0Z"/></symbol>
+    <symbol id="uPill" viewBox="0 0 120 120"><rect transform="rotate(-90 60 60)" x="45" y="45" width="50" height="30" rx="15"/></symbol>
+    <filter id="bleG" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter><filter id="sheG" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter><clipPath id="cpeG"><path d="M30 0H105A15 15 0 0 1 105 30H45A15 15 0 0 0 30 45V75A15 15 0 0 0 45 90H105A15 15 0 0 1 105 120H30A30 30 0 0 1 0 90V30A30 30 0 0 1 30 0Z"/></clipPath><filter id="b2eG" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="b9eG" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="11"/></filter><linearGradient id="pdeG" gradientUnits="userSpaceOnUse" x1="45" y1="45" x2="45" y2="75"><stop offset="0" stop-color="#FFE1DE"/><stop offset=".35" stop-color="#FF6B66"/><stop offset="1" stop-color="#D03232"/></linearGradient><linearGradient id="kdeG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="120"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#FF6B66" stop-opacity=".7"/></linearGradient><linearGradient id="hdeG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="50"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="fgeG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="120"><stop offset="0" stop-color="#F3DADA" stop-opacity=".26"/><stop offset="1" stop-color="#F3DADA" stop-opacity=".07"/></linearGradient><radialGradient id="rgeG" gradientUnits="userSpaceOnUse" cx="70" cy="60" r="56"><stop offset="0" stop-color="#FF6B66" stop-opacity=".6"/><stop offset=".55" stop-color="#FF6B66" stop-opacity=".16"/><stop offset="1" stop-color="#FF6B66" stop-opacity="0"/></radialGradient><radialGradient id="wgeG" gradientUnits="userSpaceOnUse" cx="70" cy="60" r="48"><stop offset=".25" stop-color="#FFE1DE" stop-opacity=".95"/><stop offset=".6" stop-color="#FF6B66" stop-opacity=".55"/><stop offset="1" stop-color="#FF6B66" stop-opacity="0"/></radialGradient><radialGradient id="kgeG" gradientUnits="userSpaceOnUse" cx="70" cy="60" r="95"><stop offset=".2" stop-color="#FFE1DE" stop-opacity=".95"/><stop offset=".5" stop-color="#FF6B66" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></radialGradient>
+    <symbol id="eObj" viewBox="0 0 120 120"><g transform="translate(18 14) scale(.7)"><path d="M30 0H105A15 15 0 0 1 105 30H45A15 15 0 0 0 30 45V75A15 15 0 0 0 45 90H105A15 15 0 0 1 105 120H30A30 30 0 0 1 0 90V30A30 30 0 0 1 30 0Z" transform="translate(0 8)" fill="#D03232" opacity=".3" filter="url(#sheG)"/><path d="M30 0H105A15 15 0 0 1 105 30H45A15 15 0 0 0 30 45V75A15 15 0 0 0 45 90H105A15 15 0 0 1 105 120H30A30 30 0 0 1 0 90V30A30 30 0 0 1 30 0Z" fill="#D03232" style="fill-opacity:var(--obj-tint,0)"/><path d="M30 0H105A15 15 0 0 1 105 30H45A15 15 0 0 0 30 45V75A15 15 0 0 0 45 90H105A15 15 0 0 1 105 120H30A30 30 0 0 1 0 90V30A30 30 0 0 1 30 0Z" fill="url(#fgeG)"/><path d="M30 0H105A15 15 0 0 1 105 30H45A15 15 0 0 0 30 45V75A15 15 0 0 0 45 90H105A15 15 0 0 1 105 120H30A30 30 0 0 1 0 90V30A30 30 0 0 1 30 0Z" fill="url(#rgeG)"/><g clip-path="url(#cpeG)"><path d="M30 0H105A15 15 0 0 1 105 30H45A15 15 0 0 0 30 45V75A15 15 0 0 0 45 90H105A15 15 0 0 1 105 120H30A30 30 0 0 1 0 90V30A30 30 0 0 1 30 0Z" fill="none" stroke="url(#wgeG)" stroke-width="10" filter="url(#b2eG)"/></g><path d="M30 0H105A15 15 0 0 1 105 30H45A15 15 0 0 0 30 45V75A15 15 0 0 0 45 90H105A15 15 0 0 1 105 120H30A30 30 0 0 1 0 90V30A30 30 0 0 1 30 0Z" fill="url(#hdeG)"/><path d="M30 0H105A15 15 0 0 1 105 30H45A15 15 0 0 0 30 45V75A15 15 0 0 0 45 90H105A15 15 0 0 1 105 120H30A30 30 0 0 1 0 90V30A30 30 0 0 1 30 0Z" fill="none" stroke="url(#kgeG)" stroke-width="1.3"/><rect x="45" y="45" width="50" height="30" rx="15.0" fill="#FF6B66" opacity=".85" filter="url(#bleG)"/><rect x="45" y="45" width="50" height="30" rx="15.0" fill="url(#pdeG)"/></g></symbol>
+    </defs>
+</svg>
+
+<div class="bar" role="region" aria-label="Preview controls">
+  <div class="bar-in">
+    <span class="bar-title">Edtly · Halo brand v4</span>
+    <span class="bar-label" id="lbl-mode">Mockups</span>
+    <div class="seg" role="group" aria-labelledby="lbl-mode">
+      <button type="button" data-mode="dark" aria-pressed="true">Dark</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+    </div>
+    <div class="seg" role="group" aria-label="Mockup language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="root" data-mode="dark" data-lang="en">
+  <nav class="toc" aria-label="Contents">
+    <ol>
+      <li><a href="#research"><span>1</span>Research</a></li>
+      <li><a href="#audit"><span>2</span>UX audit</a></li>
+      <li><a href="#principles"><span>3</span>Principles</a></li>
+      <li><a href="#brand"><span>4</span>Halo brand</a></li>
+      <li><a href="#screens"><span>5</span>Screens</a></li>
+      <li><a href="#promo"><span>6</span>Posters</a></li>
+      <li><a href="#why"><span>7</span>Why Halo</a></li>
+      <li><a href="#next"><span>8</span>Next steps</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header class="intro">
+      <div class="status">
+        <span class="pill"><span class="dot"></span>Approved</span>
+        <span class="pill">v4 · 1 Dec 2026</span>
+        <span class="pill">No project files changed</span>
+      </div>
+      <h1>Edtly, redesigned</h1>
+      <p class="lede">The same Halo system as USTHB Library, in Edtly's red. Every feature and every flow stays: this is a visual refresh plus a few polish fixes, not a restructure. Use the switches at the top to see the screens in light mode or in French.</p>
+      <div class="changes">
+        <b>What this proposal keeps and changes</b>
+        <ul>
+          <li>Keeps every feature and flow: onboarding, day and week views, My timetable, filters, moving classes, Google Calendar, offline</li>
+          <li>Keeps the E mark exactly; the wordmark moves to Host Grotesk so Edtly and USTHB Library share one type family</li>
+          <li>Same typography as USTHB Library: Host Grotesk headings, DM Sans text, DM Mono for times, rooms and modules</li>
+          <li>Same palette structure and shade steps as USTHB Library, re-hued from USTHB blue to Edtly red #D03232</li>
+          <li>Dark and English by default; light mode and French one tap away</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 1 RESEARCH -->
+    <section class="sec" id="research">
+      <div class="sec-head">
+        <p class="eyebrow">1 · Project research</p>
+        <h2>What the product is, and who it serves</h2>
+        <p>An unofficial timetable viewer for the USTHB Faculty of Informatics, LMD and Engineering. It turns the faculty's PDF timetables into a fast, personal, offline app. No account.</p>
+      </div>
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><b>36</b><span>programmes, all published</span></div>
+        <div class="stat" role="listitem"><b>65</b><span>sections</span></div>
+        <div class="stat" role="listitem"><b>218</b><span>TD groups</span></div>
+        <div class="stat" role="listitem"><b>2,030</b><span>weekly sessions: 485 lectures, 1,060 TD, 485 TP</span></div>
+        <div class="stat" role="listitem"><b>293</b><span>rooms</span></div>
+        <div class="stat" role="listitem"><b>2 taps</b><span>from first visit to my timetable</span></div>
+      </div>
+      <div class="cols">
+        <div class="sub">
+          <h3>Audience</h3>
+          <dl class="kv">
+            <div><dt>Who</dt><dd>The same students as USTHB Library: L1 to M2 and ING1 to ING5 in Computer Science, mostly on phones.</dd></div>
+            <div><dt>Context</dt><dd>Checked many times a day, often in a corridor between classes: "where am I next, and in which room?"</dd></div>
+            <div><dt>Job to be done</dt><dd>"Show me my next class, now. Then my week."</dd></div>
+            <div><dt>Project</dt><dd>Independent, unofficial. Made by 3imad. Data from the PDFs on finfo.usthb.dz.</dd></div>
+          </dl>
+        </div>
+        <div class="sub">
+          <h3>What already works very well</h3>
+          <p class="prose"><strong>The UX is already simple and fast.</strong> Pick your programme once; Edtly remembers it. Day view leads with "Now / Next", free gaps and overlaps are computed for you, and you can move a class, hide modules, add retakes and subscribe in Google Calendar without an account.</p>
+          <p class="prose">Two defaults differ from the brief: the app follows the system theme and defaults to French (<span class="mono">i18n/routing.ts</span>). The proposal sets dark and English as defaults, while a saved choice still wins.</p>
+        </div>
+      </div>
+      <div class="sub">
+        <h3>Competitive landscape</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Option</th><th>What it does well</th><th>Where it fails students</th><th>Lesson for us</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Official FINFO PDFs</strong><br><span class="muted">the source</span></td><td>Authoritative and complete.</td><td>One big grid per programme: pinch and zoom on a phone, every group mixed together, no "now".</td><td>Always link to it ("Official PDF"). Win on personal and glanceable.</td></tr>
+              <tr><td><strong>Screenshots in group chats</strong></td><td>Instant, shared by class reps.</td><td>Go stale silently when the faculty updates the PDF; no rooms or teachers on tap.</td><td>Show "Updated Nov 12" clearly; make sharing the app easier than sharing a screenshot.</td></tr>
+              <tr><td><strong>Manual Google Calendar entry</strong></td><td>Reminders, works everywhere.</td><td>Hours of typing, wrong as soon as the timetable changes.</td><td>Edtly's subscription link already solves this. Keep it one tap away.</td></tr>
+              <tr><td><strong>Generic timetable apps</strong></td><td>Polished, widgets.</td><td>Empty until you type everything in; no idea what USTHB sections or groups are.</td><td>Pre-filled USTHB data is the moat. Polish is what we add.</td></tr>
+              <tr><td><strong>USTHB Library</strong><br><span class="muted">sibling app</span></td><td>Same students, same faculty, Halo brand.</td><td>Not a competitor.</td><td>Share the brand system so the two apps feel like one family.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="sub">
+        <h3>Design trends that matter here (late 2026)</h3>
+        <div class="trends">
+          <div class="trend"><h4>Glanceable "now"</h4><p>Live Activities and widgets taught people to expect the next event first, not the full schedule.</p><p class="take">Now / Next stays the first thing on the day view.</p></div>
+          <div class="trend"><h4>Translucency with purpose</h4><p>Frosted layers signal what floats above what. Used everywhere, they slow cheap phones.</p><p class="take">Glass on bars, sheets and the now card only.</p></div>
+          <div class="trend"><h4>Tinted darks</h4><p>Warm, hue-tinted darks replace flat greys and feel more premium.</p><p class="take">Neutrals tinted toward Edtly red.</p></div>
+          <div class="trend"><h4>Mono as data</h4><p>Times, rooms and module codes in monospace with tabular figures line up and scan fast.</p><p class="take">DM Mono for every time, room and module.</p></div>
+          <div class="trend"><h4>App families</h4><p>Suites share one system and swap one hue per product.</p><p class="take">Edtly red, Library blue, one Halo system.</p></div>
+          <div class="trend"><h4>Bilingual by design</h4><p>French runs 15 to 25% longer than English.</p><p class="take">Size labels for French; day names stay readable in both.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 AUDIT -->
+    <section class="sec" id="audit">
+      <div class="sec-head">
+        <p class="eyebrow">2 · UX audit</p>
+        <h2>Eight polish fixes, no flow changes</h2>
+        <p>Observed on edtly.microclub.info at 375 px and 1440 px with L2 ISIL, section A, group G1, and checked against the code. No high-severity issues: the flows are sound.</p>
+      </div>
+      <div class="audit">
+        <div class="finding"><span class="sev m">Medium</span><div><h4>Controls push the first class down on phones</h4><p class="ev">Four rows sit above the timeline: My/Full switch, G1 to G4 switch, day strip and the now card. The first class starts about halfway down an 812 px screen.</p></div><p class="fix">Merge view and group into one row of two chips ("My timetable · G1"). Keep the day strip and a slimmer now card. The first class rises by about 90 px.</p></div>
+        <div class="finding"><span class="sev m">Medium</span><div><h4>The desktop toolbar carries 14 controls</h4><p class="ev">One bar holds programme, view, four groups, updated date, Official PDF, FR/EN and three theme buttons; a second holds calendar, filters and week navigation.</p></div><p class="fix">A sidebar (as in USTHB Library) holds programme, view, groups and "Add to my calendar". Theme and language move to Settings. The header keeps the week, filters and navigation.</p></div>
+        <div class="finding"><span class="sev m">Medium</span><div><h4>The week does not fit a laptop screen</h4><p class="ev">At 1440 × 900 the week page is 1,126 px tall, and the last row needs scrolling. Saturday, Sunday and Tuesday are empty for G1 but take full-width columns.</p></div><p class="fix">Collapse empty days to narrow "Free" columns and size rows to the viewport. The whole week fits on one screen.</p></div>
+        <div class="finding"><span class="sev m">Medium</span><div><h4>TD and TP look the same</h4><p class="ev">Lectures are blue; TD and TP share the brand red tint, so they differ only by their small label. Red also marks today and the main buttons.</p></div><p class="fix">Three session tints: lecture blue (the USTHB Library hue), TD rose, TP violet, always with their label. Solid red only for today and primary actions.</p></div>
+        <div class="finding"><span class="sev l">Low</span><div><h4>"Next class: wednesday" in English</h4><p class="ev">The day name is lowercased in every language (<span class="mono">now-next.tsx</span>, <span class="mono">.toLowerCase()</span>). Correct in French, wrong in English.</p></div><p class="fix">Lowercase only for French, or let the message format the day.</p></div>
+        <div class="finding"><span class="sev l">Low</span><div><h4>Defaults differ from the brief</h4><p class="ev">Theme follows the system; the default locale is French.</p></div><p class="fix">Dark and English by default. A saved choice and the URL locale still win.</p></div>
+        <div class="finding"><span class="sev l">Low</span><div><h4>Rounded fonts strain at small sizes</h4><p class="ev">BPMF Huninn and Varela Round are friendly but soft at 11 px tab labels and in dense week cells, and times do not use tabular figures.</p></div><p class="fix">Host Grotesk headings, DM Sans text, DM Mono for times, rooms and modules, as in USTHB Library.</p></div>
+        <div class="finding"><span class="sev l">Low</span><div><h4>Other-group lines add noise in Full timetable</h4><p class="ev">Lines such as "G2 TD ALGO2 · G3 TD PROB/STA · G4 ⋯" sit under many sessions and truncate.</p></div><p class="fix">Show "+3 other groups" as a quiet chip that opens the same list.</p></div>
+      </div>
+      <div class="sub">
+        <h3>Keep exactly as is</h3>
+        <ul class="keep">
+          <li>Onboarding that remembers your programme</li><li>No account</li><li>Now / Next card</li><li>Free gaps and overlaps</li><li>My timetable: hidden modules, retakes, TD/TP groups</li><li>Move, edit or cancel a class, this week or every week</li><li>Keyboard and touch drag and drop</li><li>Google Calendar subscription</li><li>Filters</li><li>Offline with staleness notice</li><li>Official PDF link</li><li>Day, Week, Settings tabs</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3 PRINCIPLES -->
+    <section class="sec" id="principles">
+      <div class="sec-head">
+        <p class="eyebrow">3 · Principles</p>
+        <h2>The rules underneath the brand</h2>
+        <p>Shared with USTHB Library where they apply, plus three that are specific to a timetable.</p>
+      </div>
+      <ul class="principles">
+        <li><b>Now first</b><span>The next class, its room and time are visible without scrolling, on every device.</span></li>
+        <li><b>The week fits</b><span>On a laptop the whole week is visible at once. Empty days shrink instead of taking space.</span></li>
+        <li><b>Color means type</b><span>Blue lecture, rose TD, violet TP, always with a label. Solid red only for today and the main action.</span></li>
+        <li><b>Keep every flow</b><span>No feature removed, no step added. Changes are visual or reduce controls.</span></li>
+        <li><b>Glass with a budget</b><span>Real blur only on the tab bar, sheets and the now card. Session cards use solid tints.</span></li>
+        <li><b>Desktop scales up</b><span>A fluid root size (16 px at 1280, up to 22 px at 2560) enlarges the same calm layout on big screens.</span></li>
+        <li><b>Dark, English, French one tap away</b><span>Dark by default, English first, labels sized for French.</span></li>
+        <li><b>One family</b><span>Same type, layout, glass and shade steps as USTHB Library. Only the hue and the letter change.</span></li>
+      </ul>
+      <div class="flow">
+        <div class="flow-col">
+          <h4>Phone day view today</h4>
+          <ol>
+            <li>Header: logo, calendar, filters, programme</li>
+            <li class="bad">My timetable | Full timetable<small>Full-width switch</small></li>
+            <li class="bad">G1 | G2 | G3 | G4<small>Second full-width switch</small></li>
+            <li>Day strip, then now card</li>
+            <li>First class, about halfway down</li>
+          </ol>
+        </div>
+        <div class="flow-col">
+          <h4>Proposed</h4>
+          <ol>
+            <li>Header: logo, calendar, filters, programme</li>
+            <li class="good">"My timetable" · "G1" in one row<small>Each chip opens its choices</small></li>
+            <li>Day strip, then a slim now card</li>
+            <li>First class about 90 px higher</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 BRAND -->
+    <section class="sec" id="brand">
+      <div class="sec-head">
+        <p class="eyebrow">4 · Brand identity</p>
+        <h2>Halo, in Edtly red</h2>
+        <p>The USTHB Library system with one change of light: a warm ember glow instead of USTHB blue. Calm and focused, so times and rooms stay the clearest thing on screen.</p>
+      </div>
+      <div class="board halo">
+        <div class="cols">
+          <dl class="kv">
+            <div><dt>Concept</dt><dd>A dark, warm night with one glow of Edtly red, frosted glass on the bars, sheets and the now card, and session cards in three clear tints. The E in frosted glass, its inner walls lit by the red pill, is the one sculptural object.</dd></div>
+            <div><dt>Personality</dt><dd><span class="chips"><span>Calm</span><span>Quick</span><span>Precise</span><span>Friendly</span><span>Student-made</span></span></dd></div>
+            <div><dt>Positioning</dt><dd>"Your USTHB timetable, in your pocket." The sibling of USTHB Library: one finds your courses, the other tells you where to be.</dd></div>
+            <div><dt>Voice</dt><dd>Short and direct. "Done for today." "Free for 1 h 30." In French, students are addressed with "tu".</dd></div>
+          </dl>
+          <div>
+            <p class="board-label">Primary lockup</p>
+            <div class="logos">
+              <div class="lg dark" style="min-height:200px"><span class="lk"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#eShape" fill="#FAF0F0"/><use href="#ePill" fill="#D03232"/></svg><span class="w">dtly</span></span><small>Primary, on dark</small></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub">
+          <p class="board-label">Logo · the E stays exactly as it is</p>
+          <div class="build">
+            <figure>
+              <svg class="big" viewBox="-8 -8 80 80" aria-label="E mark construction">
+                <g stroke="#FF8A85" stroke-opacity=".35" stroke-width=".3" fill="none"><path d="M-8 0H72M-8 64H72M0 -8V72M64 -8V72M16 -8V72M24 -8V72M50.7 -8V72M-8 16H72M-8 24H72M-8 40H72M-8 48H72"/><circle cx="56" cy="8" r="8"/><circle cx="56" cy="56" r="8"/><circle cx="16" cy="16" r="16"/><circle cx="16" cy="48" r="16"/></g>
+                <use href="#eShape" width="64" height="64" fill="#FAF0F0" opacity=".9"/><use href="#ePill" width="64" height="64" fill="#D03232"/>
+              </svg>
+              <figcaption><b>Unchanged mark</b>The path in <span class="mono">logo-paths.ts</span>: 120-unit grid, 30-unit strokes, 15-radius round ends, 30-radius outer corners, a 50 × 30 red pill. Nothing is redrawn.</figcaption>
+            </figure>
+            <figure>
+              <div style="display:grid;gap:16px;justify-items:center;padding:12px 0">
+                <span class="lk sm" style="opacity:.55"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#eShape" fill="currentColor"/><use href="#ePill" fill="#D03232"/></svg><span style="font-family:'DM Sans';font-weight:500;letter-spacing:-.01em">dtly</span></span>
+                <span class="lk sm"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#eShape" fill="currentColor"/><use href="#ePill" fill="#D03232"/></svg><span class="w">dtly</span></span>
+              </div>
+              <figcaption><b>Wordmark in Host Grotesk</b>Top: today's rounded wordmark (approximated). Bottom: "dtly" in Host Grotesk 600, the face of the USTHB Library wordmark. The mark still reads as the first letter.</figcaption>
+            </figure>
+            <figure>
+              <svg class="big" viewBox="0 0 120 120" aria-label="Brand object: the E in glass" style="max-width:170px"><use class="o" href="#eObj"/></svg>
+              <figcaption><b>Brand object</b>The E stands upright on the grid, in glass lit by its red pill. Used once per screen, poster or banner, like the U of USTHB Library.</figcaption>
+            </figure>
+          </div>
+          <p class="objnote"><b>Chosen: Glow.</b> The E stands upright in frosted glass, and the walls facing the pill catch its light. It uses the same recipe as the glass panels in the UI, so the object and the interface read as one system. In light mode a 50% brand tint sits under the glass so it never washes out.</p>
+          <div class="objopts one"><div class="oc"><div class="dk"><svg viewBox="0 0 120 120" aria-label="Glow brand object, dark"><use href="#eObj"/></svg></div><div class="lt"><svg viewBox="0 0 120 120" aria-label="Glow brand object, light, 64 px"><use href="#eObj"/></svg><svg viewBox="0 0 120 120" aria-label="Glow brand object, light, 32 px"><use href="#eObj"/></svg></div><div class="tx"><h4>Glow <span class="rec">Chosen</span></h4><p>Layers, back to front:</p><ol><li><b>Shadow</b>: soft, brand-tinted, 8 units below</li><li><b>Body</b>: frosted: chrome tint from 26% at the top to 7% at the bottom</li><li><b>Inner light</b>: radial glow from the pill, 60% at its centre</li><li><b>Inner walls</b>: the 10-unit edge facing the pill catches its light, fading out within 48 units</li><li><b>Top highlight</b>: white 20% over the top 40%</li><li><b>Edge</b>: 1.3-unit hairline, bright near the pill, 35% white elsewhere</li><li><b>Pill</b>: pale to glow to brand gradient with a soft bloom</li></ol></div></div></div>
+          <div class="logos">
+            <div class="lg dark"><span class="lk sm"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#eShape" fill="#FAF0F0"/><use href="#ePill" fill="#D03232"/></svg><span class="w">dtly</span></span><small>Lockup, dark</small></div>
+            <div class="lg light"><span class="lk sm"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#eShape" fill="#1E1615"/><use href="#ePill" fill="#D03232"/></svg><span class="w">dtly</span></span><small>Lockup, light</small></div>
+            <div class="lg red"><span class="lk sm"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#eShape" fill="#FFFFFF"/><use href="#ePill" fill="#FFFFFF" opacity=".55"/></svg><span class="w">dtly</span></span><small>One color, on Edtly red</small></div>
+            <div class="lg dark">
+              <div class="sizes">
+                <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#D03232"/><use href="#eShape" x="11" y="11" width="42" height="42" fill="#FFFFFF"/><use href="#ePill" x="11" y="11" width="42" height="42" fill="#FFFFFF"/></svg>
+                <svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#D03232"/><use href="#eShape" x="11" y="11" width="42" height="42" fill="#FFFFFF"/><use href="#ePill" x="11" y="11" width="42" height="42" fill="#FFFFFF"/></svg>
+                <svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#D03232"/><use href="#eShape" x="9" y="9" width="46" height="46" fill="#FFFFFF"/></svg>
+              </div>
+              <small>App icon (current) · 32 · 16 px</small>
+            </div>
+          </div>
+          <div class="build">
+            <figure>
+              <div style="display:flex;justify-content:center;gap:20px;align-items:center;padding:8px 0">
+                <svg viewBox="0 0 64 64" width="88" height="88" aria-label="Edtly app icon"><rect width="64" height="64" rx="15" fill="#D03232"/><use href="#eShape" x="11" y="11" width="42" height="42" fill="#FFFFFF"/><use href="#ePill" x="11" y="11" width="42" height="42" fill="#FFFFFF"/></svg>
+                <svg viewBox="0 0 64 64" width="88" height="88" aria-label="USTHB Library app icon"><rect width="64" height="64" rx="15" fill="#0070C0"/><use href="#uShape" x="11" y="11" width="42" height="42" fill="#FFFFFF"/><use href="#uPill" x="11" y="11" width="42" height="42" fill="#FFFFFF"/></svg>
+              </div>
+              <figcaption><b>One family of apps</b>Same tile, glyph, scale and padding. Edtly is the red E; USTHB Library is the same glyph turned into a blue U.</figcaption>
+            </figure>
+            <figure>
+              <div style="display:grid;gap:14px;justify-items:center;padding:14px 0;background:#0B0B0D;border-radius:10px">
+                <span class="lk sm" style="color:#FAF0F0"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#eShape" fill="#FAF0F0"/><use href="#ePill" fill="#D03232"/></svg><span class="w">dtly</span></span>
+                <span class="lk sm" style="color:#EEF3FA"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#uShape" fill="#EEF3FA"/><use href="#uPill" fill="#00A1E3"/></svg>STHB<span class="l">Library</span></span>
+              </div>
+              <figcaption><b>Wordmarks side by side</b>Glyph as first letter, Host Grotesk for the rest. Red pill for Edtly, USTHB-blue pill for the Library.</figcaption>
+            </figure>
+          </div>
+          <ul class="donts">
+            <li>Never redraw, stretch or rotate the E (rotation belongs to the Library's U)</li>
+            <li>Never recolor the pill: Edtly red, or white on red</li>
+            <li>Never use USTHB's official emblem with the mark</li>
+            <li>Always keep "Edtly is an independent project. It is not an official USTHB service."</li>
+          </ul>
+        </div>
+
+        <div class="pal">
+          <p class="board-label">Palette · same shade steps as USTHB Library, re-hued to red</p>
+          <div class="pal-row">
+            <div class="sw"><div class="chip" style="background:#0F0709;color:#FAF0F0">canvas</div><div class="meta"><b>Ember black</b><code>#0F0709</code><span>Background (Library: #05080F)</span></div></div>
+            <div class="sw"><div class="chip" style="background:#1A0F11;color:#FAF0F0">surface</div><div class="meta"><b>Deep wine</b><code>#1A0F11</code><span>Bars, sheets (Library: #0C1320)</span></div></div>
+            <div class="sw"><div class="chip" style="background:#FAF0F0;color:#0F0709">17.8:1</div><div class="meta"><b>Blush white</b><code>#FAF0F0</code><span>Primary text</span></div></div>
+            <div class="sw"><div class="chip" style="background:#BCA6A8;color:#0F0709">8.7:1</div><div class="meta"><b>Rose mist</b><code>#BCA6A8</code><span>Secondary text</span></div></div>
+            <div class="sw"><div class="chip" style="background:#D03232;color:#FFFFFF">5.0:1</div><div class="meta"><b>Edtly red</b><code>#D03232</code><span>Brand, today, buttons (white text)</span></div></div>
+            <div class="sw"><div class="chip" style="background:#FF6B66;color:#0F0709">7.2:1</div><div class="meta"><b>Glow</b><code>#FF6B66</code><span>Links, active labels</span></div></div>
+            <div class="sw"><div class="chip" style="background:#FFB3AE;color:#0F0709">11.7:1</div><div class="meta"><b>Pink</b><code>#FFB3AE</code><span>Accent: highlights</span></div></div>
+            <div class="sw"><div class="chip" style="background:#EAD3D5;color:#0F0709">14:1</div><div class="meta"><b>Chrome</b><code>#EAD3D5</code><span>Accent: glass object edges</span></div></div>
+          </div>
+          <div class="pal-row">
+            <div class="sw"><div class="chip" style="background:#132B3A;color:#C9E8F8">11.4:1</div><div class="meta"><b>Lecture</b><code>#132B3A / #C9E8F8</code><span>Library blue family</span></div></div>
+            <div class="sw"><div class="chip" style="background:#3A1A1C;color:#FFD0C9">11.2:1</div><div class="meta"><b>TD</b><code>#3A1A1C / #FFD0C9</code><span>Rose tint</span></div></div>
+            <div class="sw"><div class="chip" style="background:#2A2142;color:#E2D8FF">11.1:1</div><div class="meta"><b>TP</b><code>#2A2142 / #E2D8FF</code><span>Violet tint, new</span></div></div>
+          </div>
+          <div class="pal-row">
+            <div class="sw"><div class="chip" style="background:#FBF6F6;color:#1E1615">light canvas</div><div class="meta"><b>Daylight</b><code>#FBF6F6</code><span>Light background</span></div></div>
+            <div class="sw"><div class="chip" style="background:#1E1615;color:#FBF6F6">16.6:1</div><div class="meta"><b>Ink</b><code>#1E1615</code><span>Light primary text (current)</span></div></div>
+            <div class="sw"><div class="chip" style="background:#5A4E4F;color:#FFFFFF">7.4:1</div><div class="meta"><b>Slate</b><code>#5A4E4F</code><span>Light secondary text</span></div></div>
+            <div class="sw"><div class="chip" style="background:#B72728;color:#FFFFFF">5.9:1</div><div class="meta"><b>Red 700</b><code>#B72728</code><span>Light links and text accents</span></div></div>
+            <div class="sw"><div class="chip" style="background:#D03232;color:#FFFFFF">5.0:1</div><div class="meta"><b>Edtly red</b><code>#D03232</code><span>Light buttons and today</span></div></div>
+          </div>
+        </div>
+
+        <div class="type">
+          <p class="board-label">Typography · identical to USTHB Library</p>
+          <div class="spec" style="font-family:'Host Grotesk',var(--f-ui)"><div class="who"><span>Headings · Host Grotesk 500 · −4%</span><span>Day and week titles, wordmark</span></div><p style="font-size:clamp(32px,4.6vw,50px);font-weight:500;letter-spacing:-.045em;line-height:1">Monday, November 30</p></div>
+          <div class="spec" style="font-family:'DM Sans',var(--f-ui)"><div class="who"><span>Text and UI · DM Sans 400/500/600</span><span>Labels, buttons, sheets</span></div><p style="font-size:16px">Prochain cours : mercredi à 08:00, ARCH1. Libre pendant 1 h 30.</p></div>
+          <div class="spec" style="font-family:'DM Mono',var(--f-mono)"><div class="who"><span>Times, rooms, modules · DM Mono 500</span><span>Tabular, lines up in grids</span></div><p style="font-size:18px;font-weight:500">08:00 – 09:30 · ALGO2 · TD · BM3-7 · G1</p></div>
+          <p class="scale"><span>48/48 day title</span><span>28/32 week title</span><span>20/26 section</span><span>15/22 body</span><span>12/16 meta</span><span>times and modules in DM Mono</span></p>
+          <p class="note">Replaces BPMF Huninn and Varela Round. The rounded feel stays in the shapes (the E, pills and 16 to 20 px cards), while the type becomes sharper and lines up times and rooms in tabular figures.</p>
+        </div>
+
+        <div class="sub">
+          <p class="board-label">UI visual language</p>
+          <ul class="rules">
+            <li><b>Light</b><span>One ember glow of Edtly red above the content per screen.</span></li>
+            <li><b>Glass</b><span>Tab bar, sheets, the now card and the desktop sidebar. 1 px inner border and top highlight.</span></li>
+            <li><b>Sessions</b><span>Solid tints: lecture blue, TD rose, TP violet, with type and room in the card. Modules in DM Mono.</span></li>
+            <li><b>Today</b><span>Solid red pill in the day strip and the week header. The only solid red besides primary buttons.</span></li>
+            <li><b>Shape</b><span>Kept from today: 12 px cells, 18 px chips, 20 px session cards, 28 px sheets.</span></li>
+            <li><b>Motion</b><span>Kept: drag lift, sheet slide, view transitions. Static under reduced motion.</span></li>
+            <li><b>Credit</b><span>"Made by 3imad" stays next to the disclaimer, as today.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 SCREENS -->
+    <section class="sec" id="screens">
+      <div class="sec-head">
+        <p class="eyebrow">5 · Screens</p>
+        <h2>The week fits the screen; the next class fits the thumb</h2>
+        <p>Real data: L2 ISIL, section A, group G1, week of November 28. Desktop drawn at 1440 × 900.</p>
+      </div>
+
+      <div class="halo" style="display:grid;gap:28px">
+        <figure style="margin:0">
+          <div class="frame"><div class="frame-top"><i></i><i></i><i></i><span>edtly.microclub.info/en/lmd/l2/isil/a</span></div>
+            <div class="desk" aria-label="Desktop week view mockup">
+              <aside class="side">
+                <span class="lk"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#eShape" fill="currentColor"/><use href="#ePill" fill="#D03232"/></svg><span class="w">dtly</span></span>
+                <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M3 15h18"/></svg><span data-fr="Jour">Day</span></div>
+                <div class="nav on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 4v16"/></svg><span data-fr="Semaine">Week</span></div>
+                <div class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span data-fr="Réglages">Settings</span></div>
+                <div class="div"></div>
+                <span class="lab" data-fr="Mon parcours">My programme</span>
+                <div class="prog"><div><b>L2 ISIL · A</b><small>TD G1 · TP G1</small></div><span data-fr="Changer">Change</span></div>
+                <span class="lab" data-fr="Affichage">View</span>
+                <div class="sw2"><span class="on" data-fr="Le mien">Mine</span><span data-fr="Complet">Full</span></div>
+                <span class="lab" data-fr="Groupe">Group</span>
+                <div class="grps"><span class="on">G1</span><span>G2</span><span>G3</span><span>G4</span></div>
+                <div class="calbtn"><svg class="ic16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-fr="Ajouter à mon agenda">Add to my calendar</span></div>
+                <div class="src"><span data-fr="Mis à jour le 12 nov.">Updated Nov 12</span><br><b data-fr="PDF officiel ↗">Official PDF ↗</b></div>
+              </aside>
+              <div class="main">
+                <div class="top"><h5 data-fr="Semaine du 28 nov. au 3 déc.">Week of Nov 28 – Dec 3</h5><div class="tools"><span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-fr="Filtres">Filters</span></span><span class="tb ic">‹</span><span class="tb" data-fr="Aujourd'hui">Today</span><span class="tb ic">›</span></div></div>
+                <div class="nowbar"><span class="k" data-fr="Fini pour aujourd'hui">Done for today</span><b data-fr="Prochain cours : mercredi à 08:00, ARCH1 · salle 446">Next class: Wednesday at 08:00, ARCH1 · room 446</b><svg class="obj" viewBox="0 0 120 120" aria-hidden="true"><use class="o" href="#eObj"/></svg></div>
+                <div class="week">
+                  <span></span>
+                  <span class="wh n" data-fr="Sam">Sat</span><span class="wh n" data-fr="Dim">Sun</span>
+                  <span class="wh today" data-fr="Lundi 30">Monday 30</span>
+                  <span class="wh n" data-fr="Mar">Tue</span>
+                  <span class="wh" data-fr="Mercredi 2">Wednesday 2</span><span class="wh" data-fr="Jeudi 3">Thursday 3</span>
+
+                  <span class="tm" style="grid-row:2;grid-column:1"><b>08:00</b>09:30</span>
+                  <span class="tm" style="grid-row:3;grid-column:1"><b>09:40</b>11:10</span>
+                  <span class="tm" style="grid-row:4;grid-column:1"><b>11:20</b>12:50</span>
+                  <span class="tm" style="grid-row:5;grid-column:1"><b>13:00</b>14:30</span>
+                  <span class="tm" style="grid-row:6;grid-column:1"><b>14:40</b>16:10</span>
+                  <span class="tm" style="grid-row:7;grid-column:1"><b>16:20</b>17:50</span>
+
+                  <span class="offd" style="grid-column:2"><span data-fr="Libre">Free</span></span>
+                  <span class="offd" style="grid-column:3"><span data-fr="Libre">Free</span></span>
+                  <span class="offd" style="grid-column:5"><span data-fr="Libre">Free</span></span>
+
+                  <span class="s td today" style="grid-row:2;grid-column:4"><b>ALGO2</b><small>TD · BM3-7</small></span>
+                  <span class="s td today" style="grid-row:3;grid-column:4"><b>PROB/STA</b><small>TD · Espace Internet-2</small></span>
+                  <span class="s lec today" style="grid-row:4;grid-column:4"><b>ALGO2</b><small data-fr="Cours · salle 149T">Lecture · Room 149T</small></span>
+                  <span class="s lec today" style="grid-row:5;grid-column:4"><b>CAL. NUM</b><small data-fr="Cours · salle 155T">Lecture · Room 155T</small></span>
+                  <span class="s td today" style="grid-row:6;grid-column:4"><b>CAL. NUM</b><small data-fr="TD · salle 140">TD · Room 140</small></span>
+                  <span class="s free" style="grid-row:7;grid-column:4"><small data-fr="Libre pour G1">Free for G1</small></span>
+
+                  <span class="s td" style="grid-row:2;grid-column:6"><b>ARCH1</b><small data-fr="TD · salle 446">TD · Room 446</small></span>
+                  <span class="s td" style="grid-row:3;grid-column:6"><b>LOGIQUE</b><small data-fr="TD · salle 444">TD · Room 444</small></span>
+                  <span class="s lec" style="grid-row:4;grid-column:6"><b>ALGO2</b><small data-fr="Cours · salle 222T">Lecture · Room 222T</small></span>
+                  <span class="s lec" style="grid-row:5;grid-column:6"><b>ARCHI1</b><small data-fr="Cours · salle D7">Lecture · Room D7</small></span>
+                  <span class="s lec" style="grid-row:6;grid-column:6"><b>LOGIQUE</b><small data-fr="Cours · salle D7">Lecture · Room D7</small></span>
+                  <span class="s lec" style="grid-row:7;grid-column:6"><b>POO</b><small data-fr="Cours · salle X">Lecture · Room X</small></span>
+
+                  <span class="s td" style="grid-row:2;grid-column:7"><b>SEM300</b><small data-fr="TD · salle 336D">TD · Room 336D</small></span>
+                  <span class="s free" style="grid-row:3/5;grid-column:7"><small data-fr="Libre · 3 h 20">Free · 3 h 20</small></span>
+                  <span class="s lec" style="grid-row:5;grid-column:7"><b>PROB/STA</b><small data-fr="Cours · salle I">Lecture · Room I</small></span>
+                  <span class="s lec" style="grid-row:6;grid-column:7"><b>SI1</b><small data-fr="Cours · salle I">Lecture · Room I</small></span>
+                  <span class="s free" style="grid-row:7;grid-column:7"><small data-fr="Libre">Free</small></span>
+                </div>
+                <div class="legend"><span><i style="background:var(--d-lec)"></i><span data-fr="Cours">Lecture</span></span><span><i style="background:var(--d-td)"></i>TD</span><span><i style="background:var(--d-tp)"></i>TP</span></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="cap">Desktop week, "My timetable". Empty days collapse to narrow "Free" columns, so the whole week fits a 1440 × 900 screen. The toolbar moves into the sidebar.</figcaption>
+        </figure>
+
+        <figure style="margin:0">
+          <div class="frame"><div class="frame-top"><i></i><i></i><i></i><span>edtly.microclub.info/en</span></div>
+            <div class="desk" aria-label="Desktop onboarding mockup">
+              <div class="onb">
+                <div>
+                  <span class="lk"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#eShape" fill="currentColor"/><use href="#ePill" fill="#D03232"/></svg><span class="w">dtly</span></span>
+                  <h6 data-fr="Tu étudies quoi ?">What do you study?</h6>
+                  <p data-fr="Edtly s'en souvient. Tu peux le changer à tout moment.">Edtly remembers it. You can change it at any time.</p>
+                  <div class="pick">
+                    <div class="row"><span class="l" data-fr="Système">System</span><div class="opts"><i class="on">LMD</i><i data-fr="Ingénieur">Engineering</i></div></div>
+                    <div class="row"><span class="l" data-fr="Année">Year</span><div class="opts"><i>L1</i><i class="on">L2</i><i>L3</i><i>M1</i><i>M2</i></div></div>
+                    <div class="row"><span class="l" data-fr="Spécialité">Speciality</span><div class="opts"><i>ACAD</i><i class="on">ISIL</i><i>SIGL</i></div></div>
+                    <div class="row"><span class="l" data-fr="Section · groupe TD">Section · TD group</span><div class="opts"><i class="on">A</i><i>B</i><i style="opacity:0;width:1cqi;padding:0"></i><i class="on">G1</i><i>G2</i><i>G3</i><i>G4</i></div></div>
+                    <span class="go" data-fr="Voir mon emploi du temps">See my timetable</span>
+                    <span class="fn" data-fr="Sans compte · Source : finfo.usthb.dz">No account · Source: finfo.usthb.dz</span>
+                  </div>
+                </div>
+                <svg class="obj" viewBox="0 0 120 120" aria-hidden="true"><use class="o" href="#eObj"/></svg>
+              </div>
+            </div>
+          </div>
+          <figcaption class="cap">Desktop first visit. Same questions in the same order as today; the glass E fills the empty half of the screen.</figcaption>
+        </figure>
+
+        <div class="phones">
+          <figure>
+            <div class="phone"><div class="screen" aria-label="Phone day view mockup">
+              <div class="sb"><span>11:05</span><span>4G</span></div>
+              <div class="ptop"><span class="lk"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#eShape" fill="currentColor"/><use href="#ePill" fill="#D03232"/></svg><span class="w">dtly</span></span><span class="b"><svg class="ic16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18"/></svg></span><span class="b"><svg class="ic16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg></span><span class="b">L2 ISIL · A</span></div>
+              <div class="pbody">
+                <div class="pday"><small data-fr="Aujourd'hui">Today</small><b data-fr="Lundi 30 novembre">Monday, November 30</b></div>
+                <div class="pctl"><span class="on" data-fr="Mon emploi du temps ▾">My timetable ▾</span><span>G1 ▾</span></div>
+                <div class="strip"><span class="off" data-fr="Sam<b>28</b>">Sat<b>28</b></span><span class="off" data-fr="Dim<b>29</b>">Sun<b>29</b></span><span class="on" data-fr="Lun<b>30</b>">Mon<b>30</b></span><span class="off" data-fr="Mar<b>1</b>">Tue<b>1</b></span><span data-fr="Mer<b>2</b>">Wed<b>2</b></span><span data-fr="Jeu<b>3</b>">Thu<b>3</b></span></div>
+                <div class="pnow"><span><small data-fr="Maintenant · encore 1 h 45">Now · 1 h 45 left</small><span data-fr="ALGO2 cours, salle 149T">ALGO2 lecture, Room 149T</span></span></div>
+                <div class="slot"><span class="t"><b>08:00</b>09:30</span><span class="card td"><b>ALGO2</b><small>TD · BM3-7</small></span></div>
+                <div class="slot"><span class="t"><b>09:40</b>11:10</span><span class="card td"><b>PROB/STA</b><small>TD · Espace Internet-2</small></span></div>
+                <div class="slot"><span class="t"><b>11:20</b>12:50</span><span class="card lec"><b>ALGO2</b><small data-fr="Cours · salle 149T">Lecture · Room 149T</small></span></div>
+                <div class="slot"><span class="t"><b>13:00</b>14:30</span><span class="card lec"><b>CAL. NUM</b><small data-fr="Cours · salle 155T">Lecture · Room 155T</small></span></div>
+                <div class="slot"><span class="t"><b>14:40</b>16:10</span><span class="card td"><b>CAL. NUM</b><small data-fr="TD · salle 140">TD · Room 140</small></span></div>
+              </div>
+              <div class="ptabs"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M3 15h18"/></svg><span data-fr="Jour">Day</span></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 4v16"/></svg><span data-fr="Semaine">Week</span></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span data-fr="Réglages">Settings</span></span></div>
+            </div></div>
+            <figcaption class="cap">Phone day view. View and group merge into one row; the first class rises.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><div class="screen" aria-label="Phone session sheet mockup">
+              <div class="sb"><span>11:05</span><span>4G</span></div>
+              <div class="ptop"><span class="lk"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#eShape" fill="currentColor"/><use href="#ePill" fill="#D03232"/></svg><span class="w">dtly</span></span><span class="b">L2 ISIL · A</span></div>
+              <div class="pbody">
+                <div class="pday"><small data-fr="Aujourd'hui">Today</small><b data-fr="Lundi 30 novembre">Monday, November 30</b></div>
+                <div class="slot"><span class="t"><b>08:00</b>09:30</span><span class="card td"><b>ALGO2</b><small>TD · BM3-7</small></span></div>
+                <div class="slot"><span class="t"><b>09:40</b>11:10</span><span class="card td"><b>PROB/STA</b><small>TD · Espace Internet-2</small></span></div>
+                <div class="slot"><span class="t"><b>11:20</b>12:50</span><span class="card lec"><b>ALGO2</b><small data-fr="Cours · salle 149T">Lecture · Room 149T</small></span></div>
+              </div>
+              <div class="dim"></div>
+              <div class="sheet">
+                <span class="grab"></span>
+                <div class="hd"><b>CAL. NUM</b><span>TD</span></div>
+                <span class="when" data-fr="Lundi · 14:40 – 16:10">Monday · 14:40 – 16:10</span>
+                <dl><dt data-fr="Salle">Room</dt><dd>140</dd><dt data-fr="Enseignant">Teacher</dt><dd>ZERAIBI</dd><dt data-fr="Groupe">Group</dt><dd>G1</dd></dl>
+                <div class="acts"><span class="p" data-fr="Ajouter à Google Agenda">Add to Google Calendar</span><span data-fr="Déplacer">Move</span><span data-fr="Annuler cette semaine">Cancel this week</span></div>
+              </div>
+              <div class="ptabs" style="visibility:hidden"><span>.</span></div>
+            </div></div>
+            <figcaption class="cap">Phone session sheet: details, calendar, move or cancel. Same actions as today, in a glass sheet.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 PROMO -->
+    <section class="sec" id="promo">
+      <div class="sec-head">
+        <p class="eyebrow">6 · Posters and banners</p>
+        <h2>One object, one line, one address</h2>
+        <p>The glass E carries every campaign, mirroring the glass U of USTHB Library.</p>
+      </div>
+      <div class="promo halo">
+        <figure>
+          <div class="poster">
+            <span class="lk"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#eShape" fill="currentColor"/><use href="#ePill" fill="#D03232"/></svg><span class="w">dtly</span></span>
+            <svg class="obj" viewBox="0 0 120 120" aria-hidden="true"><use class="o" href="#eObj"/></svg>
+            <h4 data-fr="Ton prochain cours.<br>En un coup d'œil.">Your next class.<br>At a glance.</h4>
+            <p data-fr="Emploi du temps USTHB Informatique · LMD et Ingénieur · sans compte">USTHB Informatique timetable · LMD and Engineering · no account</p>
+            <div class="ft"><span>edtly.microclub.info</span><span data-fr="Projet étudiant">Student project</span></div>
+          </div>
+          <figcaption>A3 campus poster, start of semester.</figcaption>
+        </figure>
+        <div class="bstack">
+          <figure style="margin:0;display:grid;gap:8px">
+            <div class="banner">
+              <div><span class="lk"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#eShape" fill="currentColor"/><use href="#ePill" fill="#D03232"/></svg><span class="w">dtly</span></span><h4 data-fr="Le nouvel emploi du temps est sorti.<br>Il est déjà là.">New timetable out?<br>It's already here.</h4><p>edtly.microclub.info</p></div>
+              <svg class="obj" viewBox="0 0 120 120" aria-hidden="true"><use class="o" href="#eObj"/></svg>
+            </div>
+            <figcaption>Share card (1200 × 630) for the day FINFO publishes a new PDF.</figcaption>
+          </figure>
+          <figure style="margin:0;display:grid;gap:8px">
+            <div class="banner">
+              <div><span class="lk"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#eShape" fill="currentColor"/><use href="#ePill" fill="#D03232"/></svg><span class="w">dtly</span></span><h4 data-fr="Ton emploi du temps<br>dans Google Agenda.">Your timetable<br>in Google Calendar.</h4><p data-fr="Un lien, mis à jour tout seul · sans compte">One link, updates itself · no account</p></div>
+              <svg class="obj" viewBox="0 0 120 120" aria-hidden="true"><use class="o" href="#eObj"/></svg>
+            </div>
+            <figcaption>Feature card: the calendar subscription.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="sub">
+        <p class="board-label">References and inspiration</p>
+        <ul class="refs"><li>The USTHB Library Halo proposal: same layout, glass and type</li><li>Your Mass reference: sidebar, glass hero, sculptural brand object</li><li>Your glass app reference: floating tab bar, warm depth</li><li>iOS Live Activities: next event first</li></ul>
+      </div>
+    </section>
+
+    <!-- 7 WHY -->
+    <section class="sec" id="why">
+      <div class="sec-head">
+        <p class="eyebrow">7 · Why Halo for Edtly</p>
+        <h2>Strengths, trade-offs and how it grows</h2>
+      </div>
+      <div class="rec">
+        <p class="verdict">Halo makes Edtly look as polished as it already works, and makes it the clear sibling of USTHB Library.</p>
+        <div class="grid3">
+          <div><h4>Why it fits</h4><ul>
+            <li>Every flow stays; students relearn nothing.</li>
+            <li>Three session tints and mono times make a dense week readable at a glance.</li>
+            <li>The desktop week fits one screen for the first time.</li>
+          </ul></div>
+          <div><h4>Family advantage</h4><ul>
+            <li>Same type, layout and glass as USTHB Library: one design system to maintain for two apps.</li>
+            <li>Same glyph on both icons, red E and blue U, recognizable side by side on a home screen.</li>
+            <li>Lectures use the Library's blue family, a small visual link between the apps.</li>
+          </ul></div>
+          <div><h4>Long-term scalability</h4><ul>
+            <li>Token names map onto the current <span class="mono">styles/globals.css</span>; mostly values change.</li>
+            <li>A third USTHB app takes the same system with its own hue and glyph orientation.</li>
+            <li>Blur stays on a few fixed layers, so performance holds on older phones.</li>
+          </ul></div>
+        </div>
+        <div class="grid3">
+          <div><h4>Weaknesses and trade-offs</h4><ul>
+            <li>Students lose the soft rounded font they know. The rounded shapes keep some of that warmth.</li>
+            <li>Red-on-dark glow needs restraint: one glow per screen, or it reads as an alert.</li>
+          </ul></div>
+          <div><h4>Light mode</h4><ul>
+            <li>Close to today's light theme: white surfaces, ink text, red buttons, with the new TP tint.</li>
+            <li>The glow becomes a faint rose wash.</li>
+          </ul></div>
+          <div><h4>Migration</h4><ul>
+            <li>Swap fonts in <span class="mono">lib/fonts.ts</span>, update values in <span class="mono">styles/globals.css</span>, add the TP tint.</li>
+            <li>The mark files stay; only the wordmark in <span class="mono">public/brand/</span> is re-set.</li>
+          </ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 NEXT -->
+    <section class="sec" id="next">
+      <div class="sec-head">
+        <p class="eyebrow">8 · Next steps, after your approval</p>
+        <h2>What happens once you approve</h2>
+        <p>Nothing in the Edtly repository has been changed. Each step waits for your go-ahead.</p>
+      </div>
+      <ol class="steps">
+        <li><div><b>Apply the polish fixes.</b> <span>Merged view and group row, English day names, dark and English defaults, other-group chips.</span></div></li>
+        <li><div><b>Apply the Halo tokens and fonts.</b> <span>Red-tinted palette, three session tints, Host Grotesk, DM Sans and DM Mono.</span></div></li>
+        <li><div><b>Rework the desktop shell.</b> <span>Sidebar, collapsed empty days, a week that fits the viewport.</span></div></li>
+        <li><div><b>Re-set the wordmark and refresh brand assets.</b> <span>Wordmark files, OG image and splash screens; the E and app icon stay.</span></div></li>
+        <li><div><b>Shared design system.</b> <span>One Halo spec for Edtly and USTHB Library, each with its own hue.</span></div></li>
+      </ol>
+      <p class="note">Data comes from the Edtly repository (data/*.json, semester 1, 2026/2027) and the live site, observed on 30 November 2026. Contrast ratios use the WCAG 2.2 relative-luminance formula.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('root');
+  var fr=[].slice.call(document.querySelectorAll('[data-fr]'));
+  fr.forEach(function(el){el.dataset.en=el.innerHTML;});
+  function press(attr,val){document.querySelectorAll('button['+attr+']').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute(attr)===val));});}
+  function store(k,v){try{localStorage.setItem('edp:'+k,v);}catch(e){}}
+  function read(k){try{return localStorage.getItem('edp:'+k);}catch(e){return null;}}
+  function setMode(m){root.dataset.mode=m;press('data-mode',m);store('mode',m);}
+  function setLang(l){root.dataset.lang=l;press('data-lang',l);fr.forEach(function(el){el.innerHTML=l==='fr'?el.dataset.fr:el.dataset.en;});store('lang',l);}
+  document.querySelectorAll('button[data-mode]').forEach(function(b){b.addEventListener('click',function(){setMode(b.getAttribute('data-mode'));});});
+  document.querySelectorAll('button[data-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'));});});
+  if(read('mode')==='light')setMode('light');
+  if(read('lang')==='fr')setLang('fr');
+})();
+</script>
