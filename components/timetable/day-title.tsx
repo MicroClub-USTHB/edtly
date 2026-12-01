@@ -8,6 +8,14 @@ import { useSelectedDay } from "@/lib/stores/view-store";
 import { DAYS } from "@/lib/timetable/types";
 import { TodayButton } from "./today-button";
 
+/**
+ * Writes this week's dates into the day headings during HTML parsing, so the first paint already shows
+ * "Tuesday, December 1" (same output as formatDayTitle) instead of growing after hydration, which
+ * would make the heading a late LCP. Pattern: docs 01-app/02-guides/preventing-flash-before-hydration.
+ */
+const datesScript = (locale: string) =>
+  `(function(){try{var d=new Date(),i=(d.getDay()+1)%7,s=new Date(d.getFullYear(),d.getMonth(),d.getDate()+(i===6?1:-i)),f=new Intl.DateTimeFormat(${JSON.stringify(locale)},{weekday:"long",day:"numeric",month:"long"});document.currentScript.parentNode.querySelectorAll("[data-day-title] h2").forEach(function(h){var t=f.format(new Date(s.getFullYear(),s.getMonth(),s.getDate()+Number(h.parentNode.getAttribute("data-day-title"))));h.textContent=t.charAt(0).toUpperCase()+t.slice(1)})}catch(e){}})()`;
+
 type DayTitleProps = {
   week: Week;
   weekOffset: number;
@@ -44,11 +52,19 @@ export function DayTitle({
           <span className="flex min-h-7 items-center pr-32 text-overline text-foreground-muted uppercase">
             {relative(index)}
           </span>
-          <h2 className="text-screen">
+          <h2 className="text-screen" suppressHydrationWarning>
             {week.dates ? formatDayTitle(week.dates[index], locale) : days(day)}
           </h2>
         </div>
       ))}
+
+      {weekOffset === 0 && (
+        <script
+          type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: datesScript(locale) }}
+        />
+      )}
 
       {away && (
         <TodayButton
