@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 export type ScopeContext = {
   current: boolean;
-  range: { start: string; end: string };
+  range: { start: string; end: string; range: string };
   from: string;
   until: string;
 };

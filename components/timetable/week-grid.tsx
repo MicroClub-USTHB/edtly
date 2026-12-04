@@ -68,7 +68,7 @@ export function WeekGrid({
             >
               <span
                 className={cn(
-                  "font-mono text-tab tracking-[0.08em] uppercase",
+                  "text-tab font-medium",
                   !today && "text-foreground-muted",
                 )}
               >

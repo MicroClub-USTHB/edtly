@@ -104,9 +104,9 @@ export function DesktopWeek({
             <div
               key={`free-${DAYS[index]}`}
               style={{ gridRow: `2 / span ${rows.length}`, gridColumn: column + 2 }}
-              className="grid place-items-center rounded-cell bg-[repeating-linear-gradient(135deg,transparent_0_0.5rem,var(--glass)_0.5rem_1rem)] ring-1 ring-hairline ring-inset"
+              className="grid place-items-center rounded-cell ring-1 ring-hairline ring-inset"
             >
-              <span className="rotate-180 font-mono text-overline text-foreground-muted uppercase [writing-mode:vertical-rl]">
+              <span className="rotate-180 text-overline text-foreground-muted [writing-mode:vertical-rl]">
                 {t("freeShort")}
               </span>
             </div>

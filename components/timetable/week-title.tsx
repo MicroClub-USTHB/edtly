@@ -35,7 +35,7 @@ export function WeekTitle({
   return (
     <div data-view-panel="week" className="items-end gap-3 px-gutter pt-5">
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="min-h-4 text-overline text-foreground-muted uppercase">
+        <span className="min-h-4 text-overline text-foreground-muted">
           {week.dates &&
             t(
               "weekRange",

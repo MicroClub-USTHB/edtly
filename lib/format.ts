@@ -10,12 +10,14 @@ export const formatDayTitle = (date: Date, locale: string) =>
     ),
   );
 
+/** `start`/`end` for "du 5 au 10 décembre" phrasing; `range` is the locale's own range ("December 5 – 10"). */
 export function formatWeekRange(start: Date, end: Date, locale: string) {
   const long = formatter(locale, { day: "numeric", month: "long" });
   const sameMonth = start.getMonth() === end.getMonth();
   return {
     start: sameMonth ? String(start.getDate()) : long.format(start),
     end: long.format(end),
+    range: long.formatRange(start, end),
   };
 }
 

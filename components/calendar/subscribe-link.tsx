@@ -27,7 +27,7 @@ export function SubscribeLink({ url }: { url: string }) {
     <div className="flex flex-col gap-1.5">
       <label
         htmlFor="calendar-link"
-        className="text-overline text-foreground-muted uppercase"
+        className="text-overline text-foreground-muted"
       >
         {t("link")}
       </label>

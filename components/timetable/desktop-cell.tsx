@@ -127,7 +127,7 @@ export function DesktopCell({
               sessionKey(cell.others[0]),
             )
           }
-          className="relative flex min-h-6 items-center self-start rounded-full after:absolute after:-inset-x-1 after:-inset-y-2.5 border border-border px-2.5 font-mono text-meta text-foreground-muted transition-colors duration-120 ease-out hover:text-foreground motion-reduce:transition-none"
+          className="relative flex min-h-6 items-center self-start rounded-sm after:absolute after:-inset-x-1 after:-inset-y-2.5 px-1 font-mono text-meta text-foreground-muted transition-colors duration-120 ease-out hover:text-foreground motion-reduce:transition-none"
         >
           {t("moreGroups", { count: otherGroupCount(cell.others) })}
         </button>

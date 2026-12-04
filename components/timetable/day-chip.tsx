@@ -51,7 +51,7 @@ export function DayChip({
 
       <span
         className={cn(
-          "relative text-overline uppercase",
+          "relative text-overline",
           !today && !selected && "text-foreground-muted",
         )}
       >

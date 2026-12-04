@@ -64,7 +64,7 @@ export function ScopeSheet({
       anchor={request?.anchor}
       heading={
         <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="text-overline text-foreground-muted uppercase">
+          <span className="text-overline text-foreground-muted">
             {request && labels.type(request.session)}
           </span>
           <h2 className="text-heading wrap-anywhere">{title}</h2>
