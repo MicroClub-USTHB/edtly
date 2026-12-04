@@ -314,7 +314,7 @@ export function TimetableView({
     current: weekOffset === 0,
     range: shiftedWeek.dates
       ? formatWeekRange(shiftedWeek.dates[0], shiftedWeek.dates[5], locale)
-      : { start: "", end: "" },
+      : { start: "", end: "", range: "" },
     from: shiftedWeek.dates ? formatShortDate(shiftedWeek.dates[0], locale) : "",
     until: until
       ? changesT("until", { date: formatLongDate(parseIsoDate(until), locale) })

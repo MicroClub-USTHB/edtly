@@ -16,7 +16,7 @@ export function SettingsSection({
 }: SettingsSectionProps) {
   return (
     <section className={cn("flex flex-col", dense ? "gap-1" : "gap-2")}>
-      <Heading className="text-overline text-foreground-muted uppercase">
+      <Heading className="text-overline text-foreground-muted">
         {label}
       </Heading>
       {children}

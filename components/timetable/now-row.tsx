@@ -23,7 +23,7 @@ export function NowRow({
   const content = (
     <>
       <span className="flex items-center justify-between gap-3">
-        <span className="flex min-w-0 items-center gap-1.5 text-overline text-link uppercase">
+        <span className="flex min-w-0 items-center gap-1.5 text-overline text-link">
           {live && (
             <span
               aria-hidden="true"

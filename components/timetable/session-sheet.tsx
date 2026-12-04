@@ -113,7 +113,7 @@ export function SessionSheet({
       closeLabel={t("close")}
       anchor={detail?.anchor}
       heading={
-        <span className="text-overline text-foreground-muted uppercase">
+        <span className="text-overline text-foreground-muted">
           {detail &&
             `${days(detail.day)} · ${detail.slot.start} – ${detail.slot.end}`}
         </span>
@@ -147,7 +147,7 @@ export function SessionSheet({
           <dl className="grid grid-cols-[repeat(auto-fit,minmax(88px,1fr))] gap-3">
             {facts.map((fact) => (
               <div key={fact.label} className="flex min-w-0 flex-col gap-0.5">
-                <dt className="text-overline uppercase">{fact.label}</dt>
+                <dt className="text-overline">{fact.label}</dt>
                 <dd className="text-label wrap-anywhere">{fact.value}</dd>
               </div>
             ))}
@@ -218,7 +218,7 @@ export function SessionSheet({
 
       {rest.length > 0 && (
         <div className="flex flex-col gap-1">
-          <h3 className="text-overline text-foreground-muted uppercase">
+          <h3 className="text-overline text-foreground-muted">
             {t("sameSlot")}
           </h3>
 

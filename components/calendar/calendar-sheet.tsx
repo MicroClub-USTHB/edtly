@@ -71,7 +71,7 @@ export function CalendarSheet({
       heading={<h2 className="text-heading">{title}</h2>}
     >
       <div className="flex flex-col gap-1 rounded-session bg-tint px-4.5 py-4 text-tint-foreground">
-        <span className="text-overline uppercase">{personal("mine")}</span>
+        <span className="text-overline">{personal("mine")}</span>
         <p className="text-label wrap-anywhere">{label}</p>
         <p className="text-note">
           {[

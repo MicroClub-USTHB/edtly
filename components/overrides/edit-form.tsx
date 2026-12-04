@@ -78,7 +78,7 @@ export function EditForm({ session, context, conflictFor, onSave }: EditFormProp
       onSubmit={(event) => event.preventDefault()}
     >
       <fieldset className="flex flex-col gap-2">
-        <legend className="pb-2 text-overline text-foreground-muted uppercase">
+        <legend className="pb-2 text-overline text-foreground-muted">
           {t("day")}
         </legend>
         <div className="grid grid-cols-6 gap-1.5">
@@ -98,7 +98,7 @@ export function EditForm({ session, context, conflictFor, onSave }: EditFormProp
       </fieldset>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="pb-2 text-overline text-foreground-muted uppercase">
+        <legend className="pb-2 text-overline text-foreground-muted">
           {t("start")}
         </legend>
         <div className="grid grid-cols-3 gap-1.5">
@@ -127,7 +127,7 @@ export function EditForm({ session, context, conflictFor, onSave }: EditFormProp
       </fieldset>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="pb-2 text-overline text-foreground-muted uppercase">
+        <legend className="pb-2 text-overline text-foreground-muted">
           {t("duration")}
         </legend>
         <div className="flex flex-wrap gap-1.5">
@@ -148,7 +148,7 @@ export function EditForm({ session, context, conflictFor, onSave }: EditFormProp
       <div className="flex flex-col gap-2">
         <label
           htmlFor={`${id}-room`}
-          className="text-overline text-foreground-muted uppercase"
+          className="text-overline text-foreground-muted"
         >
           {t("room")}
         </label>
@@ -167,7 +167,7 @@ export function EditForm({ session, context, conflictFor, onSave }: EditFormProp
         aria-live="polite"
         className="flex flex-col gap-1.5 rounded-session bg-muted px-4.5 py-3.5"
       >
-        <span className="text-overline text-foreground-muted uppercase">
+        <span className="text-overline text-foreground-muted">
           {t("preview")}
         </span>
         <span className="text-label">

@@ -49,7 +49,7 @@ export function DayTitle({
     <div data-view-panel="day" className="relative flex-col px-gutter pt-4">
       {DAYS.map((day, index) => (
         <div key={day} data-day-title={index} className="flex-col">
-          <span className="flex min-h-7 items-center pr-32 text-overline text-foreground-muted uppercase">
+          <span className="flex min-h-7 items-center pr-32 text-overline text-foreground-muted">
             {relative(index)}
           </span>
           <h2 className="text-screen" suppressHydrationWarning>

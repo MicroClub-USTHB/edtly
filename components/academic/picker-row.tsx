@@ -40,7 +40,7 @@ export function PickerRow({
       transition={transition}
     >
       <div className={cn("flex flex-col gap-2 pb-1", !first && "pt-5")}>
-        <span className="text-overline text-foreground-muted uppercase">
+        <span className="text-overline text-foreground-muted">
           {label}
         </span>
 
