@@ -356,6 +356,19 @@ describe("calendar feed", () => {
   });
 });
 
+describe("feed token room", () => {
+  test("drops control characters from a moved class's room", () => {
+    const key = "mon|08:00|td|ALGO2|BM3-7|G1";
+    const room = "X\rEND:VEVENT\u0000 210";
+    const overrides = feedOverrides(
+      [{ key, scope: "series", week: "2026-11-14", state: stateOf({ day: "tue", start: "13:00", end: "14:30", room }) }],
+      new Set([key]),
+    );
+    const decoded = decodeFeed(encodeFeed(spec({ overrides })));
+    expect(decoded?.overrides?.[0]?.state?.room).toBe("XEND:VEVENT 210");
+  });
+});
+
 describe("calendar feed overrides", () => {
   const key = "mon|08:00|td|ALGO2|BM3-7|G1";
   const moved = stateOf({ day: "tue", start: "13:00", end: "14:30", room: "210" });

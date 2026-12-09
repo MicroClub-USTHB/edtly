@@ -37,7 +37,18 @@ const week = z.string().regex(/^\d{8}$/);
 const clock = z.string().regex(/^([01]\d|2[0-3])[0-5]\d$/);
 const overrideWire = z.union([
   z.tuple([ref, scope, week]),
-  z.tuple([ref, scope, week, z.enum(DAYS), clock, clock, z.string().max(60)]),
+  z.tuple([
+    ref,
+    scope,
+    week,
+    z.enum(DAYS),
+    clock,
+    clock,
+    z
+      .string()
+      .max(60)
+      .transform((room) => room.replace(/\p{Cc}/gu, "")),
+  ]),
 ]);
 
 const wireSchema = z.object({
