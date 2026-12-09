@@ -228,6 +228,38 @@ describe("ics", () => {
     expect(text).not.toContain("LOCATION:");
   });
 
+  test("keeps line breaks and control characters out of text values", () => {
+    const event: CalendarEvent = {
+      uid: "1@edtly",
+      day: "mon",
+      start: "08:00",
+      end: "09:30",
+      summary: "ALGO\u0007 TD",
+      location: "X\rEND:VEVENT\rBEGIN:VEVENT\rSUMMARY:Injected\u0000",
+      description: "Ligne 1\r\nLigne 2\rLigne 3\tfin",
+      category: "TD",
+      url: "https://edtly.microclub.info/fr/lmd/l2/isil/a/g1",
+    };
+    const body = buildCalendar(
+      {
+        name: "Edtly",
+        description: "Test",
+        locale: "fr",
+        anchor: "2026-11-05",
+        updatedAt: "2026-11-05",
+        until: "2027-01-31",
+      },
+      [event],
+    );
+
+    expect(body.replace(/\r\n/g, "")).not.toMatch(/[\u0000-\u0008\u000a-\u001f\u007f]/);
+    const text = unfold(body);
+    expect(text).toContain("LOCATION:X\\nEND:VEVENT\\nBEGIN:VEVENT\\nSUMMARY:Injected\r\n");
+    expect(text).toContain("SUMMARY:ALGO TD");
+    expect(text).toContain("DESCRIPTION:Ligne 1\\nLigne 2\\nLigne 3\tfin");
+    expect(text.split("\r\n").filter((line) => line === "BEGIN:VEVENT")).toHaveLength(1);
+  });
+
   test("leaves out classes that would start after the semester", () => {
     const body = buildCalendar(
       {
@@ -321,6 +353,19 @@ describe("calendar feed", () => {
     expect(events(body)).toBe(0);
     expect(updatedAt).toBeNull();
     expect(body).toContain("X-WR-CALNAME:Edtly");
+  });
+});
+
+describe("feed token room", () => {
+  test("drops control characters from a moved class's room", () => {
+    const key = "mon|08:00|td|ALGO2|BM3-7|G1";
+    const room = "X\rEND:VEVENT\u0000 210";
+    const overrides = feedOverrides(
+      [{ key, scope: "series", week: "2026-11-14", state: stateOf({ day: "tue", start: "13:00", end: "14:30", room }) }],
+      new Set([key]),
+    );
+    const decoded = decodeFeed(encodeFeed(spec({ overrides })));
+    expect(decoded?.overrides?.[0]?.state?.room).toBe("XEND:VEVENT 210");
   });
 });
 
