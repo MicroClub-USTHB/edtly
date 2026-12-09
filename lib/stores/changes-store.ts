@@ -1,7 +1,13 @@
 import { useSyncExternalStore } from "react";
+import { z } from "zod";
 import { SEEN_KEY } from "./storage-keys";
 
-type Seen = Record<string, { version: string; keys: string[] }>;
+const SeenSchema = z.record(
+  z.string(),
+  z.object({ version: z.string(), keys: z.array(z.string()) }),
+);
+
+type Seen = z.infer<typeof SeenSchema>;
 
 const EMPTY: ReadonlySet<string> = new Set();
 const FLASH_MS = 2000;
@@ -21,9 +27,18 @@ const subscribe = (listener: () => void) => {
   };
 };
 
+export function parseSeen(raw: string | null): Seen {
+  try {
+    const parsed = SeenSchema.safeParse(JSON.parse(raw ?? "{}"));
+    return parsed.success ? parsed.data : {};
+  } catch {
+    return {};
+  }
+}
+
 function readSeen(): Seen {
   try {
-    return JSON.parse(window.localStorage.getItem(SEEN_KEY) ?? "{}") as Seen;
+    return parseSeen(window.localStorage.getItem(SEEN_KEY));
   } catch {
     return {};
   }
