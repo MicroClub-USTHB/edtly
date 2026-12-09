@@ -5,8 +5,8 @@ import packageJson from "./package.json";
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const appVersion =
-  process.env.VERCEL_DEPLOYMENT_ID ??
-  process.env.VERCEL_GIT_COMMIT_SHA ??
+  process.env.VERCEL_DEPLOYMENT_ID ||
+  process.env.VERCEL_GIT_COMMIT_SHA ||
   Date.now().toString(36);
 
 const nextConfig: NextConfig = {
