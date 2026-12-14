@@ -1,3 +1,4 @@
+import { stripControlCharacters } from "@/lib/calendar/strip-control-characters";
 import { DAYS, type Day } from "@/lib/timetable/types";
 
 export const TIME_ZONE = "Africa/Algiers";
@@ -61,11 +62,13 @@ export const weeklyRule = (until: string | null) =>
   `RRULE:FREQ=WEEKLY${until ? `;UNTIL=${untilUtc(until)}` : ""}`;
 
 const escapeText = (text: string) =>
-  text
-    .replace(/\\/g, "\\\\")
-    .replace(/;/g, "\\;")
-    .replace(/,/g, "\\,")
-    .replace(/\r?\n/g, "\\n");
+  stripControlCharacters(
+    text
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      .replace(/\r\n|\r|\n/g, "\\n"),
+  );
 
 function fold(line: string) {
   const parts: string[] = [];

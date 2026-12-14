@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { routing } from "@/i18n/routing";
+import { stripControlCharacters } from "@/lib/calendar/strip-control-characters";
 import {
   hashKey,
   type Override,
@@ -37,7 +38,18 @@ const week = z.string().regex(/^\d{8}$/);
 const clock = z.string().regex(/^([01]\d|2[0-3])[0-5]\d$/);
 const overrideWire = z.union([
   z.tuple([ref, scope, week]),
-  z.tuple([ref, scope, week, z.enum(DAYS), clock, clock, z.string().max(60)]),
+  z.tuple([
+    ref,
+    scope,
+    week,
+    z.enum(DAYS),
+    clock,
+    clock,
+    z
+      .string()
+      .max(60)
+      .transform(stripControlCharacters),
+  ]),
 ]);
 
 const wireSchema = z.object({
