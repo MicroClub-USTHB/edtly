@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { routing } from "@/i18n/routing";
+import { stripControlCharacters } from "@/lib/calendar/strip-control-characters";
 import {
   hashKey,
   type Override,
@@ -47,7 +48,7 @@ const overrideWire = z.union([
     z
       .string()
       .max(60)
-      .transform((room) => room.replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, "")),
+      .transform(stripControlCharacters),
   ]),
 ]);
 
