@@ -260,6 +260,38 @@ describe("ics", () => {
     expect(text.split("\r\n").filter((line) => line === "BEGIN:VEVENT")).toHaveLength(1);
   });
 
+  test("strips C1 controls and line and paragraph separators from text values", () => {
+    const event: CalendarEvent = {
+      uid: "1@edtly",
+      day: "mon",
+      start: "08:00",
+      end: "09:30",
+      summary: "AL\u0080GO\u0085 T\u009fD",
+      location: "X\u2028BEGIN:VEVENT\u2029END:VEVENT",
+      description: "Ligne 1\u2028Ligne 2\u2029Ligne 3",
+      category: "TD",
+      url: "https://edtly.microclub.info/fr/lmd/l2/isil/a/g1",
+    };
+    const body = buildCalendar(
+      {
+        name: "Edtly",
+        description: "Test",
+        locale: "fr",
+        anchor: "2026-11-05",
+        updatedAt: "2026-11-05",
+        until: "2027-01-31",
+      },
+      [event],
+    );
+
+    expect(body).not.toMatch(/[\u0080-\u009f\u2028\u2029]/);
+    const text = unfold(body);
+    expect(text).toContain("SUMMARY:ALGO TD");
+    expect(text).toContain("LOCATION:XBEGIN:VEVENTEND:VEVENT\r\n");
+    expect(text).toContain("DESCRIPTION:Ligne 1Ligne 2Ligne 3");
+    expect(text.split("\r\n").filter((line) => line === "BEGIN:VEVENT")).toHaveLength(1);
+  });
+
   test("leaves out classes that would start after the semester", () => {
     const body = buildCalendar(
       {
@@ -366,6 +398,17 @@ describe("feed token room", () => {
     );
     const decoded = decodeFeed(encodeFeed(spec({ overrides })));
     expect(decoded?.overrides?.[0]?.state?.room).toBe("XEND:VEVENT 210");
+  });
+
+  test("drops C1 controls and line and paragraph separators but keeps a tab", () => {
+    const key = "mon|08:00|td|ALGO2|BM3-7|G1";
+    const room = "A\u0085B\u2028C\u2029D\u009fE\tF";
+    const overrides = feedOverrides(
+      [{ key, scope: "series", week: "2026-11-14", state: stateOf({ day: "tue", start: "13:00", end: "14:30", room }) }],
+      new Set([key]),
+    );
+    const decoded = decodeFeed(encodeFeed(spec({ overrides })));
+    expect(decoded?.overrides?.[0]?.state?.room).toBe("ABCDE\tF");
   });
 });
 
