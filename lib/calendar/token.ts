@@ -47,7 +47,7 @@ const overrideWire = z.union([
     z
       .string()
       .max(60)
-      .transform((room) => room.replace(/\p{Cc}/gu, "")),
+      .transform((room) => room.replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, "")),
   ]),
 ]);
 

@@ -66,7 +66,7 @@ const escapeText = (text: string) =>
     .replace(/;/g, "\\;")
     .replace(/,/g, "\\,")
     .replace(/\r\n|\r|\n/g, "\\n")
-    .replace(/[^\P{Cc}\t]/gu, "");
+    .replace(/[^\P{Cc}\t]|[\p{Zl}\p{Zp}]/gu, "");
 
 function fold(line: string) {
   const parts: string[] = [];
