@@ -1,0 +1,23 @@
+{
+  "system": "lmd",
+  "level": "m1",
+  "speciality": "hpc",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens M1", "url": "https://finfo.usthb.dz/storage/disk/t7h8oJi39K2Cko37tAABrU8cMhIXWd6YD5NrTZlt.pdf", "updatedAt": "2026-12-17"},
+  "sections": [
+    {
+      "id": "a",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "15:30", "end": "17:00", "module": "Algorithmique Avancée et Complexité", "rooms": ["221D", "225D", "229D"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "15:30", "end": "17:00", "module": "Systèmes d’exploitation", "rooms": ["221D", "225D", "229D"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "15:30", "end": "17:00", "module": "Bases de données Avancées", "rooms": ["221D", "225D", "229D"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "15:30", "end": "17:00", "module": "Architectures Avancées", "rooms": ["221D", "225D", "229D"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "15:30", "end": "17:00", "module": "ANGLAIS", "rooms": ["221D", "225D", "229D"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "15:30", "end": "17:00", "module": "Mathématiques appliquées (Analyse numérique)", "rooms": ["221D", "225D", "229D"]},
+        {"status": "scheduled", "date": "2027-01-19", "start": "15:30", "end": "17:00", "module": "Modélisation et Simulation", "rooms": ["221D", "225D", "229D"]}
+      ]
+    }
+  ]
+}

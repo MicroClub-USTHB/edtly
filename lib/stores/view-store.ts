@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { todayIndex } from "@/lib/dates";
-
-export type View = "day" | "week" | "settings";
+import { VIEW_PARAM, VIEWS, type View } from "@/lib/views";
+import { replaceUrl, withParam } from "./location-store";
 
 const listeners = new Set<() => void>();
 
@@ -16,7 +16,7 @@ const emit = () => listeners.forEach((listener) => listener());
 
 const readView = (): View => {
   const view = document.documentElement.dataset.view;
-  return view === "week" || view === "settings" ? view : "day";
+  return VIEWS.find((candidate) => candidate === view) ?? "day";
 };
 
 const readDay = (): number => {
@@ -28,7 +28,13 @@ const readDay = (): number => {
 
 export function setView(view: View) {
   document.documentElement.dataset.view = view;
+  replaceUrl(withParam(window.location.href, VIEW_PARAM, view));
   emit();
+}
+
+export function keepView(url: string) {
+  const view = new URLSearchParams(window.location.search).get(VIEW_PARAM);
+  return view ? withParam(url, VIEW_PARAM, view) : url;
 }
 
 export function setDay(day: number) {

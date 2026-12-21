@@ -1,0 +1,44 @@
+{
+  "system": "ing",
+  "level": "ing2",
+  "speciality": "informatique",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens ING1, ING2", "url": "https://finfo.usthb.dz/storage/disk/9Vzxld7huoB0g8aXqj5IduTkdEUfUEyrzybCnvKB.pdf", "updatedAt": "2026-12-17"},
+  "sections": [
+    {
+      "id": "a",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "13:45", "end": "15:15", "module": "ASD3", "rooms": ["C1", "C2", "C3", "C4", "C5"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "13:45", "end": "15:15", "module": "Analyse Mathématique 3", "rooms": ["C1", "C2", "C3", "C4", "C5"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "13:45", "end": "15:15", "module": "POO1", "rooms": ["C1", "C2", "C3", "C4", "C5"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "13:45", "end": "15:15", "module": "Algèbre 3", "rooms": ["C1", "C2", "C3", "C4", "C5"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "13:45", "end": "15:15", "module": "ISI", "rooms": ["C1", "C2", "C3", "C4", "C5"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "13:45", "end": "15:15", "module": "Probabilités et Statistiques 2", "rooms": ["C1", "C2", "C3", "C4", "C5"]}
+      ]
+    },
+    {
+      "id": "b",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "13:45", "end": "15:15", "module": "ASD3", "rooms": ["D1", "D2", "D3", "D4", "C6"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "13:45", "end": "15:15", "module": "Analyse Mathématique 3", "rooms": ["D1", "D2", "D3", "D4", "C6"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "13:45", "end": "15:15", "module": "POO1", "rooms": ["D1", "D2", "D3", "D4", "C6"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "13:45", "end": "15:15", "module": "Algèbre 3", "rooms": ["D1", "D2", "D3", "D4", "C6"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "13:45", "end": "15:15", "module": "ISI", "rooms": ["D1", "D2", "D3", "D4", "C6"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "13:45", "end": "15:15", "module": "Probabilités et Statistiques 2", "rooms": ["D1", "D2", "D3", "D4", "C6"]}
+      ]
+    },
+    {
+      "id": "c",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "13:45", "end": "15:15", "module": "ASD3", "rooms": ["D5", "D6", "D7", "D8"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "13:45", "end": "15:15", "module": "Analyse Mathématique 3", "rooms": ["D5", "D6", "D7", "D8"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "13:45", "end": "15:15", "module": "POO1", "rooms": ["D5", "D6", "D7", "D8"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "13:45", "end": "15:15", "module": "Algèbre 3", "rooms": ["D5", "D6", "D7", "D8"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "13:45", "end": "15:15", "module": "ISI", "rooms": ["D5", "D6", "D7", "D8"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "13:45", "end": "15:15", "module": "Probabilités et Statistiques 2", "rooms": ["D5", "D6", "D7", "D8"]}
+      ]
+    }
+  ]
+}

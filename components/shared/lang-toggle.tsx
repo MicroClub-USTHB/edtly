@@ -5,6 +5,7 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { getPathname, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { LOCALE_KEY, VIEW_ONCE_KEY } from "@/lib/stores/storage-keys";
+import { keepView } from "@/lib/stores/view-store";
 
 const names = { en: "English", fr: "Français" } as const;
 
@@ -30,7 +31,8 @@ export function LangToggle({ id, size }: LangToggleProps) {
       );
     } catch {}
     window.location.assign(
-      getPathname({ href: pathname, locale: next }) + window.location.hash,
+      keepView(getPathname({ href: pathname, locale: next })) +
+        window.location.hash,
     );
   };
 

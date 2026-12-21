@@ -1,0 +1,23 @@
+{
+  "system": "ing",
+  "level": "ing4",
+  "speciality": "securite",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens ING3, ING4, ING5", "url": "https://finfo.usthb.dz/storage/disk/W86vrAx65uHWjGhp3stfOj7WwrKZrPNquexWsZCu.pdf", "updatedAt": "2026-12-17"},
+  "sections": [
+    {
+      "id": "a",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "12:00", "end": "13:30", "module": "ADV NET", "rooms": ["AM4", "AM5", "AM6"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "12:00", "end": "13:30", "module": "COMP SECU", "rooms": ["AM4", "AM5", "AM6"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "12:00", "end": "13:30", "module": "ID SECU", "rooms": ["AM4", "AM5", "AM6"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "12:00", "end": "13:30", "module": "MALW ANAL", "rooms": ["AM4", "AM5", "AM6"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "12:00", "end": "13:30", "module": "MDS", "rooms": ["AM4", "AM5", "AM6"]},
+        {"status": "scheduled", "date": "2027-01-19", "start": "12:00", "end": "13:30", "module": "PROG CONST", "rooms": ["AM4", "AM5", "AM6"]},
+        {"status": "scheduled", "date": "2027-01-20", "start": "13:45", "end": "15:15", "module": "ADV OS", "rooms": ["A", "B", "J"]}
+      ]
+    }
+  ]
+}

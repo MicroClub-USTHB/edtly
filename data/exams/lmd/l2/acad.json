@@ -1,0 +1,47 @@
+{
+  "system": "lmd",
+  "level": "l2",
+  "speciality": "acad",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens L2", "url": "https://finfo.usthb.dz/storage/disk/ZV6lBqc4MsqqzzNWnzuEqdNmKw8LkuEhaq9PziZ6.pdf", "updatedAt": "2026-12-17"},
+  "sections": [
+    {
+      "id": "a",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "10:15", "end": "11:45", "module": "ARCHIT", "rooms": ["D5", "D6", "D7", "D8", "E1"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "10:15", "end": "11:45", "module": "ALGO", "rooms": ["D5", "D6", "D7", "D8", "E1"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "10:15", "end": "11:45", "module": "LOGIQUE", "rooms": ["D5", "D6", "D7", "D8", "E1"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "10:15", "end": "11:45", "module": "MATH INFO", "rooms": ["D5", "D6", "D7", "D8", "E1"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "10:15", "end": "11:45", "module": "PROB STAT", "rooms": ["D5", "D6", "D7", "D8", "E1"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "10:15", "end": "11:45", "module": "SI", "rooms": ["D5", "D6", "D7", "D8", "E1"]},
+        {"status": "scheduled", "date": "2027-01-20", "start": "10:15", "end": "11:45", "module": "ANGLAIS", "rooms": ["D5", "D6", "D7", "D8", "E1"]}
+      ]
+    },
+    {
+      "id": "b",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "10:15", "end": "11:45", "module": "ARCHIT", "rooms": ["C1", "C2", "C3", "C4", "C5", "C7"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "10:15", "end": "11:45", "module": "ALGO", "rooms": ["C1", "C2", "C3", "C4", "C5", "C7"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "10:15", "end": "11:45", "module": "LOGIQUE", "rooms": ["C1", "C2", "C3", "C4", "C5", "C7"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "10:15", "end": "11:45", "module": "MATH INFO", "rooms": ["C1", "C2", "C3", "C4", "C5", "C7"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "10:15", "end": "11:45", "module": "PROB STAT", "rooms": ["C1", "C2", "C3", "C4", "C5", "C7"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "10:15", "end": "11:45", "module": "SI", "rooms": ["C1", "C2", "C3", "C4", "C5", "C7"]},
+        {"status": "scheduled", "date": "2027-01-20", "start": "10:15", "end": "11:45", "module": "ANGLAIS", "rooms": ["C1", "C2", "C3", "C4", "C5", "C7"]}
+      ]
+    },
+    {
+      "id": "c",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "10:15", "end": "11:45", "module": "ARCHIT", "rooms": ["D1", "D2", "D3", "D4", "C6", "E2"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "10:15", "end": "11:45", "module": "ALGO", "rooms": ["D1", "D2", "D3", "D4", "C6", "E2"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "10:15", "end": "11:45", "module": "LOGIQUE", "rooms": ["D1", "D2", "D3", "D4", "C6", "E2"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "10:15", "end": "11:45", "module": "MATH INFO", "rooms": ["D1", "D2", "D3", "D4", "C6", "E2"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "10:15", "end": "11:45", "module": "PROB STAT", "rooms": ["D1", "D2", "D3", "D4", "C6", "E2"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "10:15", "end": "11:45", "module": "SI", "rooms": ["D1", "D2", "D3", "D4", "C6", "E2"]},
+        {"status": "scheduled", "date": "2027-01-20", "start": "10:15", "end": "11:45", "module": "ANGLAIS", "rooms": ["D1", "D2", "D3", "D4", "C6", "E2"]}
+      ]
+    }
+  ]
+}

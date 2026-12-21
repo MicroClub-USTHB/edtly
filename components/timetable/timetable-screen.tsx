@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { JsonLd } from "@/components/shared/json-ld";
+import { getExamPlanning } from "@/lib/exams/data";
 import { formatShortDate, parseIsoDate } from "@/lib/format";
 import { site } from "@/lib/site";
 import {
@@ -50,6 +51,12 @@ export async function TimetableScreen({
     : null;
   if (urlGroup === undefined) notFound();
 
+  const exams = await getExamPlanning({
+    system: programme.system,
+    level: programme.level,
+    speciality: programme.speciality.id,
+    section: section.id,
+  });
   const named = programme.sectionCount > 1 && section.name;
   const title = named
     ? t("timetableSectionTitle", {
@@ -87,6 +94,7 @@ export async function TimetableScreen({
         key={sectionPath(params)}
         programme={programme}
         section={section}
+        exams={exams}
         catalogue={catalogue}
         programmeLabel={programmeLabel}
         updatedShort={updated ? formatShortDate(updated, locale) : ""}

@@ -2,6 +2,8 @@
 
 import { ActiveFilters } from "@/components/filters/active-filters";
 import { CalendarButton } from "@/components/calendar/calendar-button";
+import { ExamNotice } from "@/components/exams/exam-notice";
+import { ExamsPanel } from "@/components/exams/exams-panel";
 import { FilterButton } from "@/components/filters/filter-button";
 import { TimetableDnd } from "@/components/overrides/timetable-dnd";
 import { MineEmpty } from "@/components/personal/mine-empty";
@@ -36,7 +38,7 @@ export function TimetableMobile({ model }: { model: TimetableModel }) {
       <MobileHeader>
         <div className="flex min-w-0 items-center gap-2">
           {!model.empty && (
-            <>
+            <div data-view-panel="day week" className="items-center gap-2">
               <CalendarButton
                 variant="icon"
                 onOpen={model.onCalendar}
@@ -47,7 +49,7 @@ export function TimetableMobile({ model }: { model: TimetableModel }) {
                 count={model.filterCount}
                 onOpen={model.onFilters}
               />
-            </>
+            </div>
           )}
           <ParcoursButton
             label={[model.programmeLabel, model.sectionName]
@@ -146,6 +148,16 @@ export function TimetableMobile({ model }: { model: TimetableModel }) {
             )}
           </div>
         </>
+      )}
+
+      {!desktop && <ExamNotice planning={model.exams} />}
+
+      {!desktop && (
+        <ExamsPanel
+          planning={model.exams}
+          programme={model.programmeSection}
+          pageUrl={model.pageUrl}
+        />
       )}
 
       {!desktop && <SettingsPanel

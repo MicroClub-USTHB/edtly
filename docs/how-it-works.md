@@ -50,6 +50,24 @@ There is one JSON file per programme, at `data/<system>/<level>/<speciality>.jso
 
 After you edit a file, run `bun test` and deploy. Each programme, section and group page is generated at build time. The service worker version changes with each deployment, so installed apps get the new timetable.
 
+## Exams
+
+The Exams view reads one file per programme at `data/exams/<system>/<level>/<speciality>.json`, copied from the [official exam planning](https://finfo.usthb.dz/etudes/planning-des-examens) and validated by `lib/exams/schema.ts`. Section ids match the timetable file. The weekly timetable does not change.
+
+```json
+{ "status": "scheduled", "date": "2027-01-05", "start": "10:15", "end": "11:45", "module": "ARCHI1", "rooms": ["149T", "155T"] }
+{ "status": "postponed", "module": "BI" }
+{ "status": "online", "module": "TIC" }
+```
+
+- `status`: `scheduled` needs a date, a time and rooms; `postponed` and `online` have none
+- `partial`: `true` when the planning lists only some of a programme's exams, which shows a warning
+- A missing or invalid file shows an empty state with a link to the official page
+
+The open tab is kept in the URL as `?view=day|week|exams|settings` (`lib/views.ts`), so a refresh or a shared link opens the same tab. Without it, the "On launch" setting decides.
+
+For a new exam session, replace these files and update the links in `lib/exams/links.ts` and the date range in `tests/exams.test.ts`.
+
 ## Calendar
 
 Students can add their timetable to Google Calendar from the calendar button. The subscription URL is `/api/calendar/<token>.ics`, where the token is the parcours and personal choices (hidden modules, module groups, retake modules) encoded in base64url JSON (`lib/calendar/token.ts`). No account or database is involved. The feed is generated from the deployed data on each request, so subscribed calendars pick up a new timetable on their next refresh. Google refreshes subscriptions on its own schedule, usually within 24 hours.

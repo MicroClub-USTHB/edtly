@@ -30,6 +30,7 @@ import {
   formatWeekRange,
   parseIsoDate,
 } from "@/lib/format";
+import type { ExamPlanning } from "@/lib/exams/types";
 import { useChangeLabels } from "@/lib/hooks/use-change-labels";
 import { useKeyboardNavigation } from "@/lib/hooks/use-keyboard-navigation";
 import { usePersonalSummary } from "@/lib/hooks/use-personal-summary";
@@ -49,7 +50,7 @@ import {
   saveParcours,
   useSavedParcours,
 } from "@/lib/stores/preferences";
-import { setDay, useSelectedDay } from "@/lib/stores/view-store";
+import { keepView, setDay, useSelectedDay } from "@/lib/stores/view-store";
 import {
   activeFilterCount,
   filterSessions,
@@ -117,6 +118,7 @@ import type { TimetableModel } from "./timetable-model";
 type TimetableViewProps = {
   programme: ProgrammeInfo;
   section: Section;
+  exams: ExamPlanning | null;
   catalogue: CatalogueProgramme[];
   programmeLabel: string;
   updatedShort: string;
@@ -135,6 +137,7 @@ type CalendarRequest = SheetRequest & { intent: CalendarIntent };
 export function TimetableView({
   programme,
   section,
+  exams,
   catalogue,
   programmeLabel,
   updatedShort,
@@ -463,7 +466,7 @@ export function TimetableView({
   const ownsSaved = !saved || savedHere !== null;
 
   const showParcours = (next: Parcours) =>
-    replaceUrl(localized(locale, parcoursUrl(next)));
+    replaceUrl(keepView(localized(locale, parcoursUrl(next))));
 
   const choose = (next: Parcours) => {
     if (ownsSaved) saveParcours(next);
@@ -480,7 +483,7 @@ export function TimetableView({
     setPickerAnchor(null);
     saveParcours(next);
     if (sectionPath(next) !== basePath) {
-      router.push(localized(locale, parcoursUrl(next)));
+      router.push(keepView(localized(locale, parcoursUrl(next))));
     } else {
       showParcours(next);
     }
@@ -541,12 +544,15 @@ export function TimetableView({
     programmeLabel,
     sectionName,
     sectionLabel,
+    programmeSection,
     parcoursLabel: [programmeLabel, sectionLabel, groupLabel]
       .filter(Boolean)
       .join(" · "),
     updatedShort,
     version,
     pdfUrl: source.url,
+    pageUrl,
+    exams,
     groups: groupChoices,
     group,
     tpGroups,

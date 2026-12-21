@@ -1,0 +1,47 @@
+{
+  "system": "lmd",
+  "level": "l3",
+  "speciality": "acad",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens L3", "url": "https://finfo.usthb.dz/storage/disk/E9aIFGMRwlI3lGOZRQO2LEKwolM4vazMG1NuUaLo.pdf", "updatedAt": "2026-12-17"},
+  "sections": [
+    {
+      "id": "a",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "13:45", "end": "15:15", "module": "COMPIL", "rooms": ["A", "B", "J", "H"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "13:45", "end": "15:15", "module": "ROP", "rooms": ["A", "B", "J", "H"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "13:45", "end": "15:15", "module": "GL", "rooms": ["A", "B", "J", "H"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "13:45", "end": "15:15", "module": "EXTR d'INFO", "rooms": ["A", "B", "J", "H"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "13:45", "end": "15:15", "module": "ANGLAIS", "rooms": ["A", "B", "J", "H"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "13:45", "end": "15:15", "module": "SYS 02", "rooms": ["A", "B", "J", "H"]},
+        {"status": "scheduled", "date": "2027-01-19", "start": "13:45", "end": "15:15", "module": "Réseaux", "rooms": ["A", "B", "J", "H"]}
+      ]
+    },
+    {
+      "id": "b",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "13:45", "end": "15:15", "module": "COMPIL", "rooms": ["C", "D", "I", "G"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "13:45", "end": "15:15", "module": "ROP", "rooms": ["C", "D", "I", "G"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "13:45", "end": "15:15", "module": "GL", "rooms": ["C", "D", "I", "G"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "13:45", "end": "15:15", "module": "EXTR d'INFO", "rooms": ["C", "D", "I", "G"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "13:45", "end": "15:15", "module": "ANGLAIS", "rooms": ["C", "D", "I", "G"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "13:45", "end": "15:15", "module": "SYS 02", "rooms": ["C", "D", "I", "G"]},
+        {"status": "scheduled", "date": "2027-01-19", "start": "13:45", "end": "15:15", "module": "Réseaux", "rooms": ["C", "D", "I", "G"]}
+      ]
+    },
+    {
+      "id": "c",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "13:45", "end": "15:15", "module": "COMPIL", "rooms": ["E", "F", "128T", "126S"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "13:45", "end": "15:15", "module": "ROP", "rooms": ["E", "F", "128T", "126S"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "13:45", "end": "15:15", "module": "GL", "rooms": ["E", "F", "128T", "126S"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "13:45", "end": "15:15", "module": "EXTR d'INFO", "rooms": ["E", "F", "128T", "126S"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "13:45", "end": "15:15", "module": "ANGLAIS", "rooms": ["E", "F", "128T", "126S"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "13:45", "end": "15:15", "module": "SYS 02", "rooms": ["E", "F", "128T", "126S"]},
+        {"status": "scheduled", "date": "2027-01-19", "start": "13:45", "end": "15:15", "module": "Réseaux", "rooms": ["E", "F", "128T", "126S"]}
+      ]
+    }
+  ]
+}

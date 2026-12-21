@@ -102,10 +102,35 @@
     "sameSlot": "Other sessions, same time",
     "openPdf": "Open the official PDF"
   },
+  "Exams": {
+    "title": "Exams",
+    "session": "Semester {semester} · Session {session} · {year}",
+    "count": "{count, plural, one {# exam} other {# exams}}",
+    "next": "Next exam",
+    "now": "Now",
+    "past": "Done",
+    "inDays": "In {days, plural, one {# day} other {# days}}{hours, plural, =0 {} other { # h}}",
+    "in": "In {duration}",
+    "rooms": "Rooms",
+    "undated": "Without a date",
+    "online": "Online",
+    "onlineHint": "No date or room in the official planning.",
+    "postponed": "Postponed",
+    "postponedHint": "New date and room to be announced.",
+    "partial": "The Faculty of Informatics planning only lists this for your section. Check with your faculty for your other modules.",
+    "emptyTitle": "No exams listed for your section",
+    "emptyBody": "The official planning has no exams for {programme}.",
+    "officialPdf": "Official exam planning",
+    "event": "{module} · Exam",
+    "addLabel": "Add the {module} exam to Google Calendar",
+    "rules": "Exam rules",
+    "roomsMap": "Map of the exam rooms"
+  },
   "Tabs": {
     "label": "Navigation",
     "day": "Day",
     "week": "Week",
+    "exams": "Exams",
     "settings": "Settings"
   },
   "Settings": {

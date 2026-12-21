@@ -1,0 +1,24 @@
+{
+  "system": "lmd",
+  "level": "m1",
+  "speciality": "ssi",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens M1", "url": "https://finfo.usthb.dz/storage/disk/t7h8oJi39K2Cko37tAABrU8cMhIXWd6YD5NrTZlt.pdf", "updatedAt": "2026-12-17"},
+  "sections": [
+    {
+      "id": "a",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "15:30", "end": "17:00", "module": "CALG", "rooms": ["AM1", "AM2"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "15:30", "end": "17:00", "module": "SYEX", "rooms": ["AM1", "AM2"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "15:30", "end": "17:00", "module": "AJSI", "rooms": ["AM1", "AM2"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "15:30", "end": "17:00", "module": "ARMO", "rooms": ["AM1", "AM2"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "15:30", "end": "17:00", "module": "ANGLAIS", "rooms": ["AM1", "AM2"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "15:30", "end": "17:00", "module": "INSI", "rooms": ["AM1", "AM2"]},
+        {"status": "scheduled", "date": "2027-01-19", "start": "13:45", "end": "15:15", "module": "ARIN", "rooms": ["D5", "D6", "D7"]},
+        {"status": "postponed", "module": "VTBD"}
+      ]
+    }
+  ]
+}

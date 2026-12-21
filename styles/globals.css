@@ -314,6 +314,7 @@ html[data-mode="mine"] [data-mode-body="full"] {
 html:not([data-view]) [data-view-panel~="day"],
 html[data-view="day"] [data-view-panel~="day"],
 html[data-view="week"] [data-view-panel~="week"],
+html[data-view="exams"] [data-view-panel~="exams"],
 html[data-view="settings"] [data-view-panel~="settings"] {
   display: flex;
 }

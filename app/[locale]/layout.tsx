@@ -73,7 +73,7 @@ export default async function LocaleLayout({
         className={`${fontVariables} antialiased`}
         suppressHydrationWarning
       >
-        <body className="min-h-dvh">
+        <body className="min-h-dvh" suppressHydrationWarning>
           <script dangerouslySetInnerHTML={{ __html: bootScript }} />
 
           <NextIntlClientProvider>

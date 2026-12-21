@@ -1,0 +1,35 @@
+{
+  "system": "lmd",
+  "level": "l3",
+  "speciality": "isil",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens L3", "url": "https://finfo.usthb.dz/storage/disk/E9aIFGMRwlI3lGOZRQO2LEKwolM4vazMG1NuUaLo.pdf", "updatedAt": "2026-12-17"},
+  "sections": [
+    {
+      "id": "a",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "13:45", "end": "15:15", "module": "COMPIL", "rooms": ["K", "L"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "13:45", "end": "15:15", "module": "BD2", "rooms": ["K", "L"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "13:45", "end": "15:15", "module": "GL2", "rooms": ["K", "L"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "13:45", "end": "15:15", "module": "SI2", "rooms": ["K", "L"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "13:45", "end": "15:15", "module": "ANGLAIS", "rooms": ["K", "L"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "13:45", "end": "15:15", "module": "SYS 02", "rooms": ["K", "L"]},
+        {"status": "scheduled", "date": "2027-01-19", "start": "13:45", "end": "15:15", "module": "RESEAUX 1", "rooms": ["K", "L"]}
+      ]
+    },
+    {
+      "id": "b",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "13:45", "end": "15:15", "module": "COMPIL", "rooms": ["M", "O"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "13:45", "end": "15:15", "module": "BD2", "rooms": ["M", "O", "301D"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "13:45", "end": "15:15", "module": "GL2", "rooms": ["M", "O", "301D"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "13:45", "end": "15:15", "module": "SI2", "rooms": ["M", "O", "301D"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "13:45", "end": "15:15", "module": "ANGLAIS", "rooms": ["M", "O", "301D"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "13:45", "end": "15:15", "module": "SYS 02", "rooms": ["M", "O", "301D"]},
+        {"status": "scheduled", "date": "2027-01-19", "start": "13:45", "end": "15:15", "module": "RESEAUX 1", "rooms": ["M", "O", "301D"]}
+      ]
+    }
+  ]
+}

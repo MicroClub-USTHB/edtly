@@ -1,9 +1,16 @@
 import { z } from "zod";
 import { DAYS, SESSION_TYPES, SYSTEMS, type Programme } from "./types";
 
-const slug = z.string().regex(/^[a-z0-9-]+$/);
-const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+export const slug = z.string().regex(/^[a-z0-9-]+$/);
+export const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+export const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+export const academicYear = z.string().regex(/^\d{4}\/\d{4}$/);
+export const semester = z.union([z.literal(1), z.literal(2)]);
+export const source = z.object({
+  title: z.string(),
+  url: z.string().regex(/^https:\/\//),
+  updatedAt: isoDate,
+});
 
 const sessionSchema = z
   .object({
@@ -45,13 +52,9 @@ export const programmeSchema: z.ZodType<Programme> = z.object({
   system: z.enum(SYSTEMS),
   level: slug,
   speciality: z.object({ id: slug, name: z.string().min(1) }),
-  academicYear: z.string().regex(/^\d{4}\/\d{4}$/),
-  semester: z.union([z.literal(1), z.literal(2)]),
+  academicYear,
+  semester,
   status: z.enum(["published", "unsupported"]),
-  source: z.object({
-    title: z.string(),
-    url: z.string().regex(/^https:\/\//),
-    updatedAt: isoDate,
-  }),
+  source,
   sections: z.array(sectionSchema),
 });

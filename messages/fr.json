@@ -102,10 +102,35 @@
     "sameSlot": "Autres séances, même horaire",
     "openPdf": "Ouvrir le PDF officiel"
   },
+  "Exams": {
+    "title": "Examens",
+    "session": "Semestre {semester} · Session {session} · {year}",
+    "count": "{count, plural, one {# examen} other {# examens}}",
+    "next": "Prochain examen",
+    "now": "Maintenant",
+    "past": "Terminé",
+    "inDays": "Dans {days, plural, one {# jour} other {# jours}}{hours, plural, =0 {} other { # h}}",
+    "in": "Dans {duration}",
+    "rooms": "Salles",
+    "undated": "Sans date",
+    "online": "En ligne",
+    "onlineHint": "Aucune date ni salle dans le planning officiel.",
+    "postponed": "Reporté",
+    "postponedHint": "Nouvelle date et salle à déterminer.",
+    "partial": "Le planning de la Faculté d'Informatique n'annonce rien d'autre pour ta section. Renseigne-toi auprès de ta faculté pour tes autres modules.",
+    "emptyTitle": "Aucun examen annoncé pour ta section",
+    "emptyBody": "Le planning officiel ne contient aucun examen pour {programme}.",
+    "officialPdf": "Planning officiel des examens",
+    "event": "{module} · Examen",
+    "addLabel": "Ajouter l'examen de {module} à Google Agenda",
+    "rules": "Consignes d'examen",
+    "roomsMap": "Plan des salles d'examen"
+  },
   "Tabs": {
     "label": "Navigation",
     "day": "Jour",
     "week": "Semaine",
+    "exams": "Examens",
     "settings": "Réglages"
   },
   "Settings": {

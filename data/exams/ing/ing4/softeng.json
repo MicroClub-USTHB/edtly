@@ -1,0 +1,24 @@
+{
+  "system": "ing",
+  "level": "ing4",
+  "speciality": "softeng",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens ING3, ING4, ING5", "url": "https://finfo.usthb.dz/storage/disk/W86vrAx65uHWjGhp3stfOj7WwrKZrPNquexWsZCu.pdf", "updatedAt": "2026-12-17"},
+  "sections": [
+    {
+      "id": "a",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "12:00", "end": "13:30", "module": "DM", "rooms": ["DM12", "DM13"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "12:00", "end": "13:30", "module": "WEBAV", "rooms": ["DM12", "DM13"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "15:30", "end": "17:00", "module": "BDA", "rooms": ["SC", "TP132"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "15:30", "end": "17:00", "module": "GP", "rooms": ["SC", "TP132"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "12:00", "end": "13:30", "module": "AGIL", "rooms": ["DM12", "DM13"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "12:00", "end": "13:30", "module": "COMPIL2", "rooms": ["DM12", "DM13"]},
+        {"status": "scheduled", "date": "2027-01-19", "start": "13:45", "end": "15:15", "module": "Réseaux", "rooms": ["D1", "D2", "D3"]},
+        {"status": "scheduled", "date": "2027-01-20", "start": "12:00", "end": "13:30", "module": "IHM", "rooms": ["DM12", "DM13"]}
+      ]
+    }
+  ]
+}
