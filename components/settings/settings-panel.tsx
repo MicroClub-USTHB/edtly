@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarClock, CalendarPlus, RotateCcw } from "lucide-react";
+import { CalendarClock, CalendarPlus, Map, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { LangToggle } from "@/components/shared/lang-toggle";
 import { MadeBy } from "@/components/shared/made-by";
@@ -17,6 +17,7 @@ import { SettingsSection } from "./settings-section";
 type SettingsPanelProps = {
   parcours: string;
   version: string;
+  examsFirst: boolean;
   personalSummary: string;
   customized: boolean;
   onEditParcours: (anchor: SheetAnchor) => void;
@@ -24,6 +25,7 @@ type SettingsPanelProps = {
   onReset: () => void;
   onCalendar?: (anchor: SheetAnchor) => void;
   changeCount: number;
+  onMap: () => void;
   onChanges?: (anchor: SheetAnchor) => void;
 };
 
@@ -33,6 +35,7 @@ const ROW =
 export function SettingsPanel({
   parcours,
   version,
+  examsFirst,
   personalSummary,
   customized,
   onEditParcours,
@@ -40,12 +43,15 @@ export function SettingsPanel({
   onReset,
   onCalendar,
   changeCount,
+  onMap,
   onChanges,
 }: SettingsPanelProps) {
   const t = useTranslations("Settings");
   const overrides = useTranslations("Overrides");
   const calendar = useTranslations("Calendar");
   const tabs = useTranslations("Tabs");
+  const campus = useTranslations("Campus");
+  const season = useTranslations("Season");
   const startView = useStartView();
 
   return (
@@ -68,6 +74,14 @@ export function SettingsPanel({
               { value: "week", label: tabs("week") },
             ]}
           />
+          {examsFirst && (
+            <p
+              data-season-panel="break exams after"
+              className="text-note text-foreground-secondary"
+            >
+              {season("startView")}
+            </p>
+          )}
         </SettingsSection>
 
         <SettingsSection label={t("language")}>
@@ -168,6 +182,28 @@ export function SettingsPanel({
               strokeWidth={1.6}
               aria-hidden="true"
               className="shrink-0"
+            />
+          </button>
+        </SettingsSection>
+
+        <SettingsSection label={campus("title")} dense>
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={onMap}
+            className={`${ROW} min-h-14 border-b-0`}
+          >
+            <span className="flex min-w-0 flex-col gap-0.5">
+              <span>{campus("search")}</span>
+              <span className="text-meta wrap-anywhere text-foreground-muted">
+                {campus("settingsHint")}
+              </span>
+            </span>
+            <Map
+              size={18}
+              strokeWidth={1.6}
+              aria-hidden="true"
+              className="shrink-0 text-link"
             />
           </button>
         </SettingsSection>

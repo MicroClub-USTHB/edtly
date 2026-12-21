@@ -27,6 +27,7 @@ import {
 } from "@/lib/timetable/schedule";
 import type { Session } from "@/lib/timetable/types";
 import { eventText, type EventTranslate } from "./event";
+import { weeksOff } from "./academic";
 import { buildCalendar } from "./ics";
 import { occurrencesOf } from "./occurrences";
 import { termEnd } from "./term";
@@ -146,6 +147,7 @@ export async function feedCalendar(
   const context = { sectionName, pageUrl, pdfUrl: programme.source.url };
   const anchor = programme.source.updatedAt || EPOCH;
   const until = termEnd(programme.academicYear, programme.semester);
+  const holidays = weeksOff(programme.academicYear);
   const events = personalSessions(
     section.sessions,
     spec.personal,
@@ -171,7 +173,16 @@ export async function feedCalendar(
         from,
         until: last,
         once,
-        exclude,
+        exclude: once
+          ? exclude
+          : [
+              ...new Set([
+                ...exclude,
+                ...holidays.filter(
+                  (week) => week >= from && (!last || week <= last),
+                ),
+              ]),
+            ].sort(),
         ...eventText(
           shown,
           translate,

@@ -1,12 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 
-type ExamLinkProps = {
+type ExternalLinkProps = {
   href: string;
   children: ReactNode;
 };
 
-export function ExamLink({ href, children }: ExamLinkProps) {
+export function ExternalLink({ href, children }: ExternalLinkProps) {
   return (
     <a
       href={href}

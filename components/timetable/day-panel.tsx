@@ -34,6 +34,7 @@ type DayPanelProps = {
   group: string | null;
   mine: Matcher;
   minutes: number | null;
+  live: boolean;
   status: DayStatus | null;
   conflicts: Conflicts;
   showGaps: boolean;
@@ -51,6 +52,7 @@ export function DayPanel({
   group,
   mine,
   minutes,
+  live,
   status,
   conflicts,
   showGaps,
@@ -119,7 +121,7 @@ export function DayPanel({
             group={group}
             isToday={minutes !== null}
             filtered={filtered}
-            next={nextSessionAfter(sessions, mine, index)}
+            next={live ? nextSessionAfter(sessions, mine, index) : null}
             onClearFilters={onClearFilters}
           />
           {laterRow && <ul className="flex flex-col gap-2.5">{laterRow}</ul>}

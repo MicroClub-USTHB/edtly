@@ -1,41 +1,43 @@
 "use client";
 
-import { Info } from "lucide-react";
+import { Info, Map } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { SeasonNote } from "@/components/season/season-note";
+import { ExternalLink } from "@/components/shared/external-link";
 import { Banner } from "@/components/ui/banner";
+import { Button } from "@/components/ui/button";
 import { StateBlock } from "@/components/ui/state-block";
 import { googleEventUrl } from "@/lib/calendar/links";
-import {
-  EXAM_ROOMS_PDF,
-  EXAM_RULES_PDF,
-  EXAMS_PAGE,
-} from "@/lib/exams/links";
-import { examPhase, nextExam, sameSlot } from "@/lib/exams/schedule";
+import { EXAM_RULES_PDF, EXAMS_PAGE } from "@/lib/exams/links";
 import type { ExamPlanning, ScheduledExam } from "@/lib/exams/types";
 import { formatShortDate, parseIsoDate } from "@/lib/format";
-import { useExamCountdown } from "@/lib/hooks/use-exam-countdown";
-import { useNow } from "@/lib/stores/clock";
-import { ExamLink } from "./exam-link";
-import { ExamRow } from "./exam-row";
+import type { Season } from "@/lib/season/season";
+import { ExamList } from "./exam-list";
 import { UndatedExamRow } from "./undated-exam-row";
 
 type ExamsPanelProps = {
   planning: ExamPlanning | null;
+  season: Season | null;
   programme: string;
   pageUrl: string;
+  onMap: (rooms: string[]) => void;
 };
 
-export function ExamsPanel({ planning, programme, pageUrl }: ExamsPanelProps) {
+export function ExamsPanel({
+  planning,
+  season,
+  programme,
+  pageUrl,
+  onMap,
+}: ExamsPanelProps) {
   const t = useTranslations("Exams");
   const timetable = useTranslations("Timetable");
+  const campus = useTranslations("Campus");
   const event = useTranslations("Calendar.event");
   const locale = useLocale();
-  const now = useNow();
-  const countdown = useExamCountdown();
   const scheduled = planning?.scheduled ?? [];
   const undated = planning?.undated ?? [];
   const count = scheduled.length + undated.length;
-  const next = now && nextExam(scheduled, now);
   const pdfUrl = planning?.source.url ?? EXAMS_PAGE;
 
   const calendarUrl = (exam: ScheduledExam) =>
@@ -64,23 +66,37 @@ export function ExamsPanel({ planning, programme, pageUrl }: ExamsPanelProps) {
       data-view-panel="exams"
       className="flex-1 flex-col gap-5 px-gutter pt-5 pb-6"
     >
-      <div className="flex flex-col gap-0.5">
-        {planning && (
-          <span className="text-overline text-foreground-muted">
-            {t("session", {
-              semester: planning.semester,
-              session: planning.session,
-              year: planning.academicYear,
-            })}
-          </span>
-        )}
-        <h2 className="text-screen">{t("title")}</h2>
-        <p className="text-note text-foreground-secondary">
-          {[programme, count > 0 && t("count", { count })]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
+      <div className="flex items-end justify-between gap-3">
+        <div className="flex min-w-0 flex-col gap-0.5">
+          {planning && (
+            <span className="text-overline text-foreground-muted">
+              {t("session", {
+                semester: planning.semester,
+                session: planning.session,
+                year: planning.academicYear,
+              })}
+            </span>
+          )}
+          <h2 className="text-screen">{t("title")}</h2>
+          <p className="text-note text-foreground-secondary">
+            {[programme, count > 0 && t("count", { count })]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+        </div>
+        <Button
+          variant="soft"
+          size="sm"
+          aria-haspopup="dialog"
+          aria-label={campus("title")}
+          onClick={() => onMap([])}
+        >
+          <Map size={16} strokeWidth={1.75} aria-hidden="true" />
+          {campus("short")}
+        </Button>
       </div>
+
+      <SeasonNote season={season} />
 
       {planning?.partial && (
         <Banner
@@ -106,18 +122,11 @@ export function ExamsPanel({ planning, programme, pageUrl }: ExamsPanelProps) {
       )}
 
       {scheduled.length > 0 && (
-        <ol className="flex flex-col gap-3">
-          {scheduled.map((exam) => (
-            <ExamRow
-              key={`${exam.date}-${exam.start}-${exam.module}`}
-              exam={exam}
-              phase={now ? examPhase(exam, now) : "upcoming"}
-              highlighted={next ? sameSlot(exam, next) : false}
-              countdown={now ? countdown(exam, now) : ""}
-              calendarUrl={calendarUrl(exam)}
-            />
-          ))}
-        </ol>
+        <ExamList
+          scheduled={scheduled}
+          calendarUrl={calendarUrl}
+          onMap={onMap}
+        />
       )}
 
       {undated.length > 0 && (
@@ -134,9 +143,8 @@ export function ExamsPanel({ planning, programme, pageUrl }: ExamsPanelProps) {
       )}
 
       <div className="flex flex-wrap items-center gap-x-5 text-meta text-foreground-muted">
-        <ExamLink href={pdfUrl}>{t("officialPdf")}</ExamLink>
-        <ExamLink href={EXAM_RULES_PDF}>{t("rules")}</ExamLink>
-        <ExamLink href={EXAM_ROOMS_PDF}>{t("roomsMap")}</ExamLink>
+        <ExternalLink href={pdfUrl}>{t("officialPdf")}</ExternalLink>
+        <ExternalLink href={EXAM_RULES_PDF}>{t("rules")}</ExternalLink>
         {planning && (
           <span>
             {timetable("updatedOn", {

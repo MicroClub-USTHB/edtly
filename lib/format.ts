@@ -30,6 +30,11 @@ export const formatWeekday = (date: Date, locale: string) =>
 export const formatMonth = (date: Date, locale: string) =>
   formatter(locale, { month: "short" }).format(date);
 
+export const formatDayMonth = (date: Date, locale: string) =>
+  formatter(locale, { weekday: "long", day: "numeric", month: "long" }).format(
+    date,
+  );
+
 export const parseIsoDate = (iso: string) => {
   const [year, month, day] = iso.split("-").map(Number);
   return new Date(year, month - 1, day);

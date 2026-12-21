@@ -181,7 +181,8 @@ describe("ics", () => {
   });
 
   test("ends recurring classes at the end of the semester", () => {
-    expect(termEnd("2026/2027", 1)).toBe("2027-01-31");
+    expect(termEnd("2026/2027", 1)).toBe("2026-12-17");
+    expect(termEnd("2027/2028", 1)).toBe("2028-01-31");
     expect(termEnd("2026/2027", 2)).toBe("2027-06-30");
     expect(termEnd("", 1)).toBeNull();
     expect(untilUtc("2027-01-31")).toBe("20270131T225959Z");
@@ -468,5 +469,43 @@ describe("calendar links", () => {
         "PDF officiel : https://finfo.usthb.dz/l1.pdf",
       ].join("\n"),
     );
+  });
+});
+
+describe("holidays in the feed", () => {
+  const spec: FeedSpec = {
+    locale: "fr",
+    section: isil,
+    group: "G1",
+    personal: EMPTY_PERSONAL,
+  };
+
+  test("semester 1 classes stop before the winter holidays", async () => {
+    const { body } = await feedCalendar(spec, "token", resolve);
+    const untils = [...body.matchAll(/UNTIL=(\d{8})/g)].map(([, day]) => day);
+    expect(untils.length).toBeGreaterThan(0);
+    expect(new Set(untils)).toEqual(new Set(["20261217"]));
+  });
+
+  test("semester 2 classes skip the spring holidays", async () => {
+    const { body } = await feedCalendar(spec, "token", async (ref) => {
+      const lookup = await resolve(ref);
+      return (
+        lookup && {
+          ...lookup,
+          programme: {
+            ...lookup.programme,
+            semester: 2,
+            source: { ...lookup.programme.source, updatedAt: "2027-02-01" },
+          },
+        }
+      );
+    });
+    const skipped = [...body.matchAll(/EXDATE;TZID=Africa\/Algiers:(\d{8})/g)]
+      .map(([, day]) => day)
+      .sort();
+    expect(skipped.length).toBeGreaterThan(0);
+    expect(skipped[0] >= "20270320").toBe(true);
+    expect(skipped[skipped.length - 1] <= "20270401").toBe(true);
   });
 });

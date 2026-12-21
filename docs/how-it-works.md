@@ -68,11 +68,39 @@ The open tab is kept in the URL as `?view=day|week|exams|settings` (`lib/views.t
 
 For a new exam session, replace these files and update the links in `lib/exams/links.ts` and the date range in `tests/exams.test.ts`.
 
+## Academic year
+
+`lib/calendar/academic.ts` holds the dates of each academic year: the last day of classes, the end of the exam session and the holidays. The 2026/2027 holidays come from the ministry's decision no. 1745 of 4 November 2026.
+
+`lib/season/season.ts` combines them with a section's exams to know where the student stands:
+
+- `classes`: Edtly opens on the timetable, as set in "On launch"
+- `break` and `exams`: it opens on the exams, and Day and Week say the semester's classes are over; a switch there brings the old timetable back (`lib/stores/archive-store.ts`)
+- `after`: the exams are over and the next document is not published yet: the semester 2 timetable, or the retake planning for M2
+
+A tab the student picks, or a `?view=` link, always wins. `components/season/season-boot.tsx` applies the phase before the first paint, so there is no flash.
+
+What to do when the faculty publishes something:
+
+- **Semester 2 timetable:** replace the programme file in `data/` with `"semester": 2`. Edtly goes back to opening on the timetable after the last exam. Add the end of classes to `classesEnd` once it is known.
+- **M2 retakes:** replace the M2 files in `data/exams/` with `"session": 2`. The exam season reopens for M2 only.
+- **New academic year:** add an entry to `lib/calendar/academic.ts`.
+
+## Campus map
+
+Tapping a class or an exam shows where its room is. `lib/campus/` holds the redrawn plan, copied from the two official PDFs linked in `lib/campus/links.ts`:
+
+- `floors.ts`: the 100, 200, 300 and 400 floors, cell by cell. `"149T*3"` is a room three units wide, `"DM12/419D*2"` a room with two names. `odd` is the wing on the mosque side, `left` the side facing the new block (or amphis M–Z).
+- `overview.ts`: positions of the blocks, amphitheatres and labs on the campus map. It is a schematic, not to scale.
+- `locate.ts`: turns a room name into a place, or `null` when the official plans do not show it. Never guess a location: add it here once it is confirmed, with a test in `tests/campus.test.ts`.
+
+Not on the plans yet: AM, BM3, BM4, TP.C, TP122 to TP132, E0.xx, E2.xx, SC, SIGL, CRI, Espace Internet, RESTAU2 and the auditoriums.
+
 ## Calendar
 
 Students can add their timetable to Google Calendar from the calendar button. The subscription URL is `/api/calendar/<token>.ics`, where the token is the parcours and personal choices (hidden modules, module groups, retake modules) encoded in base64url JSON (`lib/calendar/token.ts`). No account or database is involved. The feed is generated from the deployed data on each request, so subscribed calendars pick up a new timetable on their next refresh. Google refreshes subscriptions on its own schedule, usually within 24 hours.
 
-Classes repeat weekly from the week of `source.updatedAt` until the end of the semester: 31 January for semester 1 and 30 June for semester 2 (`lib/calendar/term.ts`). Change these dates there once the faculty publishes its calendar.
+Classes repeat weekly from the week of `source.updatedAt` until the last day of classes, and skip the holidays (`lib/calendar/academic.ts`). When that day is not known, `lib/calendar/term.ts` falls back to 31 January for semester 1 and 30 June for semester 2.
 
 ## Session overrides
 

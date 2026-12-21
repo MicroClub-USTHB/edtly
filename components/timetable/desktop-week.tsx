@@ -52,7 +52,8 @@ export function DesktopWeek({
   const dragging = useDragState().source !== null;
   const rows = weekRows(sessions, mine, gridSlots(sessions, dragging));
   const spans = DAYS.map((day) => daySpan(sessions, day, mine));
-  const minutes = week.now && week.today !== null ? minutesNow(week.now) : null;
+  const minutes =
+    week.now && week.live && week.today !== null ? minutesNow(week.now) : null;
   const busy = busyDays(sessions);
   const wide = (index: number) => dragging || busy.has(index);
   const grid = {
