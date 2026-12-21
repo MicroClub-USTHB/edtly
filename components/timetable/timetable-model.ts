@@ -1,5 +1,6 @@
 import type { MoveRequest } from "@/components/overrides/timetable-dnd";
 import type { SheetAnchor } from "@/components/ui/sheet";
+import type { ExamPlanning } from "@/lib/exams/types";
 import type { Week } from "@/lib/hooks/use-week";
 import type { TimetableMode } from "@/lib/stores/mode-store";
 import type { Conflicts, DayStatus, Matcher } from "@/lib/timetable/schedule";
@@ -13,10 +14,13 @@ export type TimetableModel = {
   programmeLabel: string;
   sectionName: string;
   sectionLabel: string;
+  programmeSection: string;
   parcoursLabel: string;
   updatedShort: string;
   version: string;
   pdfUrl: string;
+  pageUrl: string;
+  exams: ExamPlanning | null;
   groups: string[];
   group: string | null;
   tpGroups: string[];

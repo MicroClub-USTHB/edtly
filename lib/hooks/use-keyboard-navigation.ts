@@ -34,7 +34,7 @@ export function useKeyboardNavigation({
 
     const desktop = window.matchMedia(DESKTOP_QUERY).matches;
     const view = document.documentElement.dataset.view;
-    if (!desktop && view === "settings") return;
+    if (view === "exams" || (!desktop && view === "settings")) return;
 
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();

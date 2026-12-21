@@ -1,0 +1,24 @@
+{
+  "system": "lmd",
+  "level": "m2",
+  "speciality": "ssi",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens M2", "url": "https://finfo.usthb.dz/storage/disk/26kUSX05CMPAQOqwDKGF6uIsQzfHHDejqw1oq8Ep.pdf", "updatedAt": "2026-12-10"},
+  "sections": [
+    {
+      "id": "a",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-04", "start": "15:30", "end": "17:00", "module": "MOSC", "rooms": ["L"]},
+        {"status": "scheduled", "date": "2027-01-06", "start": "15:30", "end": "17:00", "module": "SEAP", "rooms": ["L"]},
+        {"status": "scheduled", "date": "2027-01-09", "start": "15:30", "end": "17:00", "module": "SCTR", "rooms": ["L"]},
+        {"status": "scheduled", "date": "2027-01-11", "start": "15:30", "end": "17:00", "module": "MPOD", "rooms": ["L"]},
+        {"status": "scheduled", "date": "2027-01-14", "start": "13:45", "end": "15:15", "module": "AUSE", "rooms": ["L"]},
+        {"status": "scheduled", "date": "2027-01-17", "start": "13:45", "end": "15:15", "module": "SYSA", "rooms": ["L"]},
+        {"status": "scheduled", "date": "2027-01-19", "start": "10:15", "end": "11:45", "module": "MEOP", "rooms": ["L"]},
+        {"status": "scheduled", "date": "2027-01-20", "start": "15:30", "end": "17:00", "module": "PSSR", "rooms": ["L"]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "system": "lmd",
+  "level": "l1",
+  "speciality": "sigl",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens L1", "url": "https://finfo.usthb.dz/storage/disk/GeLT6RBQ4v7TbBrHqYCOEYzEPDaN4BAu2vR4DCoh.pdf", "updatedAt": "2026-12-17"},
+  "sections": [
+    {
+      "id": "a",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-04", "start": "08:30", "end": "10:00", "module": "ALG1", "rooms": ["C1", "C2"]},
+        {"status": "scheduled", "date": "2027-01-06", "start": "08:30", "end": "10:00", "module": "ANALYS1", "rooms": ["C1", "C2"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "08:30", "end": "10:00", "module": "ALGO1", "rooms": ["SC", "TP132"]},
+        {"status": "scheduled", "date": "2027-01-11", "start": "08:30", "end": "10:00", "module": "STRM1", "rooms": ["C1", "C2"]},
+        {"status": "scheduled", "date": "2027-01-14", "start": "08:30", "end": "10:00", "module": "MP", "rooms": ["C1", "C2"]},
+        {"status": "online", "module": "History"},
+        {"status": "online", "module": "TIC"}
+      ]
+    }
+  ]
+}

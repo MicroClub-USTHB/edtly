@@ -1,6 +1,8 @@
 "use client";
 
 import { ActiveFilters } from "@/components/filters/active-filters";
+import { ExamNotice } from "@/components/exams/exam-notice";
+import { ExamsPanel } from "@/components/exams/exams-panel";
 import { FilterButton } from "@/components/filters/filter-button";
 import { ChangesButton } from "@/components/overrides/changes-button";
 import { TimetableDnd } from "@/components/overrides/timetable-dnd";
@@ -156,6 +158,12 @@ export function TimetableDesktop({ model }: { model: TimetableModel }) {
 
           {desktop && (
             <div className="mx-auto flex w-full max-w-180 flex-col">
+              <ExamNotice planning={model.exams} />
+              <ExamsPanel
+                planning={model.exams}
+                programme={model.programmeSection}
+                pageUrl={model.pageUrl}
+              />
               <SettingsPanel
                 parcours={model.parcoursLabel}
                 version={model.version}
@@ -171,7 +179,7 @@ export function TimetableDesktop({ model }: { model: TimetableModel }) {
             </div>
           )}
 
-          <div data-view-panel="day week" className="mt-auto flex-col px-8">
+          <div data-view-panel="day week exams" className="mt-auto flex-col px-8">
             <Disclaimer className="border-t border-hairline py-5" />
           </div>
         </main>

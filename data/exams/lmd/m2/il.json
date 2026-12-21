@@ -1,0 +1,23 @@
+{
+  "system": "lmd",
+  "level": "m2",
+  "speciality": "il",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens M2", "url": "https://finfo.usthb.dz/storage/disk/26kUSX05CMPAQOqwDKGF6uIsQzfHHDejqw1oq8Ep.pdf", "updatedAt": "2026-12-10"},
+  "sections": [
+    {
+      "id": "a",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-04", "start": "15:30", "end": "17:00", "module": "AQL", "rooms": ["AM1", "AM2"]},
+        {"status": "scheduled", "date": "2027-01-06", "start": "15:30", "end": "17:00", "module": "SDED", "rooms": ["AM1", "AM2"]},
+        {"status": "scheduled", "date": "2027-01-09", "start": "15:30", "end": "17:00", "module": "ANGLAIS", "rooms": ["AM1", "AM2"]},
+        {"status": "scheduled", "date": "2027-01-11", "start": "15:30", "end": "17:00", "module": "RC", "rooms": ["AM1", "AM2"]},
+        {"status": "scheduled", "date": "2027-01-14", "start": "13:45", "end": "15:15", "module": "MPDL", "rooms": ["AM1", "AM2"]},
+        {"status": "scheduled", "date": "2027-01-17", "start": "13:45", "end": "15:15", "module": "SIC", "rooms": ["AM1", "AM2"]},
+        {"status": "scheduled", "date": "2027-01-19", "start": "10:15", "end": "11:45", "module": "CAGL", "rooms": ["AM1", "AM2"]}
+      ]
+    }
+  ]
+}

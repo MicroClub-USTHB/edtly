@@ -1,0 +1,27 @@
+{
+  "system": "lmd",
+  "level": "m1",
+  "speciality": "bigdata",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens M1", "url": "https://finfo.usthb.dz/storage/disk/t7h8oJi39K2Cko37tAABrU8cMhIXWd6YD5NrTZlt.pdf", "updatedAt": "2026-12-17"},
+  "sections": [
+    {
+      "id": "a",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "15:30", "end": "17:00", "module": "THOR", "rooms": ["E7", "E8"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "15:30", "end": "17:00", "module": "VT", "rooms": ["E7", "E8"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "15:30", "end": "17:00", "module": "Graphes et Big Data", "rooms": ["E7", "E8"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "15:30", "end": "17:00", "module": "GP", "rooms": ["E7", "E8"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "15:30", "end": "17:00", "module": "ANGLAIS", "rooms": ["E7", "E8"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "15:30", "end": "17:00", "module": "SSAD", "rooms": ["E7", "E8"]},
+        {"status": "scheduled", "date": "2027-01-19", "start": "15:30", "end": "17:00", "module": "CPSI", "rooms": ["E7"]},
+        {"status": "scheduled", "date": "2027-01-19", "start": "15:30", "end": "17:00", "module": "POO", "rooms": ["E8"]},
+        {"status": "scheduled", "date": "2027-01-20", "start": "13:45", "end": "15:15", "module": "PRAVAN", "rooms": ["M", "O"]},
+        {"status": "scheduled", "date": "2027-01-21", "start": "15:30", "end": "17:00", "module": "BADO", "rooms": ["E7"]},
+        {"status": "scheduled", "date": "2027-01-21", "start": "15:30", "end": "17:00", "module": "OL", "rooms": ["E8"]}
+      ]
+    }
+  ]
+}

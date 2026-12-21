@@ -1,0 +1,50 @@
+{
+  "system": "lmd",
+  "level": "l2",
+  "speciality": "isil",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens L2", "url": "https://finfo.usthb.dz/storage/disk/ZV6lBqc4MsqqzzNWnzuEqdNmKw8LkuEhaq9PziZ6.pdf", "updatedAt": "2026-12-17"},
+  "sections": [
+    {
+      "id": "a",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "10:15", "end": "11:45", "module": "ARCHI1", "rooms": ["149T", "155T", "113D", "117D", "135D"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "10:15", "end": "11:45", "module": "ALGO3", "rooms": ["149T", "155T", "113D", "117D", "135D"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "10:15", "end": "11:45", "module": "LOGIQUE", "rooms": ["149T", "155T", "113D", "117D", "135D"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "10:15", "end": "11:45", "module": "A-NUM", "rooms": ["149T", "155T", "113D", "117D", "135D"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "10:15", "end": "11:45", "module": "PROBA-STAT", "rooms": ["149T", "155T", "113D", "117D", "135D"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "10:15", "end": "11:45", "module": "SI1", "rooms": ["149T", "155T", "113D", "117D", "135D"]},
+        {"status": "scheduled", "date": "2027-01-20", "start": "10:15", "end": "11:45", "module": "ANGLAIS", "rooms": ["149T", "155T", "113D", "117D", "135D"]},
+        {"status": "scheduled", "date": "2027-01-21", "start": "10:15", "end": "11:45", "module": "POO", "rooms": ["149T", "155T", "113D", "117D", "135D"]}
+      ]
+    },
+    {
+      "id": "b",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "10:15", "end": "11:45", "module": "ARCHI1", "rooms": ["161T", "167T", "143T", "103D"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "10:15", "end": "11:45", "module": "ALGO3", "rooms": ["161T", "167T", "143T", "103D"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "10:15", "end": "11:45", "module": "LOGIQUE", "rooms": ["161T", "167T", "143T", "103D"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "10:15", "end": "11:45", "module": "A-NUM", "rooms": ["161T", "167T", "143T", "103D"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "10:15", "end": "11:45", "module": "PROBA-STAT", "rooms": ["161T", "167T", "143T", "103D"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "10:15", "end": "11:45", "module": "SI1", "rooms": ["161T", "167T", "143T", "103D"]},
+        {"status": "scheduled", "date": "2027-01-20", "start": "10:15", "end": "11:45", "module": "ANGLAIS", "rooms": ["161T", "167T", "143T", "103D"]},
+        {"status": "scheduled", "date": "2027-01-21", "start": "10:15", "end": "11:45", "module": "POO", "rooms": ["161T", "167T", "143T", "103D"]}
+      ]
+    },
+    {
+      "id": "c",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "10:15", "end": "11:45", "module": "ARCHI1", "rooms": ["E5", "E6", "E7", "E8", "R5", "R6"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "10:15", "end": "11:45", "module": "ALGO3", "rooms": ["E5", "E6", "E7", "E8", "R5", "R6"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "10:15", "end": "11:45", "module": "LOGIQUE", "rooms": ["E5", "E6", "E7", "E8", "R5", "R6"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "10:15", "end": "11:45", "module": "A-NUM", "rooms": ["E5", "E6", "E7", "E8", "R5", "R6"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "10:15", "end": "11:45", "module": "PROBA-STAT", "rooms": ["E5", "E6", "E7", "E8", "R5", "R6"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "10:15", "end": "11:45", "module": "SI1", "rooms": ["E5", "E6", "E7", "E8", "R5", "R6"]},
+        {"status": "scheduled", "date": "2027-01-20", "start": "10:15", "end": "11:45", "module": "ANGLAIS", "rooms": ["E5", "E6", "E7", "E8", "R5", "R6"]},
+        {"status": "scheduled", "date": "2027-01-21", "start": "10:15", "end": "11:45", "module": "POO", "rooms": ["E5", "E6", "E7", "E8", "R5", "R6"]}
+      ]
+    }
+  ]
+}

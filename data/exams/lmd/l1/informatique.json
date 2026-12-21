@@ -1,0 +1,91 @@
+{
+  "system": "lmd",
+  "level": "l1",
+  "speciality": "informatique",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens L1", "url": "https://finfo.usthb.dz/storage/disk/GeLT6RBQ4v7TbBrHqYCOEYzEPDaN4BAu2vR4DCoh.pdf", "updatedAt": "2026-12-17"},
+  "sections": [
+    {
+      "id": "1",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-04", "start": "08:30", "end": "10:00", "module": "ALG1", "rooms": ["R", "T", "U"]},
+        {"status": "scheduled", "date": "2027-01-06", "start": "08:30", "end": "10:00", "module": "ALG01", "rooms": ["R", "T", "U"]},
+        {"status": "scheduled", "date": "2027-01-09", "start": "08:30", "end": "10:00", "module": "ANAL1", "rooms": ["R", "T", "U"]},
+        {"status": "scheduled", "date": "2027-01-11", "start": "08:30", "end": "10:00", "module": "STRM1", "rooms": ["R", "T", "U"]},
+        {"status": "scheduled", "date": "2027-01-14", "start": "08:30", "end": "10:00", "module": "MP", "rooms": ["R", "T", "U"]}
+      ]
+    },
+    {
+      "id": "2",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-04", "start": "08:30", "end": "10:00", "module": "ALG1", "rooms": ["L", "I", "J", "H"]},
+        {"status": "scheduled", "date": "2027-01-06", "start": "08:30", "end": "10:00", "module": "ALG01", "rooms": ["L", "I", "J", "H"]},
+        {"status": "scheduled", "date": "2027-01-09", "start": "08:30", "end": "10:00", "module": "ANAL1", "rooms": ["L", "I", "J", "H"]},
+        {"status": "scheduled", "date": "2027-01-11", "start": "08:30", "end": "10:00", "module": "STRM1", "rooms": ["L", "I", "J", "H"]},
+        {"status": "scheduled", "date": "2027-01-14", "start": "08:30", "end": "10:00", "module": "MP", "rooms": ["L", "I", "J", "H"]}
+      ]
+    },
+    {
+      "id": "3",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-04", "start": "08:30", "end": "10:00", "module": "ALG1", "rooms": ["A", "B", "C", "D"]},
+        {"status": "scheduled", "date": "2027-01-06", "start": "08:30", "end": "10:00", "module": "ALG01", "rooms": ["A", "B", "C", "D"]},
+        {"status": "scheduled", "date": "2027-01-09", "start": "08:30", "end": "10:00", "module": "ANAL1", "rooms": ["A", "B", "C", "D"]},
+        {"status": "scheduled", "date": "2027-01-11", "start": "08:30", "end": "10:00", "module": "STRM1", "rooms": ["A", "B", "C", "D"]},
+        {"status": "scheduled", "date": "2027-01-14", "start": "08:30", "end": "10:00", "module": "MP", "rooms": ["A", "B", "C", "D"]}
+      ]
+    },
+    {
+      "id": "4",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-04", "start": "08:30", "end": "10:00", "module": "ALG1", "rooms": ["X", "Z", "P"]},
+        {"status": "scheduled", "date": "2027-01-06", "start": "08:30", "end": "10:00", "module": "ALG01", "rooms": ["X", "Z", "P"]},
+        {"status": "scheduled", "date": "2027-01-09", "start": "08:30", "end": "10:00", "module": "ANAL1", "rooms": ["X", "Z", "P"]},
+        {"status": "scheduled", "date": "2027-01-11", "start": "08:30", "end": "10:00", "module": "STRM1", "rooms": ["X", "Z", "P"]},
+        {"status": "scheduled", "date": "2027-01-14", "start": "08:30", "end": "10:00", "module": "MP", "rooms": ["X", "Z", "P"]}
+      ]
+    },
+    {
+      "id": "5",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-04", "start": "08:30", "end": "10:00", "module": "ALG1", "rooms": ["BLOC TP C Salles 1.2.3.4.5.6"]},
+        {"status": "scheduled", "date": "2027-01-06", "start": "08:30", "end": "10:00", "module": "ALG01", "rooms": ["BLOC TP C Salles 1.2.3.4.5.6"]},
+        {"status": "scheduled", "date": "2027-01-09", "start": "08:30", "end": "10:00", "module": "ANAL1", "rooms": ["BLOC TP C Salles 1.2.3.4.5.6"]},
+        {"status": "scheduled", "date": "2027-01-11", "start": "08:30", "end": "10:00", "module": "STRM1", "rooms": ["BLOC TP C Salles 1.2.3.4.5.6"]},
+        {"status": "scheduled", "date": "2027-01-14", "start": "08:30", "end": "10:00", "module": "MP", "rooms": ["BLOC TP C Salles 1.2.3.4.5.6"]}
+      ]
+    },
+    {
+      "id": "6",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-04", "start": "08:30", "end": "10:00", "module": "ALG1", "rooms": ["M", "N", "O"]},
+        {"status": "scheduled", "date": "2027-01-06", "start": "08:30", "end": "10:00", "module": "ALG01", "rooms": ["M", "N", "O"]},
+        {"status": "scheduled", "date": "2027-01-09", "start": "08:30", "end": "10:00", "module": "ANAL1", "rooms": ["M", "N", "O"]},
+        {"status": "scheduled", "date": "2027-01-11", "start": "08:30", "end": "10:00", "module": "STRM1", "rooms": ["M", "N", "O"]},
+        {"status": "scheduled", "date": "2027-01-14", "start": "08:30", "end": "10:00", "module": "MP", "rooms": ["M", "N", "O"]}
+      ]
+    },
+    {
+      "id": "7",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-04", "start": "08:30", "end": "10:00", "module": "ALG1", "rooms": ["K", "E", "F"]},
+        {"status": "scheduled", "date": "2027-01-06", "start": "08:30", "end": "10:00", "module": "ALG01", "rooms": ["K", "E", "F"]},
+        {"status": "scheduled", "date": "2027-01-09", "start": "08:30", "end": "10:00", "module": "ANAL1", "rooms": ["K", "E", "F"]},
+        {"status": "scheduled", "date": "2027-01-11", "start": "08:30", "end": "10:00", "module": "STRM1", "rooms": ["K", "E", "F"]},
+        {"status": "scheduled", "date": "2027-01-14", "start": "08:30", "end": "10:00", "module": "MP", "rooms": ["K", "E", "F"]}
+      ]
+    },
+    {
+      "id": "8",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-04", "start": "08:30", "end": "10:00", "module": "ALG1", "rooms": ["V", "S", "W"]},
+        {"status": "scheduled", "date": "2027-01-06", "start": "08:30", "end": "10:00", "module": "ALG01", "rooms": ["V", "S", "W"]},
+        {"status": "scheduled", "date": "2027-01-09", "start": "08:30", "end": "10:00", "module": "ANAL1", "rooms": ["V", "S", "W"]},
+        {"status": "scheduled", "date": "2027-01-11", "start": "08:30", "end": "10:00", "module": "STRM1", "rooms": ["V", "S", "W"]},
+        {"status": "scheduled", "date": "2027-01-14", "start": "08:30", "end": "10:00", "module": "MP", "rooms": ["V", "S", "W"]}
+      ]
+    }
+  ]
+}

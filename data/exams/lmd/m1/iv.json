@@ -1,0 +1,23 @@
+{
+  "system": "lmd",
+  "level": "m1",
+  "speciality": "iv",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens M1", "url": "https://finfo.usthb.dz/storage/disk/t7h8oJi39K2Cko37tAABrU8cMhIXWd6YD5NrTZlt.pdf", "updatedAt": "2026-12-17"},
+  "sections": [
+    {
+      "id": "a",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "15:30", "end": "17:00", "module": "ALGC", "rooms": ["TMD", "309D", "391D"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "15:30", "end": "17:00", "module": "TAI", "rooms": ["TMD", "309D", "391D"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "15:30", "end": "17:00", "module": "ABD", "rooms": ["TMD", "309D", "391D"]},
+        {"status": "scheduled", "date": "2027-01-14", "start": "13:45", "end": "15:15", "module": "CM", "rooms": ["109T", "103D"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "15:30", "end": "17:00", "module": "ANGLAIS", "rooms": ["TMD", "309D", "391D"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "15:30", "end": "17:00", "module": "RP", "rooms": ["TMD", "309D", "391D"]},
+        {"status": "scheduled", "date": "2027-01-20", "start": "13:45", "end": "15:15", "module": "SE", "rooms": ["C", "D"]}
+      ]
+    }
+  ]
+}

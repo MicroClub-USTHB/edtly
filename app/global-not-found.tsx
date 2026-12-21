@@ -13,10 +13,7 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html
-      lang="fr"
-      className={`${fontVariables} antialiased`}
-    >
+    <html lang="fr" className={`${fontVariables} antialiased`}>
       <body className="flex min-h-dvh flex-col items-center justify-center gap-4 px-5 text-center">
         <script dangerouslySetInnerHTML={{ __html: staleParcoursScript }} />
         <LogoSymbol title="" className="mb-4 size-12" />

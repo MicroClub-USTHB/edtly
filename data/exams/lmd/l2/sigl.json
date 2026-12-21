@@ -1,0 +1,22 @@
+{
+  "system": "lmd",
+  "level": "l2",
+  "speciality": "sigl",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens L2", "url": "https://finfo.usthb.dz/storage/disk/ZV6lBqc4MsqqzzNWnzuEqdNmKw8LkuEhaq9PziZ6.pdf", "updatedAt": "2026-12-17"},
+  "sections": [
+    {
+      "id": "a",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "10:15", "end": "11:45", "module": "ARCHI", "rooms": ["SC"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "10:15", "end": "11:45", "module": "MODP", "rooms": ["SC"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "10:15", "end": "11:45", "module": "ALGO", "rooms": ["SC"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "10:15", "end": "11:45", "module": "ACSI", "rooms": ["SC"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "10:15", "end": "11:45", "module": "THOR", "rooms": ["SC"]},
+        {"status": "scheduled", "date": "2027-01-20", "start": "10:15", "end": "11:45", "module": "ANGLAIS", "rooms": ["SC"]}
+      ]
+    }
+  ]
+}

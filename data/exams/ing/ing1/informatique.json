@@ -1,0 +1,55 @@
+{
+  "system": "ing",
+  "level": "ing1",
+  "speciality": "informatique",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens ING1, ING2", "url": "https://finfo.usthb.dz/storage/disk/9Vzxld7huoB0g8aXqj5IduTkdEUfUEyrzybCnvKB.pdf", "updatedAt": "2026-12-17"},
+  "sections": [
+    {
+      "id": "a",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-04", "start": "08:30", "end": "10:00", "module": "ALG1", "rooms": ["AUDITORIUM1"]},
+        {"status": "scheduled", "date": "2027-01-06", "start": "08:30", "end": "10:00", "module": "ALG01", "rooms": ["AUDITORIUM1"]},
+        {"status": "scheduled", "date": "2027-01-09", "start": "08:30", "end": "10:00", "module": "ANAL1", "rooms": ["AUDITORIUM1"]},
+        {"status": "scheduled", "date": "2027-01-11", "start": "08:30", "end": "10:00", "module": "STRM", "rooms": ["AUDITORIUM1"]},
+        {"status": "scheduled", "date": "2027-01-14", "start": "08:30", "end": "10:00", "module": "ISE", "rooms": ["AUDITORIUM1"]},
+        {"status": "scheduled", "date": "2027-01-20", "start": "13:45", "end": "15:15", "module": "EF", "rooms": ["C1", "C2", "C3", "C4", "C5"]}
+      ]
+    },
+    {
+      "id": "b",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-04", "start": "08:30", "end": "10:00", "module": "ALG1", "rooms": ["AUDITORIUM2"]},
+        {"status": "scheduled", "date": "2027-01-06", "start": "08:30", "end": "10:00", "module": "ALG01", "rooms": ["AUDITORIUM2"]},
+        {"status": "scheduled", "date": "2027-01-09", "start": "08:30", "end": "10:00", "module": "ANAL1", "rooms": ["AUDITORIUM2"]},
+        {"status": "scheduled", "date": "2027-01-11", "start": "08:30", "end": "10:00", "module": "STRM", "rooms": ["AUDITORIUM2"]},
+        {"status": "scheduled", "date": "2027-01-14", "start": "08:30", "end": "10:00", "module": "ISE", "rooms": ["AUDITORIUM2"]},
+        {"status": "scheduled", "date": "2027-01-20", "start": "13:45", "end": "15:15", "module": "EF", "rooms": ["D1", "D2", "D3", "D4", "C6"]}
+      ]
+    },
+    {
+      "id": "c",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-04", "start": "08:30", "end": "10:00", "module": "ALG1", "rooms": ["RESTAU2"]},
+        {"status": "scheduled", "date": "2027-01-06", "start": "08:30", "end": "10:00", "module": "ALG01", "rooms": ["RESTAU2"]},
+        {"status": "scheduled", "date": "2027-01-09", "start": "08:30", "end": "10:00", "module": "ANAL1", "rooms": ["RESTAU2"]},
+        {"status": "scheduled", "date": "2027-01-11", "start": "08:30", "end": "10:00", "module": "STRM", "rooms": ["RESTAU2"]},
+        {"status": "scheduled", "date": "2027-01-20", "start": "13:45", "end": "15:15", "module": "EF", "rooms": ["D5", "D6", "D7", "D8"]},
+        {"status": "postponed", "module": "ISE"}
+      ]
+    },
+    {
+      "id": "d",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-04", "start": "08:30", "end": "10:00", "module": "ALG1", "rooms": ["TMA", "TMB", "DM11"]},
+        {"status": "scheduled", "date": "2027-01-06", "start": "08:30", "end": "10:00", "module": "ALG01", "rooms": ["TMA", "TMB", "DM12"]},
+        {"status": "scheduled", "date": "2027-01-09", "start": "08:30", "end": "10:00", "module": "ANAL1", "rooms": ["TMA", "TMB", "DM13"]},
+        {"status": "scheduled", "date": "2027-01-11", "start": "08:30", "end": "10:00", "module": "STRM", "rooms": ["TMA", "TMB", "DM14"]},
+        {"status": "scheduled", "date": "2027-01-14", "start": "08:30", "end": "10:00", "module": "ISE", "rooms": ["TMA", "TMB", "DM15"]},
+        {"status": "scheduled", "date": "2027-01-20", "start": "13:45", "end": "15:15", "module": "EF", "rooms": ["E", "F", "I", "G"]}
+      ]
+    }
+  ]
+}

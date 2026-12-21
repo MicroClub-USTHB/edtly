@@ -1,0 +1,23 @@
+{
+  "system": "ing",
+  "level": "ing4",
+  "speciality": "ia",
+  "academicYear": "2026/2027",
+  "semester": 1,
+  "session": 1,
+  "source": {"title": "Planning des examens ING3, ING4, ING5", "url": "https://finfo.usthb.dz/storage/disk/W86vrAx65uHWjGhp3stfOj7WwrKZrPNquexWsZCu.pdf", "updatedAt": "2026-12-17"},
+  "sections": [
+    {
+      "id": "a",
+      "exams": [
+        {"status": "scheduled", "date": "2027-01-05", "start": "08:30", "end": "10:00", "module": "RepCon", "rooms": ["E", "128T"]},
+        {"status": "scheduled", "date": "2027-01-07", "start": "08:30", "end": "10:00", "module": "HPC", "rooms": ["E", "128T"]},
+        {"status": "scheduled", "date": "2027-01-10", "start": "08:30", "end": "10:00", "module": "ML", "rooms": ["E", "128T"]},
+        {"status": "scheduled", "date": "2027-01-13", "start": "08:30", "end": "10:00", "module": "ModSim", "rooms": ["E", "128T"]},
+        {"status": "scheduled", "date": "2027-01-16", "start": "08:30", "end": "10:00", "module": "RO", "rooms": ["E", "128T"]},
+        {"status": "scheduled", "date": "2027-01-18", "start": "08:30", "end": "10:00", "module": "TechRedac", "rooms": ["E", "128T"]},
+        {"status": "postponed", "module": "BI"}
+      ]
+    }
+  ]
+}
