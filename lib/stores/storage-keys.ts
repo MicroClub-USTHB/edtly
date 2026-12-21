@@ -8,4 +8,5 @@ export const MODE_KEY = "edtly:mode";
 export const PERSONAL_KEY = "edtly:personal";
 export const OVERRIDES_KEY = "edtly:overrides";
 export const CALENDAR_KEY = "edtly:calendar";
+export const ARCHIVE_KEY = "edtly:past-timetable";
 export const FILTERS_KEY = "edtly:filters";

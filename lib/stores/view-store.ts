@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { todayIndex } from "@/lib/dates";
+import type { SeasonPhase } from "@/lib/season/season";
 import { VIEW_PARAM, VIEWS, type View } from "@/lib/views";
 import { replaceUrl, withParam } from "./location-store";
 
@@ -27,8 +28,20 @@ const readDay = (): number => {
 };
 
 export function setView(view: View) {
-  document.documentElement.dataset.view = view;
+  const { dataset } = document.documentElement;
+  dataset.view = view;
+  dataset.viewPinned = "";
   replaceUrl(withParam(window.location.href, VIEW_PARAM, view));
+  emit();
+}
+
+export function applySeason(phase: SeasonPhase, hasExams: boolean) {
+  const { dataset } = document.documentElement;
+  dataset.season = phase;
+  if (phase === "classes" || !hasExams || dataset.viewPinned !== undefined) {
+    return;
+  }
+  dataset.view = "exams";
   emit();
 }
 

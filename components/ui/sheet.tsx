@@ -55,11 +55,13 @@ function showModal(dialog: HTMLDialogElement | null) {
   const { scrollX, scrollY } = window;
   const opener = document.activeElement;
   dialog.showModal();
+  dialog.focus({ preventScroll: true });
   dialog.scrollTop = 0;
   if (window.scrollX !== scrollX || window.scrollY !== scrollY) {
     window.scrollTo(scrollX, scrollY);
   }
   return () => {
+    dialog.close();
     const otherOpen = [...document.querySelectorAll("dialog[open]")].some(
       (other) => other !== dialog,
     );
@@ -103,6 +105,7 @@ export function Sheet({
       {open && (
         <dialog
           ref={showModal}
+          tabIndex={-1}
           aria-label={label}
           onCancel={(event) => {
             event.preventDefault();
@@ -125,7 +128,7 @@ export function Sheet({
           <m.div
             style={popover ? popoverStyle(anchor, widths[size].px) : undefined}
             className={cn(
-              "absolute flex flex-col overflow-hidden bg-[color-mix(in_srgb,var(--surface)_92%,transparent)] shadow-[inset_0_1px_0_var(--hairline),0_-20px_40px_-20px_rgb(0_0_0/0.6)] backdrop-blur-lg",
+              "absolute flex flex-col overflow-hidden bg-[color-mix(in_srgb,var(--surface)_98%,transparent)] shadow-[inset_0_1px_0_var(--hairline),0_-20px_40px_-20px_rgb(0_0_0/0.6)] backdrop-blur-lg",
               popover
                 ? cn(
                     widths[size].className,

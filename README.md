@@ -23,6 +23,7 @@ Your USTHB timetable, finally simple: open it and you already know where your ne
 
 - **Next class first.** Open the app and see what's now, what's next and where.
 - **Your timetable, your way.** Hide modules you don't take, add retakes from another section, move or cancel a class for one week or for good.
+- **Find the room.** Tap a class or an exam to see its block, floor and exact spot on a campus map.
 - **In your calendar.** Subscribe once in Google Calendar; new timetables arrive on their own.
 - **Works offline.** Install it on your phone and it keeps working without data.
 - **No account.** No login, no ads, no tracking. Your choices stay on your device.

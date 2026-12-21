@@ -2,6 +2,7 @@ import type { MoveRequest } from "@/components/overrides/timetable-dnd";
 import type { SheetAnchor } from "@/components/ui/sheet";
 import type { ExamPlanning } from "@/lib/exams/types";
 import type { Week } from "@/lib/hooks/use-week";
+import type { Season } from "@/lib/season/season";
 import type { TimetableMode } from "@/lib/stores/mode-store";
 import type { Conflicts, DayStatus, Matcher } from "@/lib/timetable/schedule";
 import type { Session, SessionSlot } from "@/lib/timetable/types";
@@ -21,6 +22,8 @@ export type TimetableModel = {
   pdfUrl: string;
   pageUrl: string;
   exams: ExamPlanning | null;
+  season: Season | null;
+  teaching: boolean;
   groups: string[];
   group: string | null;
   tpGroups: string[];
@@ -50,6 +53,7 @@ export type TimetableModel = {
   onFilters: (anchor?: SheetAnchor) => void;
   onClearFilters: () => void;
   onCalendar: (anchor?: SheetAnchor) => void;
+  onMap: (rooms: string[]) => void;
   onChanges: (anchor?: SheetAnchor) => void;
   changeCount: number;
   editable: Matcher;

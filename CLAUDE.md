@@ -47,6 +47,8 @@ Unofficial timetable PWA for USTHB Faculty of Informatics students. English is t
 
 - One file per programme at `data/<system>/<level>/<speciality>.json`, validated by `lib/timetable/schema.ts`. The app only reads these files; extracting them from the FINFO PDFs happens offline and stays out of the repo.
 - Exam plannings live in `data/exams/<system>/<level>/<speciality>.json`, validated by `lib/exams/schema.ts`, with the same section ids as the timetable file.
+- Academic dates (end of classes, exams, holidays) live in `lib/calendar/academic.ts`; `lib/season/season.ts` decides from them whether Edtly opens on the timetable or the exams.
+- Room locations live in `lib/campus/` and come from the official plans only: `locate()` returns `null` for a room the plans do not show.
 - The Full view shows every group: choosing a group changes the highlighting and keeps other groups' sessions visible.
 
 ## Next.js gotchas

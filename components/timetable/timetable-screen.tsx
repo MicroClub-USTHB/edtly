@@ -2,8 +2,10 @@ import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { JsonLd } from "@/components/shared/json-ld";
+import { SeasonBoot } from "@/components/season/season-boot";
 import { getExamPlanning } from "@/lib/exams/data";
 import { formatShortDate, parseIsoDate } from "@/lib/format";
+import { seasonOf } from "@/lib/season/season";
 import { site } from "@/lib/site";
 import {
   getCatalogue,
@@ -57,6 +59,7 @@ export async function TimetableScreen({
     speciality: programme.speciality.id,
     section: section.id,
   });
+  const season = seasonOf(programme, exams);
   const named = programme.sectionCount > 1 && section.name;
   const title = named
     ? t("timetableSectionTitle", {
@@ -70,6 +73,8 @@ export async function TimetableScreen({
 
   return (
     <main>
+      {season && <SeasonBoot season={season} />}
+
       <h1 className="sr-only">{`${title} · ${t("faculty")}`}</h1>
 
       <JsonLd
@@ -95,6 +100,7 @@ export async function TimetableScreen({
         programme={programme}
         section={section}
         exams={exams}
+        season={season}
         catalogue={catalogue}
         programmeLabel={programmeLabel}
         updatedShort={updated ? formatShortDate(updated, locale) : ""}

@@ -6,6 +6,9 @@ import { ExamsPanel } from "@/components/exams/exams-panel";
 import { FilterButton } from "@/components/filters/filter-button";
 import { ChangesButton } from "@/components/overrides/changes-button";
 import { TimetableDnd } from "@/components/overrides/timetable-dnd";
+import { ClassesDone } from "@/components/season/classes-done";
+import { ClassesSoon } from "@/components/season/classes-soon";
+import { WhileClasses } from "@/components/season/while-classes";
 import { MineEmpty } from "@/components/personal/mine-empty";
 import { StatusBanner } from "@/components/pwa/status-banner";
 import { SettingsPanel } from "@/components/settings/settings-panel";
@@ -39,6 +42,20 @@ export function TimetableDesktop({ model }: { model: TimetableModel }) {
         <main className="flex min-w-0 flex-1 flex-col">
           <StatusBanner />
 
+          {!model.empty && (
+            <>
+              <div data-view-panel="week" className="flex-col px-8">
+                <ClassesDone season={model.season} className="pt-6" />
+              </div>
+              <div
+                data-view-panel="day"
+                className="mx-auto w-full max-w-180 flex-col px-gutter"
+              >
+                <ClassesDone season={model.season} className="pt-6" />
+              </div>
+            </>
+          )}
+
           {model.empty ? (
             <div data-view-panel="day week" className="px-gutter pt-16">
               <SectionEmpty
@@ -49,10 +66,10 @@ export function TimetableDesktop({ model }: { model: TimetableModel }) {
               />
             </div>
           ) : (
-            <>
+            <WhileClasses season={model.season}>
               <div
                 data-view-panel="week"
-                className="h-dvh min-h-160 flex-col gap-4 px-8 pt-7 pb-5"
+                className="h-[calc(100dvh-var(--season-bar,0px))] min-h-160 flex-col gap-4 px-8 pt-7 pb-5"
               >
                 <DesktopToolbar
                   week={model.week}
@@ -74,6 +91,8 @@ export function TimetableDesktop({ model }: { model: TimetableModel }) {
                     onOpen={model.onFilters}
                   />
                 </DesktopToolbar>
+
+                <ClassesSoon season={model.season} />
 
                 <div
                   data-mode-body={model.mode}
@@ -118,6 +137,7 @@ export function TimetableDesktop({ model }: { model: TimetableModel }) {
                   data-view-panel="day"
                   className="mx-auto w-full max-w-180 flex-col pt-3"
                 >
+                  <ClassesSoon season={model.season} className="px-gutter pt-4" />
                   <DayTitle
                     week={model.week}
                     weekOffset={model.weekOffset}
@@ -153,20 +173,23 @@ export function TimetableDesktop({ model }: { model: TimetableModel }) {
                   </div>
                 </div>
               )}
-            </>
+            </WhileClasses>
           )}
 
           {desktop && (
             <div className="mx-auto flex w-full max-w-180 flex-col">
-              <ExamNotice planning={model.exams} />
+              {model.teaching && <ExamNotice planning={model.exams} />}
               <ExamsPanel
                 planning={model.exams}
+                season={model.season}
                 programme={model.programmeSection}
                 pageUrl={model.pageUrl}
+                onMap={model.onMap}
               />
               <SettingsPanel
                 parcours={model.parcoursLabel}
                 version={model.version}
+                examsFirst={model.season?.hasExams ?? false}
                 personalSummary={model.summary}
                 customized={model.customized}
                 onEditParcours={model.onParcours}
@@ -174,6 +197,7 @@ export function TimetableDesktop({ model }: { model: TimetableModel }) {
                 onReset={model.onReset}
                 onCalendar={model.empty ? undefined : model.onCalendar}
                 changeCount={model.changeCount}
+                onMap={() => model.onMap([])}
                 onChanges={model.empty ? undefined : model.onChanges}
               />
             </div>

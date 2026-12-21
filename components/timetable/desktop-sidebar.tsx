@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowUpRight, SlidersHorizontal } from "lucide-react";
+import { ArrowUpRight, Map, SlidersHorizontal } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Logo } from "@/components/brand/logo";
 import { CalendarButton } from "@/components/calendar/calendar-button";
+import { WhileClasses } from "@/components/season/while-classes";
 import { ModeSwitch } from "@/components/personal/mode-switch";
 import { Button } from "@/components/ui/button";
 import { GroupSwitches } from "./group-switches";
@@ -15,6 +16,7 @@ export function DesktopSidebar({ model }: { model: TimetableModel }) {
   const t = useTranslations("Timetable");
   const settings = useTranslations("Settings");
   const personal = useTranslations("Personal");
+  const campus = useTranslations("Campus");
   const programme = [model.programmeLabel, model.sectionName]
     .filter(Boolean)
     .join(" · ");
@@ -25,6 +27,15 @@ export function DesktopSidebar({ model }: { model: TimetableModel }) {
       <Logo className="mb-6 ml-2 h-7 w-auto self-start [view-transition-name:edtly-logo]" />
 
       <SidebarNav />
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        onClick={() => model.onMap([])}
+        className="flex min-h-11 items-center gap-3 rounded-cell px-3 text-label text-foreground-secondary transition-colors duration-120 ease-out hover:bg-glass hover:text-foreground motion-reduce:transition-none"
+      >
+        <Map size={18} strokeWidth={1.8} aria-hidden="true" />
+        {campus("title")}
+      </button>
 
       <hr className="my-3 border-hairline" />
 
@@ -52,7 +63,7 @@ export function DesktopSidebar({ model }: { model: TimetableModel }) {
       </button>
 
       {!model.empty && (
-        <>
+        <WhileClasses season={model.season}>
           <SidebarLabel>{personal("view")}</SidebarLabel>
           <ModeSwitch id="mode-desktop" short />
 
@@ -92,7 +103,7 @@ export function DesktopSidebar({ model }: { model: TimetableModel }) {
             onOpen={model.onCalendar}
             className="mt-3 w-full"
           />
-        </>
+        </WhileClasses>
       )}
 
       <p className="mt-auto flex flex-col gap-1 px-2 pt-6 font-mono text-meta text-foreground-muted">

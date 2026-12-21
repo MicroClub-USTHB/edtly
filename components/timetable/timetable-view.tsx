@@ -7,6 +7,7 @@ import {
   CalendarSheet,
   type CalendarIntent,
 } from "@/components/calendar/calendar-sheet";
+import { MapSheet } from "@/components/campus/map-sheet";
 import { FilterSheet } from "@/components/filters/filter-sheet";
 import { ChangesSheet } from "@/components/overrides/changes-sheet";
 import { EditSheet } from "@/components/overrides/edit-sheet";
@@ -37,9 +38,11 @@ import { usePersonalSummary } from "@/lib/hooks/use-personal-summary";
 import { useOverrideActions } from "@/lib/hooks/use-override-actions";
 import { usePersonalTimetable } from "@/lib/hooks/use-personal-timetable";
 import { useResetPersonal } from "@/lib/hooks/use-reset-personal";
+import { useSeasonPhase } from "@/lib/hooks/use-season-phase";
 import { useSessionLabels } from "@/lib/hooks/use-session-labels";
 import { useWeek } from "@/lib/hooks/use-week";
 import { cachePages } from "@/lib/pwa/cache-pages";
+import type { Season } from "@/lib/season/season";
 import { site } from "@/lib/site";
 import { trackSessions, useChangedSessions } from "@/lib/stores/changes-store";
 import { saveFilters, useFilters } from "@/lib/stores/filters-store";
@@ -119,6 +122,7 @@ type TimetableViewProps = {
   programme: ProgrammeInfo;
   section: Section;
   exams: ExamPlanning | null;
+  season: Season | null;
   catalogue: CatalogueProgramme[];
   programmeLabel: string;
   updatedShort: string;
@@ -138,6 +142,7 @@ export function TimetableView({
   programme,
   section,
   exams,
+  season,
   catalogue,
   programmeLabel,
   updatedShort,
@@ -158,8 +163,9 @@ export function TimetableView({
   const summarize = usePersonalSummary();
   const selectedDay = useSelectedDay();
   const [weekOffset, setWeekOffset] = useState(0);
-  const week = useWeek();
-  const shiftedWeek = useWeek(weekOffset);
+  const teaching = useSeasonPhase(season) === "classes";
+  const week = useWeek(0, teaching);
+  const shiftedWeek = useWeek(weekOffset, teaching);
   const [detail, setDetail] = useState<DetailRequest | null>(null);
   const [pickerAnchor, setPickerAnchor] = useState<SheetAnchor | null>(null);
   const [personalSheet, setPersonalSheet] = useState<SheetRequest | null>(null);
@@ -168,6 +174,7 @@ export function TimetableView({
     null,
   );
   const [changesSheet, setChangesSheet] = useState<SheetRequest | null>(null);
+  const [mapRooms, setMapRooms] = useState<string[] | null>(null);
   const [pending, setPending] = useState<MoveRequest | null>(null);
   const [scopeRequest, setScopeRequest] = useState<ScopeRequest | null>(null);
   const [editing, setEditing] = useState<Session | null>(null);
@@ -244,7 +251,7 @@ export function TimetableView({
   const todayOwn =
     weekOffset === 0 ? ownSessions : resolve(officialOwn, currentWeek);
   const status =
-    week.now && week.today !== null
+    week.now && week.live && week.today !== null
       ? dayStatus(
           todayOwn,
           week.today,
@@ -341,6 +348,7 @@ export function TimetableView({
       const first = addDays(parseIsoDate(change.week), index);
       if (date < first) date = first;
     }
+    if (until && isoDate(date) > until) return null;
     return googleEventUrl(
       eventText(
         session,
@@ -530,6 +538,7 @@ export function TimetableView({
     detailDay &&
     weekOffset === 0 &&
     week.now &&
+    week.live &&
     week.today === detail.dayIndex
       ? slotStatuses(
           daySlots(visible, detailDay, mine),
@@ -553,6 +562,8 @@ export function TimetableView({
     pdfUrl: source.url,
     pageUrl,
     exams,
+    season,
+    teaching,
     groups: groupChoices,
     group,
     tpGroups,
@@ -582,6 +593,7 @@ export function TimetableView({
     onFilters: (anchor) => setFilterSheet({ anchor: anchor ?? null }),
     onCalendar: (anchor) =>
       setCalendarSheet({ anchor: anchor ?? null, intent: "add" }),
+    onMap: setMapRooms,
     onChanges: (anchor) => setChangesSheet({ anchor: anchor ?? null }),
     changeCount: changeEntries.length,
     editable,
@@ -627,6 +639,7 @@ export function TimetableView({
           setScopeRequest({ kind: "cancel", session, anchor: null });
         }}
         onRestore={restoreSession}
+        onMap={setMapRooms}
         onFocus={(focus) => setDetail(detail && { ...detail, focus })}
         onClose={() => setDetail(null)}
       />
@@ -717,6 +730,8 @@ export function TimetableView({
         }}
         onClose={() => setChangesSheet(null)}
       />
+
+      <MapSheet rooms={mapRooms} onClose={() => setMapRooms(null)} />
     </>
   );
 }

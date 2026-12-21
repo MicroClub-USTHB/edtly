@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { buildCalendar, type CalendarEvent } from "@/lib/calendar/ics";
-import { occurrencesOf, shiftIso, weekOfIso } from "@/lib/calendar/occurrences";
+import { occurrencesOf } from "@/lib/calendar/occurrences";
+import { shiftIso, weekOfIso } from "@/lib/calendar/weeks";
 import {
   decodeFeed,
   encodeFeed,

@@ -6,6 +6,9 @@ import { ExamNotice } from "@/components/exams/exam-notice";
 import { ExamsPanel } from "@/components/exams/exams-panel";
 import { FilterButton } from "@/components/filters/filter-button";
 import { TimetableDnd } from "@/components/overrides/timetable-dnd";
+import { ClassesDone } from "@/components/season/classes-done";
+import { ClassesSoon } from "@/components/season/classes-soon";
+import { WhileClasses } from "@/components/season/while-classes";
 import { MineEmpty } from "@/components/personal/mine-empty";
 import { StatusBanner } from "@/components/pwa/status-banner";
 import { SettingsPanel } from "@/components/settings/settings-panel";
@@ -38,18 +41,20 @@ export function TimetableMobile({ model }: { model: TimetableModel }) {
       <MobileHeader>
         <div className="flex min-w-0 items-center gap-2">
           {!model.empty && (
-            <div data-view-panel="day week" className="items-center gap-2">
-              <CalendarButton
-                variant="icon"
-                onOpen={model.onCalendar}
-                className="max-[359px]:hidden"
-              />
-              <FilterButton
-                variant="icon"
-                count={model.filterCount}
-                onOpen={model.onFilters}
-              />
-            </div>
+            <WhileClasses season={model.season}>
+              <div data-view-panel="day week" className="items-center gap-2">
+                <CalendarButton
+                  variant="icon"
+                  onOpen={model.onCalendar}
+                  className="max-[359px]:hidden"
+                />
+                <FilterButton
+                  variant="icon"
+                  count={model.filterCount}
+                  onOpen={model.onFilters}
+                />
+              </div>
+            </WhileClasses>
           )}
           <ParcoursButton
             label={[model.programmeLabel, model.sectionName]
@@ -62,6 +67,13 @@ export function TimetableMobile({ model }: { model: TimetableModel }) {
 
       <StatusBanner />
 
+      {!model.empty && (
+        <div data-view-panel="day week" className="flex-col px-gutter pt-4">
+          <ClassesDone season={model.season} />
+          <ClassesSoon season={model.season} />
+        </div>
+      )}
+
       {model.empty ? (
         <div data-view-panel="day week" className="px-gutter pt-10">
           <SectionEmpty
@@ -72,7 +84,7 @@ export function TimetableMobile({ model }: { model: TimetableModel }) {
           />
         </div>
       ) : (
-        <>
+        <WhileClasses season={model.season}>
           <DayTitle
             week={model.week}
             weekOffset={model.weekOffset}
@@ -147,22 +159,25 @@ export function TimetableMobile({ model }: { model: TimetableModel }) {
               </>
             )}
           </div>
-        </>
+        </WhileClasses>
       )}
 
-      {!desktop && <ExamNotice planning={model.exams} />}
+      {!desktop && model.teaching && <ExamNotice planning={model.exams} />}
 
       {!desktop && (
         <ExamsPanel
           planning={model.exams}
+          season={model.season}
           programme={model.programmeSection}
           pageUrl={model.pageUrl}
+          onMap={model.onMap}
         />
       )}
 
       {!desktop && <SettingsPanel
         parcours={model.parcoursLabel}
         version={model.version}
+        examsFirst={model.season?.hasExams ?? false}
         personalSummary={model.summary}
         customized={model.customized}
         onEditParcours={model.onParcours}
@@ -170,6 +185,7 @@ export function TimetableMobile({ model }: { model: TimetableModel }) {
         onReset={model.onReset}
         onCalendar={model.empty ? undefined : model.onCalendar}
         changeCount={model.changeCount}
+        onMap={() => model.onMap([])}
         onChanges={model.empty ? undefined : model.onChanges}
       />}
 

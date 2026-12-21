@@ -9,6 +9,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { SessionLocation } from "@/components/campus/session-location";
 import { ChangeNote } from "@/components/overrides/change-note";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, type SheetAnchor } from "@/components/ui/sheet";
@@ -44,6 +45,7 @@ type SessionSheetProps = {
   onEdit: (session: Session) => void;
   onCancelClass: (session: Session) => void;
   onRestore: (session: Session) => void;
+  onMap: (rooms: string[]) => void;
   onFocus: (key: string) => void;
   onClose: () => void;
 };
@@ -60,6 +62,7 @@ export function SessionSheet({
   onEdit,
   onCancelClass,
   onRestore,
+  onMap,
   onFocus,
   onClose,
 }: SessionSheetProps) {
@@ -160,6 +163,8 @@ export function SessionSheet({
           {group ? timetable("freeFor", { group }) : timetable("free")}
         </p>
       )}
+
+      {focused && <SessionLocation room={focused.room} onOpen={onMap} />}
 
       {addUrl && focused && (
         <a

@@ -127,7 +127,8 @@ export function DayPanels({
             sessions={sessions}
             group={group}
             mine={mine}
-            minutes={today ? minutesNow(week.now!) : null}
+            minutes={today && week.live ? minutesNow(week.now!) : null}
+            live={week.live}
             status={today ? status : null}
             conflicts={conflicts}
             showGaps={showGaps}

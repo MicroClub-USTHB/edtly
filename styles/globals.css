@@ -369,6 +369,29 @@ html[data-theme-switch]::view-transition-new(root) {
   display: none;
 }
 
+[data-season-panel] {
+  display: none;
+}
+
+html[data-season="break"] [data-season-panel~="break"],
+html[data-season="exams"] [data-season-panel~="exams"],
+html[data-season="after"] [data-season-panel~="after"] {
+  display: flex;
+}
+
+html:not([data-archive])[data-season="break"] [data-classes-only],
+html:not([data-archive])[data-season="exams"] [data-classes-only],
+html:not([data-archive])[data-season="after"] [data-classes-only],
+html[data-archive] [data-archive-off] {
+  display: none;
+}
+
+html[data-archive][data-season="break"],
+html[data-archive][data-season="exams"],
+html[data-archive][data-season="after"] {
+  --season-bar: 5rem;
+}
+
 html[data-day="0"] [data-day-title="0"],
 html[data-day="1"] [data-day-title="1"],
 html[data-day="2"] [data-day-title="2"],
