@@ -109,7 +109,7 @@
     "next": "Next exam",
     "now": "Now",
     "past": "Done",
-    "inDays": "In {days, plural, one {# day} other {# days}}{hours, plural, =0 {} other { # h}}",
+    "inDays": "{days, plural, =1 {Tomorrow} other {In # days}}",
     "in": "In {duration}",
     "rooms": "Rooms",
     "undated": "Without a date",

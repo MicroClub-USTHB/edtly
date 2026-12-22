@@ -10,9 +10,9 @@ export function useExamCountdown() {
   return (exam: ScheduledExam, now: Date) => {
     const phase = examPhase(exam, now);
     if (phase !== "upcoming") return t(phase);
-    const { days, hours, minutes } = timeUntil(exam, now);
+    const { days, minutes } = timeUntil(exam, now);
     return days > 0
-      ? t("inDays", { days, hours })
-      : t("in", { duration: duration(hours * 60 + minutes) });
+      ? t("inDays", { days })
+      : t("in", { duration: duration(minutes) });
   };
 }

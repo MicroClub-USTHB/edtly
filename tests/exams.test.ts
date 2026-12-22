@@ -128,25 +128,24 @@ describe("exam schedule", () => {
     expect(nextExam(exams, new Date(2027, 0, 7))).toBeNull();
   });
 
-  test("counts the days, hours and minutes left", () => {
-    expect(timeUntil(first, new Date(2026, 11, 21, 5, 30))).toEqual({
-      days: 14,
-      hours: 3,
-      minutes: 0,
-    });
-    expect(timeUntil(first, new Date(2027, 0, 3, 8, 30))).toEqual({
-      days: 1,
-      hours: 0,
-      minutes: 0,
-    });
-    expect(timeUntil(first, new Date(2027, 0, 3, 8, 31))).toEqual({
+  test("counts calendar days whatever the time of day", () => {
+    const compil = exam("2027-01-05", "10:15", "11:45");
+    const daysLeft = (now: Date) => timeUntil(compil, now).days;
+
+    expect(daysLeft(new Date(2026, 11, 22, 0, 0))).toBe(14);
+    expect(daysLeft(new Date(2026, 11, 22, 10, 47))).toBe(14);
+    expect(daysLeft(new Date(2026, 11, 22, 23, 59))).toBe(14);
+    expect(daysLeft(new Date(2027, 0, 3, 11, 0))).toBe(2);
+    expect(daysLeft(new Date(2027, 0, 4, 11, 0))).toBe(1);
+  });
+
+  test("counts the minutes left on the day of the exam", () => {
+    expect(timeUntil(first, new Date(2027, 0, 4, 6, 15))).toEqual({
       days: 0,
-      hours: 23,
-      minutes: 59,
+      minutes: 135,
     });
     expect(timeUntil(first, new Date(2027, 0, 4, 8, 29, 40))).toEqual({
       days: 0,
-      hours: 0,
       minutes: 1,
     });
   });

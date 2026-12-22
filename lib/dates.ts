@@ -41,5 +41,11 @@ export const minutesNow = (date: Date) =>
 export const daysBetween = (from: number, to: number) =>
   Math.floor((to - from) / DAY_MS);
 
+const calendarDay = (date: Date) =>
+  Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+
+export const calendarDaysBetween = (from: Date, to: Date) =>
+  daysBetween(calendarDay(from), calendarDay(to));
+
 export const capitalize = (text: string) =>
   text.charAt(0).toUpperCase() + text.slice(1);
