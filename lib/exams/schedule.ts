@@ -1,11 +1,13 @@
-import { isoDate, minutesNow, minutesOf } from "@/lib/dates";
+import {
+  calendarDaysBetween,
+  isoDate,
+  minutesNow,
+  minutesOf,
+} from "@/lib/dates";
 import { parseIsoDate } from "@/lib/format";
 import type { Exam, ScheduledExam, UndatedExam } from "./types";
 
 export type ExamPhase = "past" | "now" | "upcoming";
-
-const MINUTE_MS = 60 * 1000;
-const DAY_MINUTES = 24 * 60;
 
 const isScheduled = (exam: Exam): exam is ScheduledExam =>
   exam.status === "scheduled";
@@ -34,16 +36,7 @@ export const nextExam = (scheduled: ScheduledExam[], now: Date) =>
 export const sameSlot = (a: ScheduledExam, b: ScheduledExam) =>
   a.date === b.date && a.start === b.start;
 
-export function timeUntil(exam: ScheduledExam, now: Date) {
-  const start = parseIsoDate(exam.date);
-  start.setMinutes(minutesOf(exam.start));
-  const total = Math.max(
-    0,
-    Math.ceil((start.getTime() - now.getTime()) / MINUTE_MS),
-  );
-  return {
-    days: Math.floor(total / DAY_MINUTES),
-    hours: Math.floor((total % DAY_MINUTES) / 60),
-    minutes: total % 60,
-  };
-}
+export const timeUntil = (exam: ScheduledExam, now: Date) => ({
+  days: calendarDaysBetween(now, parseIsoDate(exam.date)),
+  minutes: Math.max(0, minutesOf(exam.start) - minutesNow(now)),
+});

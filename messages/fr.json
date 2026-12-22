@@ -109,7 +109,7 @@
     "next": "Prochain examen",
     "now": "Maintenant",
     "past": "Terminé",
-    "inDays": "Dans {days, plural, one {# jour} other {# jours}}{hours, plural, =0 {} other { # h}}",
+    "inDays": "{days, plural, =1 {Demain} other {Dans # jours}}",
     "in": "Dans {duration}",
     "rooms": "Salles",
     "undated": "Sans date",

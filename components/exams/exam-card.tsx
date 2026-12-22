@@ -30,7 +30,7 @@ const TONES = {
   },
 } as const;
 
-const TYPICAL_WAIT = { days: 20, hours: 22 };
+const TYPICAL_WAIT = { days: 20 };
 
 export function ExamCard({
   exam,
